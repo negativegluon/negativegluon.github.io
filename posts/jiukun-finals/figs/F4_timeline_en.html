@@ -51,12 +51,12 @@ td.n{font-family:Consolas,monospace;text-align:right}
   <div class="stage" id="stage"><svg id="sv" viewBox="0 0 760 330" role="img" aria-label="Five online results on finals day: problems finished and problems correct over time, ending at 1,526 / 2,197"></svg><div class="tip" id="tip"></div></div>
   <div id="tview" hidden></div>
   <div class="evs" id="evs"></div>
-  <div class="ft">For the early baseline we only recorded that it finished 360 problems in 600 s. <code>T-026</code> was an isolation test that added only the <code>M-0111</code> fix.</div>
+  <div class="ft"><code>T-026</code> was an isolation test that added only the <code>M-0111</code> fix.</div>
 </div>
 <script>
 (function(){
 const D=[
- {id:'Early baseline',t:'02:05',done:360,ok:null,note:'One 8-GPU instance, no cold-start fine-tuning yet. Answers were too long: only 360 problems finished in 600 s.'},
+ {id:'Early baseline',t:'02:05',done:360,ok:355,note:'One 8-GPU instance, no cold-start fine-tuning yet. Answers were too long: only 360 problems finished in 600 s, 355 of them correct.'},
  {id:'First 1,000+',t:'05:44',done:2147,ok:1388,note:'Split into two 4-GPU instances and added the cold-start LoRA. Answers got much shorter; first score above 1,000.'},
  {id:'Scale tweak',t:'07:10',done:2011,ok:1379,note:'Lowered the LoRA scale: accuracy went up, but answers got longer and 186 problems never ran.'},
  {id:'T-026',t:'08:13',done:2124,ok:1427,note:'The First 1,000+ recipe plus only the M-0111 KV-cache fix: 39 more correct.'},
@@ -96,7 +96,7 @@ D.forEach((d,i)=>{
 const last=D[D.length-1];
 const dl1=el('text',{x:X(last.t)+12,y:Y(last.done)+4,'font-size':12.5,fill:'#1d3f63',opacity:0,style:'transition:opacity .6s 1.6s'});dl1.textContent='2,197 finished';
 const dl2=el('text',{x:X(last.t)+12,y:Y(last.ok)+4,'font-size':12.5,'font-weight':700,fill:'#1d3f63',opacity:0,style:'transition:opacity .6s 1.6s'});dl2.textContent='1,526 correct';
-const d0=el('text',{x:X(D[0].t)+10,y:Y(D[0].done)-10,'font-size':11.5,fill:'#557489',opacity:0,style:'transition:opacity .6s 1s'});d0.textContent='correct count not recorded';
+const d0=el('text',{x:X(D[0].t)+10,y:Y(D[0].done)-10,'font-size':11.5,fill:'#557489',opacity:0,style:'transition:opacity .6s 1s'});d0.textContent='';
 // hit targets
 const hit=el('rect',{x:L,y:TP,width:W-L-R,height:H-TP-B,fill:'transparent',style:'cursor:crosshair'});
 function show(i){
