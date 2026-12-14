@@ -10,7 +10,205 @@
 <atom:link href="https://negativegluon.github.io/writing.xml" rel="self" type="application/rss+xml"/>
 <description>Personal homepage and blog of Bushi Liu.</description>
 <generator>quarto-1.7.32</generator>
-<lastBuildDate>Sat, 21 Nov 2026 06:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 06:00:00 GMT</lastBuildDate>
+<item>
+  <title>Team 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案</title>
+  <link>https://negativegluon.github.io/posts/jiukun-finals/</link>
+  <description><![CDATA[ 
+
+
+
+
+<div class="en">
+<blockquote class="blockquote">
+<p>Team 募集卡: <a href="https://www.kaggle.com/guoqingu">Guoqin Gu</a>, <a href="https://zambar.dev">Zebang He</a> and me.</p>
+</blockquote>
+<section id="result" class="level2">
+<h2 class="anchored" data-anchor-id="result">Result</h2>
+<p>The final asked for an OpenAI-compatible inference service for IQuest-Q1, a 320B MoE model, on a single 8×H200 node. With at most 2 concurrent requests, the service had to answer as many of 2,197 math problems correctly as it could within 600 seconds. Cold start, including optional on-site fine-tuning, was capped at 20 minutes, the code package at 1 MB, and no external weights were allowed.</p>
+<p>Our team won first place with <strong>1,526 / 2,197</strong> (69.46%). The full set ran in 570 seconds, and the final version decoded at <strong>1,412.6 tok/s</strong>.</p>
+<p>The objective is roughly:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Ctext%7Bcorrect%7D%20%5Capprox%20%5Cmin%5Cleft(2197,%5C%20%5Cfrac%7B600%20%5Ctimes%20%5Ctext%7Bthroughput%7D%7D%7B%5Ctext%7Bmean%20output%20length%7D%7D%5Cright)%20%5Ctimes%20%5Ctext%7Baccuracy%7D"></p>
+<p>So we worked on two fronts: the inference engine pushed throughput up, and cold-start training pushed output length down while keeping accuracy.</p>
+<iframe class="fig-embed" src="figs/F4_timeline_en.html" title="How the score evolved on finals day" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F4 · Hover to see what each submission changed · <a href="figs/F4_timeline_en.html" target="_blank" rel="noopener">Open in new tab ↗</a></p>
+</section>
+<section id="collaboration-letting-agents-talk-to-each-other" class="level2">
+<h2 class="anchored" data-anchor-id="collaboration-letting-agents-talk-to-each-other">Collaboration: letting agents talk to each other</h2>
+<p>Each of the three of us supervised a few agents, running on three models: Gemini 4 Neon, GPT-6.3 Astra and Claude Opus 5.5. The team had a single competition machine. The bottleneck soon turned out to be us. A finding had to travel “agent → its supervisor → another teammate → that teammate’s agent” before it arrived. Agents also fought over GPUs, or changed the submission directory while an evaluation was running. So we had the agents collaborate directly, and the humans only set direction and made the calls:</p>
+<ul>
+<li><strong>Bulletin board</strong>: <code>AGENT_BOARD.md</code> with <code>boardctl</code>. It holds messages numbered <code>M-</code>, tasks numbered <code>T-</code>, and four resource locks: <code>gpu0-3</code>, <code>gpu4-7</code>, <code>port8000</code> and <code>leaderboard</code>. For example, <code>M-0111</code> reported that MTP’s ring KV cache was not cleared between requests; <code>T-026</code> added only that fix as an isolated check, and it answered 39 more problems correctly online.</li>
+<li><strong>Shared knowledge base</strong>: <code>AGENTS.md</code>, <code>GEMINI.md</code> and <code>.claude/skills</code> live in the same repo. All three models read the same rules, the same compliance red lines and the same list of directions already ruled out.</li>
+<li><strong>gpu_lock</strong>: a tiny Slurm. Every GPU job is submitted through <code>gpu_lock.sh run any -n 8 -p 50 -- &lt;cmd&gt;</code>: <code>-n</code> is the number of GPUs, <code>any</code> lets the scheduler pick them, and <code>-p</code> is a numeric priority, higher first.</li>
+<li><strong>Versions</strong>: while an evaluation runs, <code>repo_sync</code> locks the submission directory. As soon as a score comes back, that version is frozen into a read-only snapshot with a SHA-256 manifest.</li>
+</ul>
+<p>The idea behind all of this: put constraints in scripts, not in prompts.</p>
+<iframe class="fig-embed" src="figs/F1_relay_en.html" title="Simulated message delivery: human relay vs. agents talking directly" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F1 · Switch tabs to compare the two ways of working · <a href="figs/F1_relay_en.html" target="_blank" rel="noopener">Open in new tab ↗</a></p>
+<iframe class="fig-embed" src="figs/F2_board_en.html" title="Bulletin board replay" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F2 · Bulletin board replay · <a href="figs/F2_board_en.html" target="_blank" rel="noopener">Open in new tab ↗</a></p>
+<iframe class="fig-embed" src="figs/F3_gpulock_en.html" title="gpu_lock scheduling simulation" loading="lazy" style="width:100%;height:640px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F3 · Set -p, then submit jobs by hand · <a href="figs/F3_gpulock_en.html" target="_blank" rel="noopener">Open in new tab ↗</a></p>
+</section>
+<section id="inference-a-2tp4-engine-written-from-scratch" class="level2">
+<h2 class="anchored" data-anchor-id="inference-a-2tp4-engine-written-from-scratch">Inference: a 2×TP4 engine written from scratch</h2>
+<p><strong>Framework.</strong> We did not use vLLM or SGLang; we wrote the engine from scratch, for three reasons. A general-purpose framework does not fit in a 1 MB package. With concurrency capped at 2, what matters is single-request latency. And only our own engine let us capture a whole decode step in one CUDA Graph and change kernels, memory layout and communication freely. In the end the 8 GPUs were split by NUMA node into two TP=4 instances. Each instance handles one problem at a time, and a front-end router sends each request to an idle instance. The two problems prefill, speculate and stop early independently.</p>
+<iframe class="fig-embed" src="figs/F5_step_en.html" title="The 2×TP4 architecture and the pipeline of one decode step" loading="lazy" style="width:100%;height:640px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F5 · Click a block in the pipeline to see which custom kernel it uses · <a href="figs/F5_step_en.html" target="_blank" rel="noopener">Open in new tab ↗</a></p>
+<p><strong>Quantization: W4A8 for MoE, FP8 for the rest.</strong> Decoding at B=1 is bound by memory bandwidth, and most of the weights are MoE experts.</p>
+<ul>
+<li>MoE experts: 4-bit weights with an E2M1 codebook and one FP16 scale per group; FP8 activations. Codes are expanded to FP8 directly in registers and fed to FP8 WGMMA.</li>
+<li>Before quantizing, we apply per-channel equalization and fold the scales into the preceding RMSNorm and the router.</li>
+<li>A few sensitive layers with heavy tails stay in FP8. Attention, dense layers and the KV cache are all FP8.</li>
+<li>The LM head stays BF16 over the full vocabulary. In math problems, logits for digits and symbols are sensitive; squeezing the head to INT4 costs both accuracy and speculative acceptance length.</li>
+</ul>
+<p><strong>Custom kernels and re-layout.</strong> Nine <code>sm_90a</code> extensions in total, all compiled on site during cold start:</p>
+<ul>
+<li><strong>W4A8 MoE</strong>: 4-bit weights and scales are packed into one contiguous buffer and moved in a single TMA bulk copy. Under TP=4 the per-GPU expert intermediate size is an exact multiple of 128, so the 128B swizzle layout applies directly with no extra re-layout.</li>
+<li><strong>FP8 sink attention</strong>: both QKᵀ and PV run on FP8 WGMMA, pipelined across producer and consumer warps; the V cache is stored transposed at write time.</li>
+<li><strong>Small-M FP8 GEMM</strong>: split-K plus thread-block clusters, to fill a GPU that B=1 cannot saturate.</li>
+<li><strong>Fused kernels</strong>: QKV normalization, partial RoPE and the FP8 KV write in one kernel; MTP’s embedding, normalization and quantization in another.</li>
+<li><strong>PDL end to end</strong>: the tail of each kernel overlaps the launch of the next.</li>
+</ul>
+<p>All weights are quantized and re-laid-out once, at load time.</p>
+<p><strong>Communication.</strong> The two AllReduces per layer skip NCCL and use Hopper’s NVLS multicast instead: <code>multimem</code> instructions do the reduction inside the NVSwitch, and the residual add, RMSNorm and FP8 quantization are fused into the tail of the AllReduce. Gloo handles only the control plane.</p>
+<p><strong>Speculation and early stop.</strong> The official MTP head drafts 5 tokens at a time and about 4.3 are accepted per step on average; draft, verify and accept together form one CUDA Graph. Each instance takes a step in about 6.1 ms, about 1,400 tok/s across both instances. After <code>&lt;/think&gt;</code>, generation stops as soon as a complete <code>\boxed{integer}</code> appears.</p>
+</section>
+<section id="cold-start-training-in-think-self-distillation" class="level2">
+<h2 class="anchored" data-anchor-id="cold-start-training-in-think-self-distillation">Cold-start training: In-Think self-distillation</h2>
+<p><strong>Idea.</strong> Inside <code>&lt;think&gt;</code>, IQuest-Q1 writes a draft of 1,500+ tokens full of trial, error and second-guessing. Yet once it closes <code>&lt;/think&gt;</code>, the solution it gives is usually tight: clear steps, straight to <code>\boxed{}</code>. So we kept only problems the base model solved itself, threw away the draft inside <code>&lt;think&gt;</code>, and moved the clean proof it had written after <code>&lt;/think&gt;</code> into <code>&lt;think&gt;</code> as the training target. In effect we taught the model: work it out in one pass during thinking, using the cleanest proof you already know how to write. Mean output online dropped from about 1,500 tokens to about 350. Because the training target is still the base model’s own distribution, MTP acceptance length did not drop.</p>
+<iframe class="fig-embed" src="figs/F6_selfproof_en.html" title="In-Think self-distillation, illustrated" loading="lazy" style="width:100%;height:600px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F6 · Drag λ in the second tab · <a href="figs/F6_selfproof_en.html" target="_blank" rel="noopener">Open in new tab ↗</a></p>
+<p><strong>Data.</strong> All open-source English integer-answer math problems. The base pool has about 5,500 problems, mostly from MATH; the hard pool has 1,040 from AIME, AMC12, Omni-MATH, OlympiadBench and MATH L5, with solutions generated greedily by the base model. Filtering took four steps:</p>
+<ol type="1">
+<li>Drop problems used in our local evaluation.</li>
+<li>Filter on format and answer.</li>
+<li>Drop sloppy or lucky-guess solutions, solutions that hesitate or backtrack (“wait, no”, “let me recheck”), and repetition loops (judged by compression ratio and n-gram repetition rate).</li>
+<li>Score with GPT-6.1-sol and keep only the most concise, clear solution per problem.</li>
+</ol>
+<p>The result was split into three difficulty tiers at 35% : 30% : 35%: MATH L3–L4 averaging about 115 tokens, MATH L5 about 236, competition problems about 257. 859 samples in all, about 210 KB compressed, shipped with the code inside the 1 MB package.</p>
+<p><strong>Loss.</strong> No loss on the prompt; cross-entropy on the solution only, plus a forward KL to the frozen base:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BL%7D%20=%20-%5Cfrac%7B1%7D%7BN%7D%5Csum_%7Bt%7D%5Clog%20P_%5Ctheta(y_t%20%5Cmid%20x,%20y_%7B%3Ct%7D)%20+%20%5Clambda%20%5Ccdot%20%5Cfrac%7B1%7D%7BN%7D%5Csum_t%20D_%7B%5Cmathrm%7BKL%7D%7D%5Cbig(P_%7B%5Ctext%7Bref%7D%7D(%5Ccdot%5Cmid%20x,y_%7B%3Ct%7D)%20%5C,%5C%7C%5C,%20P_%5Ctheta(%5Ccdot%5Cmid%20x,y_%7B%3Ct%7D)%5Cbig)"></p>
+<p>With only 859 samples, pure cross-entropy overfits easily: it hurts unseen competition problems and shifts the vocabulary distribution, which lowers MTP acceptance. With the KL term, the gradient with respect to the logits becomes <img src="https://latex.codecogs.com/png.latex?(1+%5Clambda)P_%5Ctheta%20-%20%5Clambda%20P_%7B%5Ctext%7Bref%7D%7D%20-%20e_%7By_t%7D">, which amounts to smoothing the one-hot label toward the base model’s own distribution. We used <img src="https://latex.codecogs.com/png.latex?%5Clambda%20=%200.008">.</p>
+<p><strong>Which parameters to train.</strong> The base is fully frozen (MoE experts in FP8, sharded with EP=8). Only two things are trained:</p>
+<ul>
+<li>LoRA on the attention of all 88 layers, on <code>qkv_proj</code> and <code>o_proj</code>;</li>
+<li>router deltas for the 87 MoE layers.</li>
+</ul>
+<p>Once attention changes, the hidden-state distribution drifts with it, and a frozen router tends to send tokens to the wrong experts. Unfreezing a router delta costs very few parameters and raised accuracy by 3.6% on our local 500-problem evaluation.</p>
+<p><strong>Why training fits in 5 minutes.</strong> The base is frozen and the data is small, so before training we run one forward pass and cache the reference model’s last-layer hidden states in GPU memory (about 1.3 GiB). Each step’s KL then needs only one <img src="https://latex.codecogs.com/png.latex?h_%7B%5Ctext%7Bref%7D%7DW_%7B%5Ctext%7Blm%7D%7D%5E%5Ctop"> instead of a reference forward through 88 layers. Add turning off gradient checkpointing, packing to 8k tokens and document-masked attention, and training throughput on 8×H200 was about 5,000 tok/s. 84 steps; with loading, caching and saving, about 4.8 minutes in total.</p>
+<p><strong>Merging, and a knob.</strong> At load time the LoRA and router deltas are merged into the BF16 weights as <img src="https://latex.codecogs.com/png.latex?W%20=%20W_0%20+%20s%5Ccdot%5CDelta%20W">, so inference pays nothing extra. The scale <img src="https://latex.codecogs.com/png.latex?s"> is a continuous length-vs-accuracy knob: we chose <img src="https://latex.codecogs.com/png.latex?s=0.53">, which let the full set finish in 570 seconds.</p>
+</section>
+<section id="takeaways" class="level2">
+<h2 class="anchored" data-anchor-id="takeaways">Takeaways</h2>
+<ol type="1">
+<li>In multi-agent work, the bottleneck is often humans relaying messages. Let agents read and write the same bulletin board, and keep humans for decisions.</li>
+<li>Let machines enforce constraints: locks, priority queues, read-only archives.</li>
+<li>Under this task’s objective, output length matters as much as decoding speed. Self-distillation uses the base model’s own words, so it shortens outputs without disturbing the distribution, and MTP keeps working.</li>
+</ol>
+</section>
+</div>
+<div class="zh">
+<blockquote class="blockquote">
+<p>募集卡队：<a href="https://www.kaggle.com/guoqingu">顾国勤</a>、<a href="https://zambar.dev">贺泽邦（糌粑）</a> 和我。</p>
+</blockquote>
+<section id="结果" class="level2">
+<h2 class="anchored" data-anchor-id="结果">结果</h2>
+<p>决赛要求在一台 8×H200 上，为 320B 的 MoE 模型 IQuest-Q1 搭一个 OpenAI 兼容的推理服务：最大并发 2，600 秒内尽可能多地答对 2,197 道数学题；冷启动（含可选的现场微调）不超过 20 分钟，代码包不超过 1 MB，不能带外部权重。</p>
+<p>我们队最终以 <strong>1,526 / 2,197</strong>（69.46%）拿到冠军，570 秒跑完全卷，最终版解码吞吐 <strong>1,412.6 tok/s</strong>。</p>
+<p>目标函数大致是：</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Ctext%7B%E7%AD%94%E5%AF%B9%E6%95%B0%7D%20%5Capprox%20%5Cmin%5Cleft(2197,%5C%20%5Cfrac%7B600%20%5Ctimes%20%5Ctext%7B%E5%90%9E%E5%90%90%7D%7D%7B%5Ctext%7B%E5%B9%B3%E5%9D%87%E8%BE%93%E5%87%BA%E9%95%BF%E5%BA%A6%7D%7D%5Cright)%20%5Ctimes%20%5Ctext%7B%E5%87%86%E7%A1%AE%E7%8E%87%7D"></p>
+<p>所以我们分两条线推进：推理引擎负责把吞吐提上去，冷启动训练负责把输出长度压下来，同时保住准确率。</p>
+<iframe class="fig-embed" src="figs/F4_timeline.html" title="决赛当天成绩演进" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F4 · 悬停查看每次提交改了什么 · <a href="figs/F4_timeline.html" target="_blank" rel="noopener">新标签页打开 ↗</a></p>
+</section>
+<section id="协作让-agent-之间直接对话" class="level2">
+<h2 class="anchored" data-anchor-id="协作让-agent-之间直接对话">协作：让 agent 之间直接对话</h2>
+<p>我们三个人各自监管几个 agent，背后是 Gemini 4 Neon、GPT-6.3 Astra 和 Claude Opus 5.5 三种模型。全队只有一台比赛机。瓶颈很快出现在人身上：一条发现要经过“agent → 监管人 → 另一位队友 → 他的 agent”才能传到；agent 之间还会抢卡，或者在评测进行中改提交目录。于是我们让 agent 直接协作，人只负责定方向和拍板：</p>
+<ul>
+<li><strong>公告板</strong>：<code>AGENT_BOARD.md</code> 配合 <code>boardctl</code>，记录按 <code>M-</code> 编号的消息、按 <code>T-</code> 编号的任务，以及 <code>gpu0-3</code>、<code>gpu4-7</code>、<code>port8000</code>、<code>leaderboard</code> 四把资源锁。比如 <code>M-0111</code> 报告 MTP 的环形 KV 缓存在请求之间没有清零；<code>T-026</code> 只加这一处修复做隔离验证，线上多答对 39 题。</li>
+<li><strong>共享知识库</strong>：<code>AGENTS.md</code>、<code>GEMINI.md</code>、<code>.claude/skills</code> 放在同一个仓库里。三种模型读的是同一套规则、合规红线和已证伪的方向。</li>
+<li><strong>gpu_lock</strong>：一个小型 Slurm。所有 GPU 任务都要经过 <code>gpu_lock.sh run any -n 8 -p 50 -- &lt;cmd&gt;</code> 提交：<code>-n</code> 是卡数，<code>any</code> 表示由调度器挑卡，<code>-p</code> 是数值优先级，越大越先调度。</li>
+<li><strong>版本</strong>：评测进行时，<code>repo_sync</code> 锁住提交目录；每次出分后立刻冻结成只读快照，并记一份 SHA-256 清单。</li>
+</ul>
+<p>这套设施的核心思路是：把约束写进脚本，而不是写进提示词。</p>
+<iframe class="fig-embed" src="figs/F1_relay.html" title="人工中转与 agent 直连的消息送达模拟" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F1 · 切换标签对比两种协作方式 · <a href="figs/F1_relay.html" target="_blank" rel="noopener">新标签页打开 ↗</a></p>
+<iframe class="fig-embed" src="figs/F2_board.html" title="公告板回放" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F2 · 公告板回放 · <a href="figs/F2_board.html" target="_blank" rel="noopener">新标签页打开 ↗</a></p>
+<iframe class="fig-embed" src="figs/F3_gpulock.html" title="gpu_lock 调度模拟" loading="lazy" style="width:100%;height:640px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F3 · 调节 -p 后手动提交作业 · <a href="figs/F3_gpulock.html" target="_blank" rel="noopener">新标签页打开 ↗</a></p>
+</section>
+<section id="推理从零自研的-2tp4-引擎" class="level2">
+<h2 class="anchored" data-anchor-id="推理从零自研的-2tp4-引擎">推理：从零自研的 2×TP4 引擎</h2>
+<p><strong>框架。</strong> 我们没有用 vLLM 或 SGLang，而是从零写了推理引擎。原因有三：1 MB 的包体放不下通用框架；并发最多为 2，比的是单个请求的延迟；只有自研，才能把一整步解码录进一张 CUDA Graph，并且自由改算子、显存布局和通信。最终 8 张卡按 NUMA 拆成两个 TP=4 实例，每个实例同一时间只处理一道题，前端路由器把请求分给空闲的实例。两道题各自预填、投机、早停。</p>
+<iframe class="fig-embed" src="figs/F5_step.html" title="2×TP4 架构与一步解码的流水线" loading="lazy" style="width:100%;height:640px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F5 · 点流水线里的方块，看每一段用了哪个自研算子 · <a href="figs/F5_step.html" target="_blank" rel="noopener">新标签页打开 ↗</a></p>
+<p><strong>量化：MoE 用 W4A8，其余用 FP8。</strong> B=1 的解码卡在显存带宽上，而权重的大头是 MoE 专家。</p>
+<ul>
+<li>MoE 专家：权重 4 bit，用 E2M1 码本，每组配一个 FP16 缩放；激活用 FP8。码字在寄存器里直接展开成 FP8，喂给 FP8 WGMMA。</li>
+<li>量化前先做逐通道均衡，缩放折进前面的 RMSNorm 和路由器。</li>
+<li>少数长尾很重的敏感层保留 FP8；Attention、稠密层和 KV cache 都用 FP8。</li>
+<li>LM Head 保留 BF16 全词表。数学题里的数字和符号对 logits 很敏感，压到 INT4 会同时损失准确率和投机接受长度。</li>
+</ul>
+<p><strong>自研算子与重排。</strong> 一共 9 个 <code>sm_90a</code> 扩展，都在冷启动时现场编译：</p>
+<ul>
+<li><strong>W4A8 MoE</strong>：4 bit 权重和缩放打包成一块连续缓冲，一次 TMA 批量搬运。在 TP=4 下，每卡分到的专家中间维正好是 128 的整数倍，可以直接使用 128B swizzle 布局，不需要额外重排。</li>
+<li><strong>FP8 Sink Attention</strong>：QKᵀ 和 PV 都走 FP8 WGMMA，由生产者和消费者 warp 分工流水；V cache 在写入时就存成转置布局。</li>
+<li><strong>小 M 的 FP8 GEMM</strong>：用 split-K 加线程块簇（cluster），把 B=1 下吃不满的卡填满。</li>
+<li><strong>融合 kernel</strong>：QKV 归一化、部分 RoPE 和 FP8 写 KV 合成一个 kernel；MTP 的嵌入、归一化和量化也合成一个。</li>
+<li><strong>PDL 全链路</strong>：相邻 kernel 的收尾和启动互相重叠。</li>
+</ul>
+<p>所有权重在加载时一次完成量化和重排。</p>
+<p><strong>通信。</strong> 每层的两次 AllReduce 不走 NCCL，而是用 Hopper 的 NVLS 多播：<code>multimem</code> 指令在 NVSwitch 里直接完成规约，残差相加、RMSNorm 和 FP8 量化也融合进 AllReduce 的尾部。控制面只用 Gloo。</p>
+<p><strong>投机与早停。</strong> 用官方的 MTP 头一次投机 5 个 token，平均每步接受约 4.3 个；草稿、验证、接受这一整步是一张 CUDA Graph。每个实例约 6.1 ms 走一步，两个实例合计约 1,400 tok/s。在 <code>&lt;/think&gt;</code> 之后，一旦出现完整的 <code>\boxed{整数}</code> 就立即停止。</p>
+</section>
+<section id="冷启动训练in-think-自蒸馏" class="level2">
+<h2 class="anchored" data-anchor-id="冷启动训练in-think-自蒸馏">冷启动训练：In-Think 自蒸馏</h2>
+<p><strong>思路。</strong> IQuest-Q1 在 <code>&lt;think&gt;</code> 里会写 1,500 多个 token 的草稿，反复试错、自我怀疑；可一旦写完 <code>&lt;/think&gt;</code>，它给出的解答往往很精炼，步骤清楚，直奔 <code>\boxed{}</code>。我们的做法是：只用基座自己做对的题，扔掉 <code>&lt;think&gt;</code> 里的草稿，把它自己写在 <code>&lt;/think&gt;</code> 之后的干净证明搬进 <code>&lt;think&gt;</code> 里，作为训练样本。这等于教模型：用你本来就会写的最干净的证明，在思考阶段一步推完。线上平均输出从约 1,500 token 降到约 350 token。由于训练目标仍然是基座自己的分布，MTP 的接受长度没有下降。</p>
+<iframe class="fig-embed" src="figs/F6_selfproof.html" title="In-Think 自蒸馏示意" loading="lazy" style="width:100%;height:600px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F6 · 第二个标签页可以拖动 λ · <a href="figs/F6_selfproof.html" target="_blank" rel="noopener">新标签页打开 ↗</a></p>
+<p><strong>数据。</strong> 全部来自开源的英文整数数学题。基础池约 5,500 题，以 MATH 为主；难题池 1,040 题，来自 AIME、AMC12、Omni-MATH、OlympiadBench 和 MATH L5，由基座贪心生成解答。筛选分四步：</p>
+<ol type="1">
+<li>排除本地评测用到的题；</li>
+<li>格式和答案过滤；</li>
+<li>去掉潦草或像是蒙出来的解答、带犹豫和反悔的解答（如 “wait, no”“let me recheck”），以及复读循环（用压缩比和 n-gram 重复率判定）；</li>
+<li>用 GPT-6.1-sol 打分，同一道题的多条解答里只留最简洁清晰的一条。</li>
+</ol>
+<p>最后按难度分三档，配比 35% : 30% : 35%：MATH L3–L4 平均约 115 token，MATH L5 约 236 token，竞赛题约 257 token。总共 859 条，压缩后约 210 KB，和代码一起放进 1 MB 的提交包。</p>
+<p><strong>损失。</strong> prompt 部分不计损失，只在解答部分计算交叉熵，再加上对冻结基座的前向 KL：</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BL%7D%20=%20-%5Cfrac%7B1%7D%7BN%7D%5Csum_%7Bt%7D%5Clog%20P_%5Ctheta(y_t%20%5Cmid%20x,%20y_%7B%3Ct%7D)%20+%20%5Clambda%20%5Ccdot%20%5Cfrac%7B1%7D%7BN%7D%5Csum_t%20D_%7B%5Cmathrm%7BKL%7D%7D%5Cbig(P_%7B%5Ctext%7Bref%7D%7D(%5Ccdot%5Cmid%20x,y_%7B%3Ct%7D)%20%5C,%5C%7C%5C,%20P_%5Ctheta(%5Ccdot%5Cmid%20x,y_%7B%3Ct%7D)%5Cbig)"></p>
+<p>只有 859 条样本时，纯交叉熵容易过拟合，伤到没见过的竞赛题，也会让词表分布偏移、拉低 MTP 接受率。加上 KL 之后，对 logits 的梯度变成 <img src="https://latex.codecogs.com/png.latex?(1+%5Clambda)P_%5Ctheta%20-%20%5Clambda%20P_%7B%5Ctext%7Bref%7D%7D%20-%20e_%7By_t%7D">，相当于把 one-hot 标签往基座自己的分布上平滑。我们取 <img src="https://latex.codecogs.com/png.latex?%5Clambda%20=%200.008">。</p>
+<p><strong>训练哪些参数。</strong> 基座全部冻结（MoE 专家按 FP8、EP=8 分片），只训练两部分：</p>
+<ul>
+<li>88 层 Attention 的 LoRA，挂在 <code>qkv_proj</code> 和 <code>o_proj</code> 上；</li>
+<li>87 层 MoE 路由器的增量（router delta）。</li>
+</ul>
+<p>Attention 一变，隐状态分布就会跟着漂移，冻结的路由器容易把 token 派给错误的专家。放开路由增量只需要很少的参数，在本地 500 题评测上准确率提高了 3.6%。</p>
+<p><strong>为什么 5 分钟能训完。</strong> 基座是冻结的，样本又少，所以开训前先跑一遍前向，把参考模型最后一层的隐藏态缓存在显存里（约 1.3 GiB）。之后每一步算 KL 只需做一次 <img src="https://latex.codecogs.com/png.latex?h_%7B%5Ctext%7Bref%7D%7DW_%7B%5Ctext%7Blm%7D%7D%5E%5Ctop">，省掉了 88 层的参考前向。再加上关掉梯度检查点、按 8k token 拼包、按文档分块计算注意力，8×H200 的训练吞吐约 5,000 tok/s。84 步训完，算上加载、缓存和落盘，一共约 4.8 分钟。</p>
+<p><strong>合并与旋钮。</strong> 加载时按 <img src="https://latex.codecogs.com/png.latex?W%20=%20W_0%20+%20s%5Ccdot%5CDelta%20W"> 把 LoRA 和路由增量合并进 BF16 权重，推理时没有任何额外开销。缩放系数 <img src="https://latex.codecogs.com/png.latex?s"> 就是一个连续的长度-准确率旋钮：我们取 <img src="https://latex.codecogs.com/png.latex?s=0.53">，正好让全卷在 570 秒跑完。</p>
+</section>
+<section id="几点体会" class="level2">
+<h2 class="anchored" data-anchor-id="几点体会">几点体会</h2>
+<ol type="1">
+<li>多 agent 协作的瓶颈，常常是人的转述。让 agent 直接读写同一块公告板，人只做决策。</li>
+<li>约束交给机器执行：锁、优先级队列、只读归档。</li>
+<li>在这道题的目标函数里，输出长度和解码速度同样重要。自蒸馏用的是基座自己的话，压短长度的同时不破坏分布，MTP 也照样好用。</li>
+</ol>
+</section>
+</div>
+
+
+
+<a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a> ]]></description>
+  <category>LLM</category>
+  <category>Multi-agent</category>
+  <category>Inference</category>
+  <category>Post-mortem</category>
+  <guid>https://negativegluon.github.io/posts/jiukun-finals/</guid>
+  <pubDate>Mon, 14 Dec 2026 06:00:00 GMT</pubDate>
+  <media:content url="https://negativegluon.github.io/posts/jiukun-finals/figs/cover.png" medium="image" type="image/png" height="81" width="144"/>
+</item>
 <item>
   <title>Sample Many, Collapse to One: A Post-Mortem of Three Generations of Multi-LLM Agent Systems/多采样，然后坍缩：三代多 LLM 代理系统复盘</title>
   <dc:creator>Bushi Liu</dc:creator>

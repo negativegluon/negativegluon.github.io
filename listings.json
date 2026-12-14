@@ -2,6 +2,7 @@
   {
     "listing": "/writing.html",
     "items": [
+      "/posts/jiukun-finals/index.html",
       "/posts/evoforge-postmortem/index.html",
       "/posts/nemotron-postmortem/index.html",
       "/posts/hello-lunar-web/index.html"
@@ -10,6 +11,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/jiukun-finals/index.html",
       "/posts/evoforge-postmortem/index.html",
       "/posts/nemotron-postmortem/index.html",
       "/posts/hello-lunar-web/index.html"

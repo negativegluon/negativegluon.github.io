@@ -4,7 +4,7 @@
     "href": "writing.html",
     "title": "Blog",
     "section": "",
-    "text": "Sample Many, Collapse to One: A Post-Mortem of Three Generations of Multi-LLM Agent Systems/多采样，然后坍缩：三代多 LLM 代理系统复盘\n\n\n\nLLM\n\nMulti-agent\n\nPost-mortem\n\n\n\nThree generations of multi-agent systems on three competitions in September 2026, and why competition between agents failed as a feedback signal. / 2026 年 9…\n\n\n\nNov 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nLost in the Feedback Loop: A Post-Mortem of the NVIDIA Nemotron Reasoning Challenge/输在反馈回路：NVIDIA Nemotron 推理挑战赛复盘\n\n\n\nKaggle\n\nLLM\n\nPost-mortem\n\n\n\nSilver at rank 198 (private 0.856), and why nothing in seven weeks beat a straight reproduction of the public recipe. / 银牌，第 198 名（private 0.856）：为什么七周的尝试都没超过一次公开配方的原样复现。\n\n\n\nNov 20, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nHello, Lunar Room\n\n\n\nEssay\n\n\n\nThe first post. / 开张第一篇。\n\n\n\nAug 27, 2026\n\n\n\n\n\n\nNo matching items\n Back to top",
+    "text": "Team 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案\n\n\n\nLLM\n\nMulti-agent\n\nInference\n\nPost-mortem\n\n\n\n\n\n\nDec 14, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nSample Many, Collapse to One: A Post-Mortem of Three Generations of Multi-LLM Agent Systems/多采样，然后坍缩：三代多 LLM 代理系统复盘\n\n\n\nLLM\n\nMulti-agent\n\nPost-mortem\n\n\n\nThree generations of multi-agent systems on three competitions in September 2026, and why competition between agents failed as a feedback signal. / 2026 年 9…\n\n\n\nNov 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nLost in the Feedback Loop: A Post-Mortem of the NVIDIA Nemotron Reasoning Challenge/输在反馈回路：NVIDIA Nemotron 推理挑战赛复盘\n\n\n\nKaggle\n\nLLM\n\nPost-mortem\n\n\n\nSilver at rank 198 (private 0.856), and why nothing in seven weeks beat a straight reproduction of the public recipe. / 银牌，第 198 名（private 0.856）：为什么七周的尝试都没超过一次公开配方的原样复现。\n\n\n\nNov 20, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nHello, Lunar Room\n\n\n\nEssay\n\n\n\nThe first post. / 开张第一篇。\n\n\n\nAug 27, 2026\n\n\n\n\n\n\nNo matching items\n Back to top",
     "crumbs": [
       "◆Blog"
     ]
@@ -14,7 +14,17 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "ARC PRIZE 2026\n\n\n\n\n\nAn agent and inference stack running DeepSeek-V4.1-Flash on 4×L4. 81.81, 5th on the public leaderboard. 在 4×L4 上跑 DeepSeek-V4.1-Flash 的智能体与推理栈。公榜第 5（81.81）。\nDetails →项目页 → Writeup ↗\n\n\n\nNSCSCC 2026\n\n\n\nMIKU\n\nSecond Prize in the NSCSCC CPU design track. A three-person team built a multi-issue out-of-order core in SpinalHDL and booted Linux; I also built an MCP tool for automated FPGA deployment and hardware validation. 龙芯杯 CPU 设计赛二等奖。三人团队用 SpinalHDL 写多发射乱序核并启动 Linux；我还做了自动化 FPGA 部署与硬件验证的 MCP 工具。\nResults ↗比赛结果 ↗\n\n\n\n2025 · INDEPENDENT\n\n\n\ngm!new meme get??\n\nRan a chatbot in an online group chat for about six months. With journalism and communication students, studied how new expressions emerge, shift in meaning and spread, and designed an annotation scheme for them. 在线上群聊里部署并维护聊天机器人约半年；与新闻传播专业同学合作，研究群内新说法如何出现、变义与流行，并设计标注方案。\n\n\n\nKAGGLE · SILVER\n\n\n\n🥈\n\nSynthetic-data SFT for reasoning tasks, plus experiments with reinforcement learning and on-policy distillation. 合成数据 SFT 提升推理题型准确率，并尝试强化学习与 on-policy 蒸馏。\nPost-mortem →复盘文章 → Kaggle ↗\n\n\n\nOPEN SOURCE\n\n\n\ntools→text→tools\n\nConverts native function-call requests into a validated plain-text action protocol, so chat-only OpenAI-compatible endpoints can still drive coding agents. 把原生 function-call 请求转成经过校验的纯文本动作协议，让只会普通对话的 OpenAI 兼容接口也能驱动编程智能体。\nGitHub ↗\n\n\n\nNEXT\n\n\n\n🚧 Under construction 🚧🚧 建设中 🚧",
+    "text": "UBIQUANT × IQUEST · CHAMPION\n\n\n\n🏆\n\nChampion of the Ubiquant × IQuest LLM Performance Optimization Challenge. A three-person team, each of us supervising a group of agents, served the 320B MoE IQuest-Q1 on one 8×H200 node: a from-scratch 2×TP4 W4A8 engine with MTP speculation, plus 5 minutes of in-think self-distillation at cold start. 1,526 / 2,197 correct in 600 s. 冠军。三人各自监管一组 agent 协作，在一台 8×H200 上为 320B MoE 模型 IQuest-Q1 搭推理服务：从零自研的 2×TP4 W4A8 引擎加 MTP 投机解码，冷启动时做 5 分钟 In-Think 自蒸馏。600 秒内答对 1,526 / 2,197。\nWrite-up →复盘文章 →\n\n\n\nARC PRIZE 2026\n\n\n\n\n\nAn agent and inference stack running DeepSeek-V4.1-Flash on 4×L4. 81.81, 5th on the public leaderboard. 在 4×L4 上跑 DeepSeek-V4.1-Flash 的智能体与推理栈。公榜第 5（81.81）。\nDetails →项目页 → Writeup ↗\n\n\n\nNSCSCC 2026\n\n\n\nMIKU\n\nSecond Prize in the NSCSCC CPU design track. A three-person team built a multi-issue out-of-order core in SpinalHDL and booted Linux; I also built an MCP tool for automated FPGA deployment and hardware validation. 龙芯杯 CPU 设计赛二等奖。三人团队用 SpinalHDL 写多发射乱序核并启动 Linux；我还做了自动化 FPGA 部署与硬件验证的 MCP 工具。\nResults ↗比赛结果 ↗\n\n\n\n2025 · INDEPENDENT\n\n\n\ngm!new meme get??\n\nRan a chatbot in an online group chat for about six months. With journalism and communication students, studied how new expressions emerge, shift in meaning and spread, and designed an annotation scheme for them. 在线上群聊里部署并维护聊天机器人约半年；与新闻传播专业同学合作，研究群内新说法如何出现、变义与流行，并设计标注方案。\n\n\n\nKAGGLE · SILVER\n\n\n\n🥈\n\nSynthetic-data SFT for reasoning tasks, plus experiments with reinforcement learning and on-policy distillation. 合成数据 SFT 提升推理题型准确率，并尝试强化学习与 on-policy 蒸馏。\nPost-mortem →复盘文章 → Kaggle ↗\n\n\n\nOPEN SOURCE\n\n\n\ntools→text→tools\n\nConverts native function-call requests into a validated plain-text action protocol, so chat-only OpenAI-compatible endpoints can still drive coding agents. 把原生 function-call 请求转成经过校验的纯文本动作协议，让只会普通对话的 OpenAI 兼容接口也能驱动编程智能体。\nGitHub ↗\n\n\n\nNEXT\n\n\n\n🚧 Under construction 🚧🚧 建设中 🚧",
+    "crumbs": [
+      "◆Projects"
+    ]
+  },
+  {
+    "objectID": "projects.html#ubiquant-iquest-llm-performance-challenge九坤-iquest-大模型性能优化挑战赛",
+    "href": "projects.html#ubiquant-iquest-llm-performance-challenge九坤-iquest-大模型性能优化挑战赛",
+    "title": "Projects",
+    "section": "",
+    "text": "🏆\n\nChampion of the Ubiquant × IQuest LLM Performance Optimization Challenge. A three-person team, each of us supervising a group of agents, served the 320B MoE IQuest-Q1 on one 8×H200 node: a from-scratch 2×TP4 W4A8 engine with MTP speculation, plus 5 minutes of in-think self-distillation at cold start. 1,526 / 2,197 correct in 600 s. 冠军。三人各自监管一组 agent 协作，在一台 8×H200 上为 320B MoE 模型 IQuest-Q1 搭推理服务：从零自研的 2×TP4 W4A8 引擎加 MTP 投机解码，冷启动时做 5 分钟 In-Think 自蒸馏。600 秒内答对 1,526 / 2,197。\nWrite-up →复盘文章 →",
     "crumbs": [
       "◆Projects"
     ]
@@ -80,181 +90,81 @@
     ]
   },
   {
-    "objectID": "posts/hello-lunar-web/index.html",
-    "href": "posts/hello-lunar-web/index.html",
-    "title": "Hello, Lunar Room",
+    "objectID": "posts/jiukun-finals/index.html",
+    "href": "posts/jiukun-finals/index.html",
+    "title": "Team 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案",
     "section": "",
-    "text": "This is my personal homepage and blog. Study notes, research logs and the occasional essay will show up here.\nYou can follow new posts via RSS.\n\n\n这里是我的个人主页兼博客，之后会在这里放学习笔记、研究日志和一些随笔。\n可以通过 RSS 订阅更新。\n\n\n\n\n Back to top"
+    "text": "Team 募集卡: Guoqin Gu, Zebang He and me.\n\n\n\nThe final asked for an OpenAI-compatible inference service for IQuest-Q1, a 320B MoE model, on a single 8×H200 node. With at most 2 concurrent requests, the service had to answer as many of 2,197 math problems correctly as it could within 600 seconds. Cold start, including optional on-site fine-tuning, was capped at 20 minutes, the code package at 1 MB, and no external weights were allowed.\nOur team won first place with 1,526 / 2,197 (69.46%). The full set ran in 570 seconds, and the final version decoded at 1,412.6 tok/s.\nThe objective is roughly:\n\\[\\text{correct} \\approx \\min\\left(2197,\\ \\frac{600 \\times \\text{throughput}}{\\text{mean output length}}\\right) \\times \\text{accuracy}\\]\nSo we worked on two fronts: the inference engine pushed throughput up, and cold-start training pushed output length down while keeping accuracy.\n\nF4 · Hover to see what each submission changed · Open in new tab ↗\n\n\n\nEach of the three of us supervised a few agents, running on three models: Gemini 4 Neon, GPT-6.3 Astra and Claude Opus 5.5. The team had a single competition machine. The bottleneck soon turned out to be us. A finding had to travel “agent → its supervisor → another teammate → that teammate’s agent” before it arrived. Agents also fought over GPUs, or changed the submission directory while an evaluation was running. So we had the agents collaborate directly, and the humans only set direction and made the calls:\n\nBulletin board: AGENT_BOARD.md with boardctl. It holds messages numbered M-, tasks numbered T-, and four resource locks: gpu0-3, gpu4-7, port8000 and leaderboard. For example, M-0111 reported that MTP’s ring KV cache was not cleared between requests; T-026 added only that fix as an isolated check, and it answered 39 more problems correctly online.\nShared knowledge base: AGENTS.md, GEMINI.md and .claude/skills live in the same repo. All three models read the same rules, the same compliance red lines and the same list of directions already ruled out.\ngpu_lock: a tiny Slurm. Every GPU job is submitted through gpu_lock.sh run any -n 8 -p 50 -- &lt;cmd&gt;: -n is the number of GPUs, any lets the scheduler pick them, and -p is a numeric priority, higher first.\nVersions: while an evaluation runs, repo_sync locks the submission directory. As soon as a score comes back, that version is frozen into a read-only snapshot with a SHA-256 manifest.\n\nThe idea behind all of this: put constraints in scripts, not in prompts.\n\nF1 · Switch tabs to compare the two ways of working · Open in new tab ↗\n\nF2 · Bulletin board replay · Open in new tab ↗\n\nF3 · Set -p, then submit jobs by hand · Open in new tab ↗\n\n\n\nFramework. We did not use vLLM or SGLang; we wrote the engine from scratch, for three reasons. A general-purpose framework does not fit in a 1 MB package. With concurrency capped at 2, what matters is single-request latency. And only our own engine let us capture a whole decode step in one CUDA Graph and change kernels, memory layout and communication freely. In the end the 8 GPUs were split by NUMA node into two TP=4 instances. Each instance handles one problem at a time, and a front-end router sends each request to an idle instance. The two problems prefill, speculate and stop early independently.\n\nF5 · Click a block in the pipeline to see which custom kernel it uses · Open in new tab ↗\nQuantization: W4A8 for MoE, FP8 for the rest. Decoding at B=1 is bound by memory bandwidth, and most of the weights are MoE experts.\n\nMoE experts: 4-bit weights with an E2M1 codebook and one FP16 scale per group; FP8 activations. Codes are expanded to FP8 directly in registers and fed to FP8 WGMMA.\nBefore quantizing, we apply per-channel equalization and fold the scales into the preceding RMSNorm and the router.\nA few sensitive layers with heavy tails stay in FP8. Attention, dense layers and the KV cache are all FP8.\nThe LM head stays BF16 over the full vocabulary. In math problems, logits for digits and symbols are sensitive; squeezing the head to INT4 costs both accuracy and speculative acceptance length.\n\nCustom kernels and re-layout. Nine sm_90a extensions in total, all compiled on site during cold start:\n\nW4A8 MoE: 4-bit weights and scales are packed into one contiguous buffer and moved in a single TMA bulk copy. Under TP=4 the per-GPU expert intermediate size is an exact multiple of 128, so the 128B swizzle layout applies directly with no extra re-layout.\nFP8 sink attention: both QKᵀ and PV run on FP8 WGMMA, pipelined across producer and consumer warps; the V cache is stored transposed at write time.\nSmall-M FP8 GEMM: split-K plus thread-block clusters, to fill a GPU that B=1 cannot saturate.\nFused kernels: QKV normalization, partial RoPE and the FP8 KV write in one kernel; MTP’s embedding, normalization and quantization in another.\nPDL end to end: the tail of each kernel overlaps the launch of the next.\n\nAll weights are quantized and re-laid-out once, at load time.\nCommunication. The two AllReduces per layer skip NCCL and use Hopper’s NVLS multicast instead: multimem instructions do the reduction inside the NVSwitch, and the residual add, RMSNorm and FP8 quantization are fused into the tail of the AllReduce. Gloo handles only the control plane.\nSpeculation and early stop. The official MTP head drafts 5 tokens at a time and about 4.3 are accepted per step on average; draft, verify and accept together form one CUDA Graph. Each instance takes a step in about 6.1 ms, about 1,400 tok/s across both instances. After &lt;/think&gt;, generation stops as soon as a complete \\boxed{integer} appears.\n\n\n\nIdea. Inside &lt;think&gt;, IQuest-Q1 writes a draft of 1,500+ tokens full of trial, error and second-guessing. Yet once it closes &lt;/think&gt;, the solution it gives is usually tight: clear steps, straight to \\boxed{}. So we kept only problems the base model solved itself, threw away the draft inside &lt;think&gt;, and moved the clean proof it had written after &lt;/think&gt; into &lt;think&gt; as the training target. In effect we taught the model: work it out in one pass during thinking, using the cleanest proof you already know how to write. Mean output online dropped from about 1,500 tokens to about 350. Because the training target is still the base model’s own distribution, MTP acceptance length did not drop.\n\nF6 · Drag λ in the second tab · Open in new tab ↗\nData. All open-source English integer-answer math problems. The base pool has about 5,500 problems, mostly from MATH; the hard pool has 1,040 from AIME, AMC12, Omni-MATH, OlympiadBench and MATH L5, with solutions generated greedily by the base model. Filtering took four steps:\n\nDrop problems used in our local evaluation.\nFilter on format and answer.\nDrop sloppy or lucky-guess solutions, solutions that hesitate or backtrack (“wait, no”, “let me recheck”), and repetition loops (judged by compression ratio and n-gram repetition rate).\nScore with GPT-6.1-sol and keep only the most concise, clear solution per problem.\n\nThe result was split into three difficulty tiers at 35% : 30% : 35%: MATH L3–L4 averaging about 115 tokens, MATH L5 about 236, competition problems about 257. 859 samples in all, about 210 KB compressed, shipped with the code inside the 1 MB package.\nLoss. No loss on the prompt; cross-entropy on the solution only, plus a forward KL to the frozen base:\n\\[\\mathcal{L} = -\\frac{1}{N}\\sum_{t}\\log P_\\theta(y_t \\mid x, y_{&lt;t}) + \\lambda \\cdot \\frac{1}{N}\\sum_t D_{\\mathrm{KL}}\\big(P_{\\text{ref}}(\\cdot\\mid x,y_{&lt;t}) \\,\\|\\, P_\\theta(\\cdot\\mid x,y_{&lt;t})\\big)\\]\nWith only 859 samples, pure cross-entropy overfits easily: it hurts unseen competition problems and shifts the vocabulary distribution, which lowers MTP acceptance. With the KL term, the gradient with respect to the logits becomes \\((1+\\lambda)P_\\theta - \\lambda P_{\\text{ref}} - e_{y_t}\\), which amounts to smoothing the one-hot label toward the base model’s own distribution. We used \\(\\lambda = 0.008\\).\nWhich parameters to train. The base is fully frozen (MoE experts in FP8, sharded with EP=8). Only two things are trained:\n\nLoRA on the attention of all 88 layers, on qkv_proj and o_proj;\nrouter deltas for the 87 MoE layers.\n\nOnce attention changes, the hidden-state distribution drifts with it, and a frozen router tends to send tokens to the wrong experts. Unfreezing a router delta costs very few parameters and raised accuracy by 3.6% on our local 500-problem evaluation.\nWhy training fits in 5 minutes. The base is frozen and the data is small, so before training we run one forward pass and cache the reference model’s last-layer hidden states in GPU memory (about 1.3 GiB). Each step’s KL then needs only one \\(h_{\\text{ref}}W_{\\text{lm}}^\\top\\) instead of a reference forward through 88 layers. Add turning off gradient checkpointing, packing to 8k tokens and document-masked attention, and training throughput on 8×H200 was about 5,000 tok/s. 84 steps; with loading, caching and saving, about 4.8 minutes in total.\nMerging, and a knob. At load time the LoRA and router deltas are merged into the BF16 weights as \\(W = W_0 + s\\cdot\\Delta W\\), so inference pays nothing extra. The scale \\(s\\) is a continuous length-vs-accuracy knob: we chose \\(s=0.53\\), which let the full set finish in 570 seconds.\n\n\n\n\nIn multi-agent work, the bottleneck is often humans relaying messages. Let agents read and write the same bulletin board, and keep humans for decisions.\nLet machines enforce constraints: locks, priority queues, read-only archives.\nUnder this task’s objective, output length matters as much as decoding speed. Self-distillation uses the base model’s own words, so it shortens outputs without disturbing the distribution, and MTP keeps working."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Home",
+    "objectID": "posts/jiukun-finals/index.html#result",
+    "href": "posts/jiukun-finals/index.html#result",
+    "title": "Team 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案",
     "section": "",
-    "text": "You are visitor你是第 001337 !位访客！\n\n\n\n\n\n\n\n\n\n\n\nupdates.txt更新记录.txt\n\n\n\n\n2026.11.21 New post:新文章： Sample Many, Collapse to One: A Post-Mortem of Three Generations of Multi-LLM Agent Systems/多采样，然后坍缩：三代多 LLM 代理系统复盘\n\n\n2026.11.20 New post:新文章： Lost in the Feedback Loop: A Post-Mortem of the NVIDIA Nemotron Reasoning Challenge/输在反馈回路：NVIDIA Nemotron 推理挑战赛复盘\n\n\n2026.11.06 About page and projects filled in; English is now the default language.关于我和项目页填好了，网站默认语言改为英文。\n\n\n2026.11.06 Redecorated the whole site with new wallpaper.网站重新装修完成，换上了新的墙纸。\n\n\n2026.08.27 New post:新文章： Hello, Lunar Room\n\n\n2026.08.27 The Lunar Room opens.月面通信室开张。\n\n\nNo matching items\n\n\n\n\n☆ Web Clap ☆☆ Web拍手 ☆\n\n\n\n\n\n\n\n◆ Notice ◆◆站长公告◆\n\n\nWelcome to Quark’s Lunar Room!\n\n\n欢迎来到 Quark 的月面通信室！\n\n\nNotes, projects and a bit of everyday life are moving in. Drop by again sometime.\n\n\n笔记、项目和一点日常正在陆续搬进来，常来看看哦。\n\n\n★ Link freely — bookmarks welcome ★★ 本站链接自由，欢迎收藏 ★\n\n\n\n\n\n\nRoom房间\n\n\nWhat’s inside内容\n\n\n\n\n\n\nAbout关于我\n\n\nBio, CV and contact自我介绍、简历与联系方式\n\n\n\n\nBlog博客文章 NEW!\n\n\nStudy notes, research logs and essays学习笔记、研究日志与随笔\n\n\n\n\nProjects项目记录\n\n\nThings I’m building and have built正在做和做过的项目\n\n\n\n\nRSS\n\n\nSubscribe to new posts订阅文章更新\n\n\n\n\n\nLatest Posts最新文章\n\n\n\n\n\n\nSample Many, Collapse to One: A Post-Mortem of Three Generations of Multi-LLM Agent Systems/多采样，然后坍缩：三代多 LLM 代理系统复盘\n\n\n\nLLM\n\nMulti-agent\n\nPost-mortem\n\n\n\nThree generations of multi-agent systems on three competitions in September 2026, and why competition between agents failed as a feedback signal. / 2026 年 9 月，三个比赛、三代多代理系统：代理之间的竞争为什么没能成为反馈。\n\n\n\n\n\nNov 21, 2026\n\n\n\n\n\n\n\nLost in the Feedback Loop: A Post-Mortem of the NVIDIA Nemotron Reasoning Challenge/输在反馈回路：NVIDIA Nemotron 推理挑战赛复盘\n\n\n\nKaggle\n\nLLM\n\nPost-mortem\n\n\n\nSilver at rank 198 (private 0.856), and why nothing in seven weeks beat a straight reproduction of the public recipe. / 银牌，第 198 名（private 0.856）：为什么七周的尝试都没超过一次公开配方的原样复现。\n\n\n\n\n\nNov 20, 2026\n\n\n\n\n\n\n\nHello, Lunar Room\n\n\n\nEssay\n\n\n\nThe first post. / 开张第一篇。\n\n\n\n\n\nAug 27, 2026\n\n\n\n\n\nNo matching items\n\n\n\n\n\n\n Back to top",
-    "crumbs": [
-      "◆Home"
-    ]
+    "text": "The final asked for an OpenAI-compatible inference service for IQuest-Q1, a 320B MoE model, on a single 8×H200 node. With at most 2 concurrent requests, the service had to answer as many of 2,197 math problems correctly as it could within 600 seconds. Cold start, including optional on-site fine-tuning, was capped at 20 minutes, the code package at 1 MB, and no external weights were allowed.\nOur team won first place with 1,526 / 2,197 (69.46%). The full set ran in 570 seconds, and the final version decoded at 1,412.6 tok/s.\nThe objective is roughly:\n\\[\\text{correct} \\approx \\min\\left(2197,\\ \\frac{600 \\times \\text{throughput}}{\\text{mean output length}}\\right) \\times \\text{accuracy}\\]\nSo we worked on two fronts: the inference engine pushed throughput up, and cold-start training pushed output length down while keeping accuracy.\n\nF4 · Hover to see what each submission changed · Open in new tab ↗"
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "posts/jiukun-finals/index.html#collaboration-letting-agents-talk-to-each-other",
+    "href": "posts/jiukun-finals/index.html#collaboration-letting-agents-talk-to-each-other",
+    "title": "Team 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案",
     "section": "",
-    "text": "CS undergraduate at ShanghaiTech University, on exchange at UIUC for 2026–27.\nLanguage agents · LLM post-training · Algorithm–system co-design\n\n\n上海科技大学计算机科学本科生，2026–27 学年在 UIUC 交换。\n对话与社交智能体 · LLM 后训练 · 算法–系统协同设计\n\nGitHub Google Scholar Kaggle LinkedIn\n📮 bushil2@illinois.edu",
-    "crumbs": [
-      "◆About"
-    ]
+    "text": "Each of the three of us supervised a few agents, running on three models: Gemini 4 Neon, GPT-6.3 Astra and Claude Opus 5.5. The team had a single competition machine. The bottleneck soon turned out to be us. A finding had to travel “agent → its supervisor → another teammate → that teammate’s agent” before it arrived. Agents also fought over GPUs, or changed the submission directory while an evaluation was running. So we had the agents collaborate directly, and the humans only set direction and made the calls:\n\nBulletin board: AGENT_BOARD.md with boardctl. It holds messages numbered M-, tasks numbered T-, and four resource locks: gpu0-3, gpu4-7, port8000 and leaderboard. For example, M-0111 reported that MTP’s ring KV cache was not cleared between requests; T-026 added only that fix as an isolated check, and it answered 39 more problems correctly online.\nShared knowledge base: AGENTS.md, GEMINI.md and .claude/skills live in the same repo. All three models read the same rules, the same compliance red lines and the same list of directions already ruled out.\ngpu_lock: a tiny Slurm. Every GPU job is submitted through gpu_lock.sh run any -n 8 -p 50 -- &lt;cmd&gt;: -n is the number of GPUs, any lets the scheduler pick them, and -p is a numeric priority, higher first.\nVersions: while an evaluation runs, repo_sync locks the submission directory. As soon as a score comes back, that version is frozen into a read-only snapshot with a SHA-256 manifest.\n\nThe idea behind all of this: put constraints in scripts, not in prompts.\n\nF1 · Switch tabs to compare the two ways of working · Open in new tab ↗\n\nF2 · Bulletin board replay · Open in new tab ↗\n\nF3 · Set -p, then submit jobs by hand · Open in new tab ↗"
   },
   {
-    "objectID": "about.html#bushi-liu刘补石-bushi-liu",
-    "href": "about.html#bushi-liu刘补石-bushi-liu",
-    "title": "About",
+    "objectID": "posts/jiukun-finals/index.html#inference-a-2tp4-engine-written-from-scratch",
+    "href": "posts/jiukun-finals/index.html#inference-a-2tp4-engine-written-from-scratch",
+    "title": "Team 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案",
     "section": "",
-    "text": "CS undergraduate at ShanghaiTech University, on exchange at UIUC for 2026–27.\nLanguage agents · LLM post-training · Algorithm–system co-design\n\n\n上海科技大学计算机科学本科生，2026–27 学年在 UIUC 交换。\n对话与社交智能体 · LLM 后训练 · 算法–系统协同设计\n\nGitHub Google Scholar Kaggle LinkedIn\n📮 bushil2@illinois.edu",
-    "crumbs": [
-      "◆About"
-    ]
+    "text": "Framework. We did not use vLLM or SGLang; we wrote the engine from scratch, for three reasons. A general-purpose framework does not fit in a 1 MB package. With concurrency capped at 2, what matters is single-request latency. And only our own engine let us capture a whole decode step in one CUDA Graph and change kernels, memory layout and communication freely. In the end the 8 GPUs were split by NUMA node into two TP=4 instances. Each instance handles one problem at a time, and a front-end router sends each request to an idle instance. The two problems prefill, speculate and stop early independently.\n\nF5 · Click a block in the pipeline to see which custom kernel it uses · Open in new tab ↗\nQuantization: W4A8 for MoE, FP8 for the rest. Decoding at B=1 is bound by memory bandwidth, and most of the weights are MoE experts.\n\nMoE experts: 4-bit weights with an E2M1 codebook and one FP16 scale per group; FP8 activations. Codes are expanded to FP8 directly in registers and fed to FP8 WGMMA.\nBefore quantizing, we apply per-channel equalization and fold the scales into the preceding RMSNorm and the router.\nA few sensitive layers with heavy tails stay in FP8. Attention, dense layers and the KV cache are all FP8.\nThe LM head stays BF16 over the full vocabulary. In math problems, logits for digits and symbols are sensitive; squeezing the head to INT4 costs both accuracy and speculative acceptance length.\n\nCustom kernels and re-layout. Nine sm_90a extensions in total, all compiled on site during cold start:\n\nW4A8 MoE: 4-bit weights and scales are packed into one contiguous buffer and moved in a single TMA bulk copy. Under TP=4 the per-GPU expert intermediate size is an exact multiple of 128, so the 128B swizzle layout applies directly with no extra re-layout.\nFP8 sink attention: both QKᵀ and PV run on FP8 WGMMA, pipelined across producer and consumer warps; the V cache is stored transposed at write time.\nSmall-M FP8 GEMM: split-K plus thread-block clusters, to fill a GPU that B=1 cannot saturate.\nFused kernels: QKV normalization, partial RoPE and the FP8 KV write in one kernel; MTP’s embedding, normalization and quantization in another.\nPDL end to end: the tail of each kernel overlaps the launch of the next.\n\nAll weights are quantized and re-laid-out once, at load time.\nCommunication. The two AllReduces per layer skip NCCL and use Hopper’s NVLS multicast instead: multimem instructions do the reduction inside the NVSwitch, and the residual add, RMSNorm and FP8 quantization are fused into the tail of the AllReduce. Gloo handles only the control plane.\nSpeculation and early stop. The official MTP head drafts 5 tokens at a time and about 4.3 are accepted per step on average; draft, verify and accept together form one CUDA Graph. Each instance takes a step in about 6.1 ms, about 1,400 tok/s across both instances. After &lt;/think&gt;, generation stops as soon as a complete \\boxed{integer} appears."
   },
   {
-    "objectID": "about.html#research-interests",
-    "href": "about.html#research-interests",
-    "title": "About",
-    "section": "Research Interests",
-    "text": "Research Interests\n\nInteractive and socially-aware language agents\nLLM post-training: reinforcement learning, distillation, continual adaptation\nAlgorithm–system co-design for efficient inference and training",
-    "crumbs": [
-      "◆About"
-    ]
+    "objectID": "posts/jiukun-finals/index.html#cold-start-training-in-think-self-distillation",
+    "href": "posts/jiukun-finals/index.html#cold-start-training-in-think-self-distillation",
+    "title": "Team 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案",
+    "section": "",
+    "text": "Idea. Inside &lt;think&gt;, IQuest-Q1 writes a draft of 1,500+ tokens full of trial, error and second-guessing. Yet once it closes &lt;/think&gt;, the solution it gives is usually tight: clear steps, straight to \\boxed{}. So we kept only problems the base model solved itself, threw away the draft inside &lt;think&gt;, and moved the clean proof it had written after &lt;/think&gt; into &lt;think&gt; as the training target. In effect we taught the model: work it out in one pass during thinking, using the cleanest proof you already know how to write. Mean output online dropped from about 1,500 tokens to about 350. Because the training target is still the base model’s own distribution, MTP acceptance length did not drop.\n\nF6 · Drag λ in the second tab · Open in new tab ↗\nData. All open-source English integer-answer math problems. The base pool has about 5,500 problems, mostly from MATH; the hard pool has 1,040 from AIME, AMC12, Omni-MATH, OlympiadBench and MATH L5, with solutions generated greedily by the base model. Filtering took four steps:\n\nDrop problems used in our local evaluation.\nFilter on format and answer.\nDrop sloppy or lucky-guess solutions, solutions that hesitate or backtrack (“wait, no”, “let me recheck”), and repetition loops (judged by compression ratio and n-gram repetition rate).\nScore with GPT-6.1-sol and keep only the most concise, clear solution per problem.\n\nThe result was split into three difficulty tiers at 35% : 30% : 35%: MATH L3–L4 averaging about 115 tokens, MATH L5 about 236, competition problems about 257. 859 samples in all, about 210 KB compressed, shipped with the code inside the 1 MB package.\nLoss. No loss on the prompt; cross-entropy on the solution only, plus a forward KL to the frozen base:\n\\[\\mathcal{L} = -\\frac{1}{N}\\sum_{t}\\log P_\\theta(y_t \\mid x, y_{&lt;t}) + \\lambda \\cdot \\frac{1}{N}\\sum_t D_{\\mathrm{KL}}\\big(P_{\\text{ref}}(\\cdot\\mid x,y_{&lt;t}) \\,\\|\\, P_\\theta(\\cdot\\mid x,y_{&lt;t})\\big)\\]\nWith only 859 samples, pure cross-entropy overfits easily: it hurts unseen competition problems and shifts the vocabulary distribution, which lowers MTP acceptance. With the KL term, the gradient with respect to the logits becomes \\((1+\\lambda)P_\\theta - \\lambda P_{\\text{ref}} - e_{y_t}\\), which amounts to smoothing the one-hot label toward the base model’s own distribution. We used \\(\\lambda = 0.008\\).\nWhich parameters to train. The base is fully frozen (MoE experts in FP8, sharded with EP=8). Only two things are trained:\n\nLoRA on the attention of all 88 layers, on qkv_proj and o_proj;\nrouter deltas for the 87 MoE layers.\n\nOnce attention changes, the hidden-state distribution drifts with it, and a frozen router tends to send tokens to the wrong experts. Unfreezing a router delta costs very few parameters and raised accuracy by 3.6% on our local 500-problem evaluation.\nWhy training fits in 5 minutes. The base is frozen and the data is small, so before training we run one forward pass and cache the reference model’s last-layer hidden states in GPU memory (about 1.3 GiB). Each step’s KL then needs only one \\(h_{\\text{ref}}W_{\\text{lm}}^\\top\\) instead of a reference forward through 88 layers. Add turning off gradient checkpointing, packing to 8k tokens and document-masked attention, and training throughput on 8×H200 was about 5,000 tok/s. 84 steps; with loading, caching and saving, about 4.8 minutes in total.\nMerging, and a knob. At load time the LoRA and router deltas are merged into the BF16 weights as \\(W = W_0 + s\\cdot\\Delta W\\), so inference pays nothing extra. The scale \\(s\\) is a continuous length-vs-accuracy knob: we chose \\(s=0.53\\), which let the full set finish in 570 seconds."
   },
   {
-    "objectID": "about.html#education",
-    "href": "about.html#education",
-    "title": "About",
-    "section": "Education",
-    "text": "Education\n\n\n\n\n\n\n\n\nSchool\nProgram\nDates\n\n\n\n\nShanghaiTech University\nB.S. Computer Science\nExpected 2028\n\n\nUniversity of Illinois Urbana-Champaign\nExchange student (non-degree)\nFall 2026 – Spring 2027",
-    "crumbs": [
-      "◆About"
-    ]
+    "objectID": "posts/jiukun-finals/index.html#takeaways",
+    "href": "posts/jiukun-finals/index.html#takeaways",
+    "title": "Team 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案",
+    "section": "",
+    "text": "In multi-agent work, the bottleneck is often humans relaying messages. Let agents read and write the same bulletin board, and keep humans for decisions.\nLet machines enforce constraints: locks, priority queues, read-only archives.\nUnder this task’s objective, output length matters as much as decoding speed. Self-distillation uses the base model’s own words, so it shortens outputs without disturbing the distribution, and MTP keeps working."
   },
   {
-    "objectID": "about.html#research-experience",
-    "href": "about.html#research-experience",
-    "title": "About",
-    "section": "Research Experience",
-    "text": "Research Experience\n\nSWM Project · 2026 · U Lab, UIUC · Research Co-Lead\n\nLead post-training and evaluation of Qwen3-4B with GRPO for prediction-market probability forecasting.\nInvestigate market-implied belief updates as supervision for aggregate responses to real-world events, including potential transfer to interpreting individuals’ beliefs.\nSubmitting to ICLR 2027.\n\n\n\nSign Language Translation with 3D Motion Representations · 2026 · DGene Inc.\n\nInvestigated SMPL-X representations and 3D motion priors for end-to-end sign language translation, adapting baseline models to test the feasibility of 3D inputs.\nDesigned probing experiments showing that intermediate motion-capture representations retain confidence-related information lost in the final decoded poses.\nReplaced Uni-Sign’s ST-GCN encoder with a motion-capture-pretrained model: with the same RGB videos and hyperparameters, it reached comparable CSL-News translation performance in fewer training steps.\n\n\n\nSymBridge — Human–Robot Interaction · 2024–2025 · Prof. Yuexin Ma’s group, ShanghaiTech\n\nContributed to the design of a human-in-the-loop cyber-physical system for human–robot interaction.\nLed model evaluation, including task-specific evaluation metrics.",
-    "crumbs": [
-      "◆About"
-    ]
+    "objectID": "posts/jiukun-finals/index.html#结果",
+    "href": "posts/jiukun-finals/index.html#结果",
+    "title": "Team 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案",
+    "section": "结果",
+    "text": "结果\n决赛要求在一台 8×H200 上，为 320B 的 MoE 模型 IQuest-Q1 搭一个 OpenAI 兼容的推理服务：最大并发 2，600 秒内尽可能多地答对 2,197 道数学题；冷启动（含可选的现场微调）不超过 20 分钟，代码包不超过 1 MB，不能带外部权重。\n我们队最终以 1,526 / 2,197（69.46%）拿到冠军，570 秒跑完全卷，最终版解码吞吐 1,412.6 tok/s。\n目标函数大致是：\n\\[\\text{答对数} \\approx \\min\\left(2197,\\ \\frac{600 \\times \\text{吞吐}}{\\text{平均输出长度}}\\right) \\times \\text{准确率}\\]\n所以我们分两条线推进：推理引擎负责把吞吐提上去，冷启动训练负责把输出长度压下来，同时保住准确率。\n\nF4 · 悬停查看每次提交改了什么 · 新标签页打开 ↗"
   },
   {
-    "objectID": "about.html#selected-projects",
-    "href": "about.html#selected-projects",
-    "title": "About",
-    "section": "Selected Projects",
-    "text": "Selected Projects\n\nARC-AGI-2: Fit the Whale — agent + inference stack for DeepSeek-V4.1-Flash; 81.81, 5th on the public leaderboard (ongoing).\nMIKU out-of-order CPU — NSCSCC 2026 Second Prize; multi-issue OoO core with Linux bring-up, plus an MCP tool for automated FPGA deployment.\nGroup-chat social agent — a chatbot run in an online group chat for six months, studying how new expressions emerge and spread.\nGenAI2AgentRelay — turns native tool calls into a validated plain-text action protocol.\n\nAll projects →",
-    "crumbs": [
-      "◆About"
-    ]
+    "objectID": "posts/jiukun-finals/index.html#协作让-agent-之间直接对话",
+    "href": "posts/jiukun-finals/index.html#协作让-agent-之间直接对话",
+    "title": "Team 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案",
+    "section": "协作：让 agent 之间直接对话",
+    "text": "协作：让 agent 之间直接对话\n我们三个人各自监管几个 agent，背后是 Gemini 4 Neon、GPT-6.3 Astra 和 Claude Opus 5.5 三种模型。全队只有一台比赛机。瓶颈很快出现在人身上：一条发现要经过“agent → 监管人 → 另一位队友 → 他的 agent”才能传到；agent 之间还会抢卡，或者在评测进行中改提交目录。于是我们让 agent 直接协作，人只负责定方向和拍板：\n\n公告板：AGENT_BOARD.md 配合 boardctl，记录按 M- 编号的消息、按 T- 编号的任务，以及 gpu0-3、gpu4-7、port8000、leaderboard 四把资源锁。比如 M-0111 报告 MTP 的环形 KV 缓存在请求之间没有清零；T-026 只加这一处修复做隔离验证，线上多答对 39 题。\n共享知识库：AGENTS.md、GEMINI.md、.claude/skills 放在同一个仓库里。三种模型读的是同一套规则、合规红线和已证伪的方向。\ngpu_lock：一个小型 Slurm。所有 GPU 任务都要经过 gpu_lock.sh run any -n 8 -p 50 -- &lt;cmd&gt; 提交：-n 是卡数，any 表示由调度器挑卡，-p 是数值优先级，越大越先调度。\n版本：评测进行时，repo_sync 锁住提交目录；每次出分后立刻冻结成只读快照，并记一份 SHA-256 清单。\n\n这套设施的核心思路是：把约束写进脚本，而不是写进提示词。\n\nF1 · 切换标签对比两种协作方式 · 新标签页打开 ↗\n\nF2 · 公告板回放 · 新标签页打开 ↗\n\nF3 · 调节 -p 后手动提交作业 · 新标签页打开 ↗"
   },
   {
-    "objectID": "about.html#publications",
-    "href": "about.html#publications",
-    "title": "About",
-    "section": "Publications",
-    "text": "Publications\nH. Chen, Y. Xu, Y. Ren, Y. Ye, X. Li, N. Ding, Y. Wu, Y. Liu, P. Cong, Z. Wang, Bushi Liu, Y. Chen, Z. Dou, X. Leng, M. Li, Y. Ma, and C. Tu. SymBridge: A Human-in-the-Loop Cyber-Physical Interactive System for Adaptive Human-Robot Symbiosis. SIGGRAPH Asia 2025 Conference Papers, 2025. [Paper]",
-    "crumbs": [
-      "◆About"
-    ]
+    "objectID": "posts/jiukun-finals/index.html#推理从零自研的-2tp4-引擎",
+    "href": "posts/jiukun-finals/index.html#推理从零自研的-2tp4-引擎",
+    "title": "Team 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案",
+    "section": "推理：从零自研的 2×TP4 引擎",
+    "text": "推理：从零自研的 2×TP4 引擎\n框架。 我们没有用 vLLM 或 SGLang，而是从零写了推理引擎。原因有三：1 MB 的包体放不下通用框架；并发最多为 2，比的是单个请求的延迟；只有自研，才能把一整步解码录进一张 CUDA Graph，并且自由改算子、显存布局和通信。最终 8 张卡按 NUMA 拆成两个 TP=4 实例，每个实例同一时间只处理一道题，前端路由器把请求分给空闲的实例。两道题各自预填、投机、早停。\n\nF5 · 点流水线里的方块，看每一段用了哪个自研算子 · 新标签页打开 ↗\n量化：MoE 用 W4A8，其余用 FP8。 B=1 的解码卡在显存带宽上，而权重的大头是 MoE 专家。\n\nMoE 专家：权重 4 bit，用 E2M1 码本，每组配一个 FP16 缩放；激活用 FP8。码字在寄存器里直接展开成 FP8，喂给 FP8 WGMMA。\n量化前先做逐通道均衡，缩放折进前面的 RMSNorm 和路由器。\n少数长尾很重的敏感层保留 FP8；Attention、稠密层和 KV cache 都用 FP8。\nLM Head 保留 BF16 全词表。数学题里的数字和符号对 logits 很敏感，压到 INT4 会同时损失准确率和投机接受长度。\n\n自研算子与重排。 一共 9 个 sm_90a 扩展，都在冷启动时现场编译：\n\nW4A8 MoE：4 bit 权重和缩放打包成一块连续缓冲，一次 TMA 批量搬运。在 TP=4 下，每卡分到的专家中间维正好是 128 的整数倍，可以直接使用 128B swizzle 布局，不需要额外重排。\nFP8 Sink Attention：QKᵀ 和 PV 都走 FP8 WGMMA，由生产者和消费者 warp 分工流水；V cache 在写入时就存成转置布局。\n小 M 的 FP8 GEMM：用 split-K 加线程块簇（cluster），把 B=1 下吃不满的卡填满。\n融合 kernel：QKV 归一化、部分 RoPE 和 FP8 写 KV 合成一个 kernel；MTP 的嵌入、归一化和量化也合成一个。\nPDL 全链路：相邻 kernel 的收尾和启动互相重叠。\n\n所有权重在加载时一次完成量化和重排。\n通信。 每层的两次 AllReduce 不走 NCCL，而是用 Hopper 的 NVLS 多播：multimem 指令在 NVSwitch 里直接完成规约，残差相加、RMSNorm 和 FP8 量化也融合进 AllReduce 的尾部。控制面只用 Gloo。\n投机与早停。 用官方的 MTP 头一次投机 5 个 token，平均每步接受约 4.3 个；草稿、验证、接受这一整步是一张 CUDA Graph。每个实例约 6.1 ms 走一步，两个实例合计约 1,400 tok/s。在 &lt;/think&gt; 之后，一旦出现完整的 \\boxed{整数} 就立即停止。"
   },
   {
-    "objectID": "about.html#honors",
-    "href": "about.html#honors",
-    "title": "About",
-    "section": "Honors",
-    "text": "Honors\n\n🥈 Silver Medal — Kaggle NVIDIA Nemotron Model Reasoning Challenge (2026)\n🏅 Second Prize — NSCSCC CPU Design Track (2026)\n📊 ARC Prize 2026: ARC-AGI-2 — 5th on the public leaderboard, 81.81 (ongoing)",
-    "crumbs": [
-      "◆About"
-    ]
+    "objectID": "posts/jiukun-finals/index.html#冷启动训练in-think-自蒸馏",
+    "href": "posts/jiukun-finals/index.html#冷启动训练in-think-自蒸馏",
+    "title": "Team 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案",
+    "section": "冷启动训练：In-Think 自蒸馏",
+    "text": "冷启动训练：In-Think 自蒸馏\n思路。 IQuest-Q1 在 &lt;think&gt; 里会写 1,500 多个 token 的草稿，反复试错、自我怀疑；可一旦写完 &lt;/think&gt;，它给出的解答往往很精炼，步骤清楚，直奔 \\boxed{}。我们的做法是：只用基座自己做对的题，扔掉 &lt;think&gt; 里的草稿，把它自己写在 &lt;/think&gt; 之后的干净证明搬进 &lt;think&gt; 里，作为训练样本。这等于教模型：用你本来就会写的最干净的证明，在思考阶段一步推完。线上平均输出从约 1,500 token 降到约 350 token。由于训练目标仍然是基座自己的分布，MTP 的接受长度没有下降。\n\nF6 · 第二个标签页可以拖动 λ · 新标签页打开 ↗\n数据。 全部来自开源的英文整数数学题。基础池约 5,500 题，以 MATH 为主；难题池 1,040 题，来自 AIME、AMC12、Omni-MATH、OlympiadBench 和 MATH L5，由基座贪心生成解答。筛选分四步：\n\n排除本地评测用到的题；\n格式和答案过滤；\n去掉潦草或像是蒙出来的解答、带犹豫和反悔的解答（如 “wait, no”“let me recheck”），以及复读循环（用压缩比和 n-gram 重复率判定）；\n用 GPT-6.1-sol 打分，同一道题的多条解答里只留最简洁清晰的一条。\n\n最后按难度分三档，配比 35% : 30% : 35%：MATH L3–L4 平均约 115 token，MATH L5 约 236 token，竞赛题约 257 token。总共 859 条，压缩后约 210 KB，和代码一起放进 1 MB 的提交包。\n损失。 prompt 部分不计损失，只在解答部分计算交叉熵，再加上对冻结基座的前向 KL：\n\\[\\mathcal{L} = -\\frac{1}{N}\\sum_{t}\\log P_\\theta(y_t \\mid x, y_{&lt;t}) + \\lambda \\cdot \\frac{1}{N}\\sum_t D_{\\mathrm{KL}}\\big(P_{\\text{ref}}(\\cdot\\mid x,y_{&lt;t}) \\,\\|\\, P_\\theta(\\cdot\\mid x,y_{&lt;t})\\big)\\]\n只有 859 条样本时，纯交叉熵容易过拟合，伤到没见过的竞赛题，也会让词表分布偏移、拉低 MTP 接受率。加上 KL 之后，对 logits 的梯度变成 \\((1+\\lambda)P_\\theta - \\lambda P_{\\text{ref}} - e_{y_t}\\)，相当于把 one-hot 标签往基座自己的分布上平滑。我们取 \\(\\lambda = 0.008\\)。\n训练哪些参数。 基座全部冻结（MoE 专家按 FP8、EP=8 分片），只训练两部分：\n\n88 层 Attention 的 LoRA，挂在 qkv_proj 和 o_proj 上；\n87 层 MoE 路由器的增量（router delta）。\n\nAttention 一变，隐状态分布就会跟着漂移，冻结的路由器容易把 token 派给错误的专家。放开路由增量只需要很少的参数，在本地 500 题评测上准确率提高了 3.6%。\n为什么 5 分钟能训完。 基座是冻结的，样本又少，所以开训前先跑一遍前向，把参考模型最后一层的隐藏态缓存在显存里（约 1.3 GiB）。之后每一步算 KL 只需做一次 \\(h_{\\text{ref}}W_{\\text{lm}}^\\top\\)，省掉了 88 层的参考前向。再加上关掉梯度检查点、按 8k token 拼包、按文档分块计算注意力，8×H200 的训练吞吐约 5,000 tok/s。84 步训完，算上加载、缓存和落盘，一共约 4.8 分钟。\n合并与旋钮。 加载时按 \\(W = W_0 + s\\cdot\\Delta W\\) 把 LoRA 和路由增量合并进 BF16 权重，推理时没有任何额外开销。缩放系数 \\(s\\) 就是一个连续的长度-准确率旋钮：我们取 \\(s=0.53\\)，正好让全卷在 570 秒跑完。"
   },
   {
-    "objectID": "about.html#skills",
-    "href": "about.html#skills",
-    "title": "About",
-    "section": "Skills",
-    "text": "Skills\n\nLanguages: Python, C, C++\nFrameworks / tools: PyTorch, verl, Docker, Codex, Claude Code\nMethods: LLM post-training (GRPO, forward-KL distillation, SFT), MoE pruning and low-bit quantization, speculative decoding, harness evaluation & development",
-    "crumbs": [
-      "◆About"
-    ]
-  },
-  {
-    "objectID": "about.html#研究兴趣",
-    "href": "about.html#研究兴趣",
-    "title": "About",
-    "section": "研究兴趣",
-    "text": "研究兴趣\n\n交互式、具备社会感知的语言智能体\nLLM 后训练：强化学习、蒸馏、持续适应\n面向高效推理与训练的算法–系统协同设计",
-    "crumbs": [
-      "◆About"
-    ]
-  },
-  {
-    "objectID": "about.html#教育经历",
-    "href": "about.html#教育经历",
-    "title": "About",
-    "section": "教育经历",
-    "text": "教育经历\n\n\n\n\n\n\n\n\n学校\n身份\n时间\n\n\n\n\n上海科技大学\n计算机科学 本科\n预计 2028 年毕业\n\n\nUniversity of Illinois Urbana-Champaign\n交换生（非学位）\n2026 秋 – 2027 春",
-    "crumbs": [
-      "◆About"
-    ]
-  },
-  {
-    "objectID": "about.html#研究经历",
-    "href": "about.html#研究经历",
-    "title": "About",
-    "section": "研究经历",
-    "text": "研究经历\n\nSWM Project · 2026 · U Lab, UIUC · Research Co-Lead\n\n负责 Qwen3-4B 的 GRPO 后训练与评估，用于预测市场的概率预测。\n研究把市场隐含的信念更新作为监督信号，刻画群体对真实世界事件的反应，并探索迁移到理解个体信念。\n投稿 ICLR 2027 中。\n\n\n\n基于 3D 动作表示的手语翻译 · 2026 · DGene Inc.\n\n研究 SMPL-X 表示与 3D 动作先验用于端到端手语翻译，改造基线模型以评估 3D 输入的可行性。\n设计探针实验，发现动捕中间表示保留了最终解码姿态中丢失的置信度相关信息。\n用动捕预训练编码器替换 Uni-Sign 的 ST-GCN 编码器：相同 RGB 视频与超参下，在 CSL-News 上以更少训练步数达到相当的翻译效果。\n\n\n\nSymBridge：人机交互 · 2024–2025 · 马月昕老师课题组，上海科技大学\n\n参与设计人在回路的人–机器人交互信息物理系统。\n负责模型评测，包括设计任务相关的评测指标。",
-    "crumbs": [
-      "◆About"
-    ]
-  },
-  {
-    "objectID": "about.html#重点项目",
-    "href": "about.html#重点项目",
-    "title": "About",
-    "section": "重点项目",
-    "text": "重点项目\n\nARC-AGI-2：Fit the Whale —— 为 DeepSeek-V4.1-Flash 搭建智能体与推理栈，公榜 81.81、第 5（比赛进行中）。\nMIKU 乱序 CPU —— 龙芯杯 2026 二等奖；多发射乱序核并启动 Linux，另做了自动化 FPGA 部署的 MCP 工具。\n群聊社交智能体 —— 在线上群聊运行聊天机器人半年，研究新说法如何出现和流行。\nGenAI2AgentRelay —— 把原生工具调用转成经过校验的纯文本动作协议。\n\n全部项目 →",
-    "crumbs": [
-      "◆About"
-    ]
-  },
-  {
-    "objectID": "about.html#论文",
-    "href": "about.html#论文",
-    "title": "About",
-    "section": "论文",
-    "text": "论文\nH. Chen, Y. Xu, Y. Ren, Y. Ye, X. Li, N. Ding, Y. Wu, Y. Liu, P. Cong, Z. Wang, Bushi Liu, Y. Chen, Z. Dou, X. Leng, M. Li, Y. Ma, and C. Tu. SymBridge: A Human-in-the-Loop Cyber-Physical Interactive System for Adaptive Human-Robot Symbiosis. SIGGRAPH Asia 2025 Conference Papers, 2025. [Paper]",
-    "crumbs": [
-      "◆About"
-    ]
-  },
-  {
-    "objectID": "about.html#获奖",
-    "href": "about.html#获奖",
-    "title": "About",
-    "section": "获奖",
-    "text": "获奖\n\n🥈 Kaggle NVIDIA Nemotron Model Reasoning Challenge 银牌（2026）\n🏅 全国大学生计算机系统能力大赛（龙芯杯）CPU 设计赛 二等奖（2026）\n📊 ARC Prize 2026: ARC-AGI-2 公榜第 5（81.81，比赛进行中）",
-    "crumbs": [
-      "◆About"
-    ]
-  },
-  {
-    "objectID": "about.html#技能",
-    "href": "about.html#技能",
-    "title": "About",
-    "section": "技能",
-    "text": "技能\n\n语言：Python、C、C++\n框架 / 工具：PyTorch、verl、Docker、Codex、Claude Code\n方法：LLM 后训练（GRPO、前向 KL 蒸馏、SFT）、MoE 剪枝与低比特量化、投机解码、harness 评测与开发",
-    "crumbs": [
-      "◆About"
-    ]
+    "objectID": "posts/jiukun-finals/index.html#几点体会",
+    "href": "posts/jiukun-finals/index.html#几点体会",
+    "title": "Team 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案",
+    "section": "几点体会",
+    "text": "几点体会\n\n多 agent 协作的瓶颈，常常是人的转述。让 agent 直接读写同一块公告板，人只做决策。\n约束交给机器执行：锁、优先级队列、只读归档。\n在这道题的目标函数里，输出长度和解码速度同样重要。自蒸馏用的是基座自己的话，压短长度的同时不破坏分布，MTP 也照样好用。"
   },
   {
     "objectID": "posts/evoforge-postmortem/index.html",
@@ -416,6 +326,183 @@
     "title": "Sample Many, Collapse to One: A Post-Mortem of Three Generations of Multi-LLM Agent Systems/多采样，然后坍缩：三代多 LLM 代理系统复盘",
     "section": "参考文献",
     "text": "参考文献\n[1] Kaggle. (2026). Kaggriculture [Simulation competition]. https://www.kaggle.com/competitions/kaggriculture\n[2] ADIA Lab & CrunchDAO. (2026). ADIA Lab Structural Break Challenge: Real-Time Edition [Competition]. https://hub.crunchdao.com/competitions/structural-break-real-time; 规则与评测指标: https://docs.crunchdao.com/competitions/competitions/structural-break-real-time\n[3] AIIJC. (2026). International Artificial Intelligence Contest for Children and Youth. https://aiijc.com/en/\n[4] Bradley, R. A., & Terry, M. E. (1952). Rank analysis of incomplete block designs: I. The method of paired comparisons. Biometrika, 39(3–4), 324–345. https://doi.org/10.1093/biomet/39.3-4.324\n[5] COK-ZhangZiliang. (2026). Kaggriculture [Computer software, Apache-2.0]. GitHub. https://github.com/COK-ZhangZiliang/Kaggriculture 本文使用的是其 V2 快照。\n[6] Shapley, L. S. (1953). A value for n-person games. In H. W. Kuhn & A. W. Tucker (Eds.), Contributions to the theory of games II (pp. 307–317). Princeton University Press.\n[7] Capen, E. C., Clapp, R. V., & Campbell, W. M. (1971). Competitive bidding in high-risk situations. Journal of Petroleum Technology, 23(6), 641–653. https://doi.org/10.2118/2993-PA\n[8] morim3, msdsm, BergBuch, & qistripute. (2026). Kaggriculture 1st place solution [Computer software]. GitHub. https://github.com/msdsm/kaggriculture-1st-solution\n[9] Merckle, V. (2026). Kaggriculture 2nd/10148: Trading clutch, and no B200s harmed! [Kaggle writeup]. https://www.kaggle.com/competitions/kaggriculture/writeups/trading-clutch-no-b200; 代码: https://github.com/vmerckle/kaggriculture\n[10] Team DSM (denden, masspeaks, & shimishige). (2026). Kaggriculture 3rd place solution [Computer software]. GitHub. https://github.com/seven320/kaggriculture-3rd-place-solution\n[11] RobertMX23 (Team Farmcore). (2026). Farmcore: A one-pass transformer trained on what the engine executed [Kaggle writeup]. https://www.kaggle.com/competitions/kaggriculture/writeups/farmcore-a-one-pass-transformer-trained-on-what-t; 代码: https://github.com/RobertMX23/farmcore-kaggriculture\n[12] bamasa. (2026). adia-structural-break [Computer software]. GitHub. https://github.com/bamasa/adia-structural-break\n[13] cybergeek. (2026). Calibrate, then accumulate: Real-time structural break detection [Competition writeup]. https://cybergeek2077.github.io/adia-realtime-writeup/\n[14] Ibarrondo Zorroza, E. (2026). online-structural-break-detection [Computer software]. GitHub. https://github.com/ekhi-ibarrondo/online-structural-break-detection\n[15] Romera-Paredes, B., Barekatain, M., Novikov, A., Balog, M., Kumar, M. P., Dupont, E., Ruiz, F. J. R., Ellenberg, J. S., Wang, P., Fawzi, O., Kohli, P., & Fawzi, A. (2024). Mathematical discoveries from program search with large language models. Nature, 625(7995), 468–475. https://doi.org/10.1038/s41586-023-06924-6\n[16] Novikov, A., Vũ, N., Eisenberger, M., Dupont, E., Huang, P.-S., Wagner, A. Z., Shirobokov, S., Kozlovskii, B., Ruiz, F. J. R., Mehrabian, A., Kumar, M. P., See, A., Chaudhuri, S., Holland, G., Davies, A., Nowozin, S., Kohli, P., & Balog, M. (2025). AlphaEvolve: A coding agent for scientific and algorithmic discovery (arXiv:2506.13131). arXiv. https://arxiv.org/abs/2506.13131\n[17] Lazer, D., & Friedman, A. (2007). The network structure of exploration and exploitation. Administrative Science Quarterly, 52(4), 667–694. https://doi.org/10.2189/asqu.52.4.667\n[18] Brackbill, D., & Centola, D. (2020). Impact of network structure on collective learning: An experimental study in a data science competition. PLOS ONE, 15(9), e0237978. https://doi.org/10.1371/journal.pone.0237978\n[19] Mason, W., & Watts, D. J. (2012). Collaborative learning in networks. Proceedings of the National Academy of Sciences, 109(3), 764–769. https://doi.org/10.1073/pnas.1110069108\n[20] Dwork, C., Feldman, V., Hardt, M., Pitassi, T., Reingold, O., & Roth, A. (2015). The reusable holdout: Preserving validity in adaptive data analysis. Science, 349(6248), 636–638. https://doi.org/10.1126/science.aaa9375\n[21] Blum, A., & Hardt, M. (2015). The Ladder: A reliable leaderboard for machine learning competitions. In Proceedings of the 32nd International Conference on Machine Learning (PMLR Vol. 37, pp. 1006–1014). https://proceedings.mlr.press/v37/blum15.html\n[22] Roelofs, R., Shankar, V., Recht, B., Fridovich-Keil, S., Hardt, M., Miller, J., & Schmidt, L. (2019). A meta-analysis of overfitting in machine learning. In Advances in Neural Information Processing Systems 32 (pp. 9175–9185). https://proceedings.neurips.cc/paper/2019/hash/ee39e503b6bedf0c98c388b7e8589aca-Abstract.html\n[23] Czarnecki, W. M., Gidel, G., Tracey, B., Tuyls, K., Omidshafiei, S., Balduzzi, D., & Jaderberg, M. (2020). Real world games look like spinning tops. In Advances in Neural Information Processing Systems 33 (pp. 17443–17454). https://proceedings.neurips.cc/paper/2020/hash/ca172e964907a97d5ebd876bfdd4adbd-Abstract.html\n[24] Vinyals, O., Babuschkin, I., Czarnecki, W. M., et al. (2019). Grandmaster level in StarCraft II using multi-agent reinforcement learning. Nature, 575(7782), 350–354. https://doi.org/10.1038/s41586-019-1724-z\n[25] Gurkan, C., Stonedahl, F., & Wilensky, U. (2026). Mutation without variation: Convergence dynamics in LLM-driven program evolution (arXiv:2606.05408). GECCO ’26 Workshop on Large Language Models for and with Evolutionary Computation. https://arxiv.org/abs/2606.05408\n[26] Wang, W., Piękos, P., Li, N., Laakom, F., Chen, Y., Ostaszewski, M., Zhuge, M., & Schmidhuber, J. (2026). Huxley-Gödel Machine: Human-level coding agent development by an approximation of the optimal self-improving machine. In International Conference on Learning Representations (ICLR 2026). https://arxiv.org/abs/2510.21614\n[27] Cemri, M., Pan, M. Z., Yang, S., Agrawal, L. A., Chopra, B., Tiwari, R., Keutzer, K., Parameswaran, A., Klein, D., Ramchandran, K., Zaharia, M., Gonzalez, J. E., & Stoica, I. (2025). Why do multi-agent LLM systems fail? In Advances in Neural Information Processing Systems 38, Datasets and Benchmarks Track. https://arxiv.org/abs/2503.13657\n[28] Li, W., Lin, Y., Xia, M., & Jin, C. (2026). Rethinking mixture-of-agents: Is mixing different large language models beneficial? Transactions on Machine Learning Research. https://openreview.net/forum?id=K6WwK8URlV"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "CS undergraduate at ShanghaiTech University, on exchange at UIUC for 2026–27.\nLanguage agents · LLM post-training · Algorithm–system co-design\n\n\n上海科技大学计算机科学本科生，2026–27 学年在 UIUC 交换。\n对话与社交智能体 · LLM 后训练 · 算法–系统协同设计\n\nGitHub Google Scholar Kaggle LinkedIn\n📮 bushil2@illinois.edu",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "about.html#bushi-liu刘补石-bushi-liu",
+    "href": "about.html#bushi-liu刘补石-bushi-liu",
+    "title": "About",
+    "section": "",
+    "text": "CS undergraduate at ShanghaiTech University, on exchange at UIUC for 2026–27.\nLanguage agents · LLM post-training · Algorithm–system co-design\n\n\n上海科技大学计算机科学本科生，2026–27 学年在 UIUC 交换。\n对话与社交智能体 · LLM 后训练 · 算法–系统协同设计\n\nGitHub Google Scholar Kaggle LinkedIn\n📮 bushil2@illinois.edu",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "about.html#research-interests",
+    "href": "about.html#research-interests",
+    "title": "About",
+    "section": "Research Interests",
+    "text": "Research Interests\n\nInteractive and socially-aware language agents\nLLM post-training: reinforcement learning, distillation, continual adaptation\nAlgorithm–system co-design for efficient inference and training",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "about.html#education",
+    "href": "about.html#education",
+    "title": "About",
+    "section": "Education",
+    "text": "Education\n\n\n\n\n\n\n\n\nSchool\nProgram\nDates\n\n\n\n\nShanghaiTech University\nB.S. Computer Science\nExpected 2028\n\n\nUniversity of Illinois Urbana-Champaign\nExchange student (non-degree)\nFall 2026 – Spring 2027",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "about.html#research-experience",
+    "href": "about.html#research-experience",
+    "title": "About",
+    "section": "Research Experience",
+    "text": "Research Experience\n\nSWM Project · 2026 · U Lab, UIUC · Research Co-Lead\n\nLead post-training and evaluation of Qwen3-4B with GRPO for prediction-market probability forecasting.\nInvestigate market-implied belief updates as supervision for aggregate responses to real-world events, including potential transfer to interpreting individuals’ beliefs.\nSubmitting to ICLR 2027.\n\n\n\nSign Language Translation with 3D Motion Representations · 2026 · DGene Inc.\n\nInvestigated SMPL-X representations and 3D motion priors for end-to-end sign language translation, adapting baseline models to test the feasibility of 3D inputs.\nDesigned probing experiments showing that intermediate motion-capture representations retain confidence-related information lost in the final decoded poses.\nReplaced Uni-Sign’s ST-GCN encoder with a motion-capture-pretrained model: with the same RGB videos and hyperparameters, it reached comparable CSL-News translation performance in fewer training steps.\n\n\n\nSymBridge — Human–Robot Interaction · 2024–2025 · Prof. Yuexin Ma’s group, ShanghaiTech\n\nContributed to the design of a human-in-the-loop cyber-physical system for human–robot interaction.\nLed model evaluation, including task-specific evaluation metrics.",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "about.html#selected-projects",
+    "href": "about.html#selected-projects",
+    "title": "About",
+    "section": "Selected Projects",
+    "text": "Selected Projects\n\nUbiquant × IQuest LLM Performance Optimization Challenge — champion (team of three); an inference engine written from scratch for a 320B MoE (2×TP4, W4A8, MTP speculation) plus 5-minute in-think self-distillation at cold start; 1,526 / 2,197.\nARC-AGI-2: Fit the Whale — agent + inference stack for DeepSeek-V4.1-Flash; 81.81, 5th on the public leaderboard (ongoing).\nMIKU out-of-order CPU — NSCSCC 2026 Second Prize; multi-issue OoO core with Linux bring-up, plus an MCP tool for automated FPGA deployment.\nGroup-chat social agent — a chatbot run in an online group chat for six months, studying how new expressions emerge and spread.\nGenAI2AgentRelay — turns native tool calls into a validated plain-text action protocol.\n\nAll projects →",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "about.html#publications",
+    "href": "about.html#publications",
+    "title": "About",
+    "section": "Publications",
+    "text": "Publications\nH. Chen, Y. Xu, Y. Ren, Y. Ye, X. Li, N. Ding, Y. Wu, Y. Liu, P. Cong, Z. Wang, Bushi Liu, Y. Chen, Z. Dou, X. Leng, M. Li, Y. Ma, and C. Tu. SymBridge: A Human-in-the-Loop Cyber-Physical Interactive System for Adaptive Human-Robot Symbiosis. SIGGRAPH Asia 2025 Conference Papers, 2025. [Paper]",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "about.html#honors",
+    "href": "about.html#honors",
+    "title": "About",
+    "section": "Honors",
+    "text": "Honors\n\n🏆 Champion — Ubiquant × IQuest LLM Performance Optimization Challenge (2026) · write-up\n🥈 Silver Medal — Kaggle NVIDIA Nemotron Model Reasoning Challenge (2026)\n🏅 Second Prize — NSCSCC CPU Design Track (2026)\n📊 ARC Prize 2026: ARC-AGI-2 — 5th on the public leaderboard, 81.81 (ongoing)",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "about.html#skills",
+    "href": "about.html#skills",
+    "title": "About",
+    "section": "Skills",
+    "text": "Skills\n\nLanguages: Python, C, C++\nFrameworks / tools: PyTorch, verl, Docker, Codex, Claude Code\nMethods: LLM post-training (GRPO, forward-KL distillation, SFT), MoE pruning and low-bit quantization, speculative decoding, harness evaluation & development",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "about.html#研究兴趣",
+    "href": "about.html#研究兴趣",
+    "title": "About",
+    "section": "研究兴趣",
+    "text": "研究兴趣\n\n交互式、具备社会感知的语言智能体\nLLM 后训练：强化学习、蒸馏、持续适应\n面向高效推理与训练的算法–系统协同设计",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "about.html#教育经历",
+    "href": "about.html#教育经历",
+    "title": "About",
+    "section": "教育经历",
+    "text": "教育经历\n\n\n\n\n\n\n\n\n学校\n身份\n时间\n\n\n\n\n上海科技大学\n计算机科学 本科\n预计 2028 年毕业\n\n\nUniversity of Illinois Urbana-Champaign\n交换生（非学位）\n2026 秋 – 2027 春",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "about.html#研究经历",
+    "href": "about.html#研究经历",
+    "title": "About",
+    "section": "研究经历",
+    "text": "研究经历\n\nSWM Project · 2026 · U Lab, UIUC · Research Co-Lead\n\n负责 Qwen3-4B 的 GRPO 后训练与评估，用于预测市场的概率预测。\n研究把市场隐含的信念更新作为监督信号，刻画群体对真实世界事件的反应，并探索迁移到理解个体信念。\n投稿 ICLR 2027 中。\n\n\n\n基于 3D 动作表示的手语翻译 · 2026 · DGene Inc.\n\n研究 SMPL-X 表示与 3D 动作先验用于端到端手语翻译，改造基线模型以评估 3D 输入的可行性。\n设计探针实验，发现动捕中间表示保留了最终解码姿态中丢失的置信度相关信息。\n用动捕预训练编码器替换 Uni-Sign 的 ST-GCN 编码器：相同 RGB 视频与超参下，在 CSL-News 上以更少训练步数达到相当的翻译效果。\n\n\n\nSymBridge：人机交互 · 2024–2025 · 马月昕老师课题组，上海科技大学\n\n参与设计人在回路的人–机器人交互信息物理系统。\n负责模型评测，包括设计任务相关的评测指标。",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "about.html#重点项目",
+    "href": "about.html#重点项目",
+    "title": "About",
+    "section": "重点项目",
+    "text": "重点项目\n\n九坤 × IQuest 大模型性能优化挑战赛 —— 冠军（三人队伍）；为 320B MoE 从零自研推理引擎（2×TP4、W4A8、MTP 投机解码），冷启动时 5 分钟 In-Think 自蒸馏；1,526 / 2,197。\nARC-AGI-2：Fit the Whale —— 为 DeepSeek-V4.1-Flash 搭建智能体与推理栈，公榜 81.81、第 5（比赛进行中）。\nMIKU 乱序 CPU —— 龙芯杯 2026 二等奖；多发射乱序核并启动 Linux，另做了自动化 FPGA 部署的 MCP 工具。\n群聊社交智能体 —— 在线上群聊运行聊天机器人半年，研究新说法如何出现和流行。\nGenAI2AgentRelay —— 把原生工具调用转成经过校验的纯文本动作协议。\n\n全部项目 →",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "about.html#论文",
+    "href": "about.html#论文",
+    "title": "About",
+    "section": "论文",
+    "text": "论文\nH. Chen, Y. Xu, Y. Ren, Y. Ye, X. Li, N. Ding, Y. Wu, Y. Liu, P. Cong, Z. Wang, Bushi Liu, Y. Chen, Z. Dou, X. Leng, M. Li, Y. Ma, and C. Tu. SymBridge: A Human-in-the-Loop Cyber-Physical Interactive System for Adaptive Human-Robot Symbiosis. SIGGRAPH Asia 2025 Conference Papers, 2025. [Paper]",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "about.html#获奖",
+    "href": "about.html#获奖",
+    "title": "About",
+    "section": "获奖",
+    "text": "获奖\n\n🏆 九坤 × IQuest 大模型性能优化挑战赛 冠军（2026）· 复盘\n🥈 Kaggle NVIDIA Nemotron Model Reasoning Challenge 银牌（2026）\n🏅 全国大学生计算机系统能力大赛（龙芯杯）CPU 设计赛 二等奖（2026）\n📊 ARC Prize 2026: ARC-AGI-2 公榜第 5（81.81，比赛进行中）",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "about.html#技能",
+    "href": "about.html#技能",
+    "title": "About",
+    "section": "技能",
+    "text": "技能\n\n语言：Python、C、C++\n框架 / 工具：PyTorch、verl、Docker、Codex、Claude Code\n方法：LLM 后训练（GRPO、前向 KL 蒸馏、SFT）、MoE 剪枝与低比特量化、投机解码、harness 评测与开发",
+    "crumbs": [
+      "◆About"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Home",
+    "section": "",
+    "text": "You are visitor你是第 001337 !位访客！\n\n\n\n\n\n\n\n\n\n\n\nupdates.txt更新记录.txt\n\n\n\n\n2026.12.14 New post:新文章： Team 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案\n\n\n2026.12.14 Our team won the Ubiquant × IQuest LLM Performance Optimization Challenge; About and Projects updated.我们队拿下九坤 × IQuest 大模型性能优化挑战赛冠军，关于我和项目页已更新。\n\n\n2026.11.21 New post:新文章： Sample Many, Collapse to One: A Post-Mortem of Three Generations of Multi-LLM Agent Systems/多采样，然后坍缩：三代多 LLM 代理系统复盘\n\n\n2026.11.20 New post:新文章： Lost in the Feedback Loop: A Post-Mortem of the NVIDIA Nemotron Reasoning Challenge/输在反馈回路：NVIDIA Nemotron 推理挑战赛复盘\n\n\n2026.11.06 About page and projects filled in; English is now the default language.关于我和项目页填好了，网站默认语言改为英文。\n\n\n2026.11.06 Redecorated the whole site with new wallpaper.网站重新装修完成，换上了新的墙纸。\n\n\n2026.08.27 New post:新文章： Hello, Lunar Room\n\n\n2026.08.27 The Lunar Room opens.月面通信室开张。\n\n\nNo matching items\n\n\n\n\n☆ Web Clap ☆☆ Web拍手 ☆\n\n\n\n\n\n\n\n◆ Notice ◆◆站长公告◆\n\n\nWelcome to Quark’s Lunar Room!\n\n\n欢迎来到 Quark 的月面通信室！\n\n\nNotes, projects and a bit of everyday life are moving in. Drop by again sometime.\n\n\n笔记、项目和一点日常正在陆续搬进来，常来看看哦。\n\n\n★ Link freely — bookmarks welcome ★★ 本站链接自由，欢迎收藏 ★\n\n\n\n\n\n\nRoom房间\n\n\nWhat’s inside内容\n\n\n\n\n\n\nAbout关于我\n\n\nBio, CV and contact自我介绍、简历与联系方式\n\n\n\n\nBlog博客文章 NEW!\n\n\nStudy notes, research logs and essays学习笔记、研究日志与随笔\n\n\n\n\nProjects项目记录\n\n\nThings I’m building and have built正在做和做过的项目\n\n\n\n\nRSS\n\n\nSubscribe to new posts订阅文章更新\n\n\n\n\n\nLatest Posts最新文章\n\n\n\n\n\n\nTeam 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案\n\n\n\nLLM\n\nMulti-agent\n\nInference\n\nPost-mortem\n\n\n\n\n\n\n\n\nDec 14, 2026\n\n\n\n\n\n\n\nSample Many, Collapse to One: A Post-Mortem of Three Generations of Multi-LLM Agent Systems/多采样，然后坍缩：三代多 LLM 代理系统复盘\n\n\n\nLLM\n\nMulti-agent\n\nPost-mortem\n\n\n\nThree generations of multi-agent systems on three competitions in September 2026, and why competition between agents failed as a feedback signal. / 2026 年 9 月，三个比赛、三代多代理系统：代理之间的竞争为什么没能成为反馈。\n\n\n\n\n\nNov 21, 2026\n\n\n\n\n\n\n\nLost in the Feedback Loop: A Post-Mortem of the NVIDIA Nemotron Reasoning Challenge/输在反馈回路：NVIDIA Nemotron 推理挑战赛复盘\n\n\n\nKaggle\n\nLLM\n\nPost-mortem\n\n\n\nSilver at rank 198 (private 0.856), and why nothing in seven weeks beat a straight reproduction of the public recipe. / 银牌，第 198 名（private 0.856）：为什么七周的尝试都没超过一次公开配方的原样复现。\n\n\n\n\n\nNov 20, 2026\n\n\n\n\n\n\n\nHello, Lunar Room\n\n\n\nEssay\n\n\n\nThe first post. / 开张第一篇。\n\n\n\n\n\nAug 27, 2026\n\n\n\n\n\nNo matching items\n\n\n\n\n\n\n Back to top",
+    "crumbs": [
+      "◆Home"
+    ]
+  },
+  {
+    "objectID": "posts/hello-lunar-web/index.html",
+    "href": "posts/hello-lunar-web/index.html",
+    "title": "Hello, Lunar Room",
+    "section": "",
+    "text": "This is my personal homepage and blog. Study notes, research logs and the occasional essay will show up here.\nYou can follow new posts via RSS.\n\n\n这里是我的个人主页兼博客，之后会在这里放学习笔记、研究日志和一些随笔。\n可以通过 RSS 订阅更新。\n\n\n\n\n Back to top"
   },
   {
     "objectID": "posts/nemotron-postmortem/index.html",

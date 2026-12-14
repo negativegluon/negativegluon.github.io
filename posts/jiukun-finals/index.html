@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-14">
+
+<title>Ubiquant × IQuest LLM Performance Optimization Challenge: champion solution – Quark's Lunar Room</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../../assets/images/moon-mark.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-5c898f9dcdb6275d8cf722f1edd57c0d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  try { if (localStorage.getItem('quark-lang') === 'zh') document.documentElement.classList.add('lang-zh'); } catch (e) {}
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../assets/css/retro.css">
+<meta property="og:title" content="Ubiquant × IQuest LLM Performance Optimization Challenge: champion solution">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://negativegluon.github.io/posts/jiukun-finals/figs/cover.png">
+<meta property="og:site_name" content="Quark's Lunar Room">
+<meta property="og:image:height" content="900">
+<meta property="og:image:width" content="1600">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">
+      ☽QUARK☾の部屋
+      </li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../../index.html" class="sidebar-logo-link">
+      <img src="../../assets/images/moon-mark.svg" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">☽QUARK☾の部屋</a> 
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">◆Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">◆About</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../writing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">◆Blog</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../projects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">◆Projects</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="en">Team <span class="mujica-egg">募集卡</span> · Ubiquant × IQuest LLM Performance Optimization Challenge · <span style="white-space:nowrap">Champion Solution</span></span><span class="feed-sep">/</span><span class="zh">募集卡队 · 九坤 × IQuest <span style="white-space:nowrap">大模型性能优化挑战赛</span> · <span style="white-space:nowrap">冠军方案</span></span></h1>
+<p class="subtitle lead"><span class="en">A Bulletin Board, a GPU Lock and a Swarm of Agents</span><span class="zh">一块公告板、一把 GPU 锁和一群 agent</span></p>
+  <div class="quarto-categories">
+    <div class="quarto-category">LLM</div>
+    <div class="quarto-category">Multi-agent</div>
+    <div class="quarto-category">Inference</div>
+    <div class="quarto-category">Post-mortem</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 14, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="en">
+<blockquote class="blockquote">
+<p>Team 募集卡: <a href="https://www.kaggle.com/guoqingu">Guoqin Gu</a>, <a href="https://zambar.dev">Zebang He</a> and me.</p>
+</blockquote>
+<section id="result" class="level2">
+<h2 class="anchored" data-anchor-id="result">Result</h2>
+<p>The final asked for an OpenAI-compatible inference service for IQuest-Q1, a 320B MoE model, on a single 8×H200 node. With at most 2 concurrent requests, the service had to answer as many of 2,197 math problems correctly as it could within 600 seconds. Cold start, including optional on-site fine-tuning, was capped at 20 minutes, the code package at 1 MB, and no external weights were allowed.</p>
+<p>Our team won first place with <strong>1,526 / 2,197</strong> (69.46%). The full set ran in 570 seconds, and the final version decoded at <strong>1,412.6 tok/s</strong>.</p>
+<p>The objective is roughly:</p>
+<p><span class="math display">\[\text{correct} \approx \min\left(2197,\ \frac{600 \times \text{throughput}}{\text{mean output length}}\right) \times \text{accuracy}\]</span></p>
+<p>So we worked on two fronts: the inference engine pushed throughput up, and cold-start training pushed output length down while keeping accuracy.</p>
+<iframe class="fig-embed" src="figs/F4_timeline_en.html" title="How the score evolved on finals day" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F4 · Hover to see what each submission changed · <a href="figs/F4_timeline_en.html" target="_blank" rel="noopener">Open in new tab ↗</a></p>
+</section>
+<section id="collaboration-letting-agents-talk-to-each-other" class="level2">
+<h2 class="anchored" data-anchor-id="collaboration-letting-agents-talk-to-each-other">Collaboration: letting agents talk to each other</h2>
+<p>Each of the three of us supervised a few agents, running on three models: Gemini 4 Neon, GPT-6.3 Astra and Claude Opus 5.5. The team had a single competition machine. The bottleneck soon turned out to be us. A finding had to travel “agent → its supervisor → another teammate → that teammate’s agent” before it arrived. Agents also fought over GPUs, or changed the submission directory while an evaluation was running. So we had the agents collaborate directly, and the humans only set direction and made the calls:</p>
+<ul>
+<li><strong>Bulletin board</strong>: <code>AGENT_BOARD.md</code> with <code>boardctl</code>. It holds messages numbered <code>M-</code>, tasks numbered <code>T-</code>, and four resource locks: <code>gpu0-3</code>, <code>gpu4-7</code>, <code>port8000</code> and <code>leaderboard</code>. For example, <code>M-0111</code> reported that MTP’s ring KV cache was not cleared between requests; <code>T-026</code> added only that fix as an isolated check, and it answered 39 more problems correctly online.</li>
+<li><strong>Shared knowledge base</strong>: <code>AGENTS.md</code>, <code>GEMINI.md</code> and <code>.claude/skills</code> live in the same repo. All three models read the same rules, the same compliance red lines and the same list of directions already ruled out.</li>
+<li><strong>gpu_lock</strong>: a tiny Slurm. Every GPU job is submitted through <code>gpu_lock.sh run any -n 8 -p 50 -- &lt;cmd&gt;</code>: <code>-n</code> is the number of GPUs, <code>any</code> lets the scheduler pick them, and <code>-p</code> is a numeric priority, higher first.</li>
+<li><strong>Versions</strong>: while an evaluation runs, <code>repo_sync</code> locks the submission directory. As soon as a score comes back, that version is frozen into a read-only snapshot with a SHA-256 manifest.</li>
+</ul>
+<p>The idea behind all of this: put constraints in scripts, not in prompts.</p>
+<iframe class="fig-embed" src="figs/F1_relay_en.html" title="Simulated message delivery: human relay vs. agents talking directly" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F1 · Switch tabs to compare the two ways of working · <a href="figs/F1_relay_en.html" target="_blank" rel="noopener">Open in new tab ↗</a></p>
+<iframe class="fig-embed" src="figs/F2_board_en.html" title="Bulletin board replay" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F2 · Bulletin board replay · <a href="figs/F2_board_en.html" target="_blank" rel="noopener">Open in new tab ↗</a></p>
+<iframe class="fig-embed" src="figs/F3_gpulock_en.html" title="gpu_lock scheduling simulation" loading="lazy" style="width:100%;height:640px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F3 · Set -p, then submit jobs by hand · <a href="figs/F3_gpulock_en.html" target="_blank" rel="noopener">Open in new tab ↗</a></p>
+</section>
+<section id="inference-a-2tp4-engine-written-from-scratch" class="level2">
+<h2 class="anchored" data-anchor-id="inference-a-2tp4-engine-written-from-scratch">Inference: a 2×TP4 engine written from scratch</h2>
+<p><strong>Framework.</strong> We did not use vLLM or SGLang; we wrote the engine from scratch, for three reasons. A general-purpose framework does not fit in a 1 MB package. With concurrency capped at 2, what matters is single-request latency. And only our own engine let us capture a whole decode step in one CUDA Graph and change kernels, memory layout and communication freely. In the end the 8 GPUs were split by NUMA node into two TP=4 instances. Each instance handles one problem at a time, and a front-end router sends each request to an idle instance. The two problems prefill, speculate and stop early independently.</p>
+<iframe class="fig-embed" src="figs/F5_step_en.html" title="The 2×TP4 architecture and the pipeline of one decode step" loading="lazy" style="width:100%;height:640px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F5 · Click a block in the pipeline to see which custom kernel it uses · <a href="figs/F5_step_en.html" target="_blank" rel="noopener">Open in new tab ↗</a></p>
+<p><strong>Quantization: W4A8 for MoE, FP8 for the rest.</strong> Decoding at B=1 is bound by memory bandwidth, and most of the weights are MoE experts.</p>
+<ul>
+<li>MoE experts: 4-bit weights with an E2M1 codebook and one FP16 scale per group; FP8 activations. Codes are expanded to FP8 directly in registers and fed to FP8 WGMMA.</li>
+<li>Before quantizing, we apply per-channel equalization and fold the scales into the preceding RMSNorm and the router.</li>
+<li>A few sensitive layers with heavy tails stay in FP8. Attention, dense layers and the KV cache are all FP8.</li>
+<li>The LM head stays BF16 over the full vocabulary. In math problems, logits for digits and symbols are sensitive; squeezing the head to INT4 costs both accuracy and speculative acceptance length.</li>
+</ul>
+<p><strong>Custom kernels and re-layout.</strong> Nine <code>sm_90a</code> extensions in total, all compiled on site during cold start:</p>
+<ul>
+<li><strong>W4A8 MoE</strong>: 4-bit weights and scales are packed into one contiguous buffer and moved in a single TMA bulk copy. Under TP=4 the per-GPU expert intermediate size is an exact multiple of 128, so the 128B swizzle layout applies directly with no extra re-layout.</li>
+<li><strong>FP8 sink attention</strong>: both QKᵀ and PV run on FP8 WGMMA, pipelined across producer and consumer warps; the V cache is stored transposed at write time.</li>
+<li><strong>Small-M FP8 GEMM</strong>: split-K plus thread-block clusters, to fill a GPU that B=1 cannot saturate.</li>
+<li><strong>Fused kernels</strong>: QKV normalization, partial RoPE and the FP8 KV write in one kernel; MTP’s embedding, normalization and quantization in another.</li>
+<li><strong>PDL end to end</strong>: the tail of each kernel overlaps the launch of the next.</li>
+</ul>
+<p>All weights are quantized and re-laid-out once, at load time.</p>
+<p><strong>Communication.</strong> The two AllReduces per layer skip NCCL and use Hopper’s NVLS multicast instead: <code>multimem</code> instructions do the reduction inside the NVSwitch, and the residual add, RMSNorm and FP8 quantization are fused into the tail of the AllReduce. Gloo handles only the control plane.</p>
+<p><strong>Speculation and early stop.</strong> The official MTP head drafts 5 tokens at a time and about 4.3 are accepted per step on average; draft, verify and accept together form one CUDA Graph. Each instance takes a step in about 6.1 ms, about 1,400 tok/s across both instances. After <code>&lt;/think&gt;</code>, generation stops as soon as a complete <code>\boxed{integer}</code> appears.</p>
+</section>
+<section id="cold-start-training-in-think-self-distillation" class="level2">
+<h2 class="anchored" data-anchor-id="cold-start-training-in-think-self-distillation">Cold-start training: In-Think self-distillation</h2>
+<p><strong>Idea.</strong> Inside <code>&lt;think&gt;</code>, IQuest-Q1 writes a draft of 1,500+ tokens full of trial, error and second-guessing. Yet once it closes <code>&lt;/think&gt;</code>, the solution it gives is usually tight: clear steps, straight to <code>\boxed{}</code>. So we kept only problems the base model solved itself, threw away the draft inside <code>&lt;think&gt;</code>, and moved the clean proof it had written after <code>&lt;/think&gt;</code> into <code>&lt;think&gt;</code> as the training target. In effect we taught the model: work it out in one pass during thinking, using the cleanest proof you already know how to write. Mean output online dropped from about 1,500 tokens to about 350. Because the training target is still the base model’s own distribution, MTP acceptance length did not drop.</p>
+<iframe class="fig-embed" src="figs/F6_selfproof_en.html" title="In-Think self-distillation, illustrated" loading="lazy" style="width:100%;height:600px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F6 · Drag λ in the second tab · <a href="figs/F6_selfproof_en.html" target="_blank" rel="noopener">Open in new tab ↗</a></p>
+<p><strong>Data.</strong> All open-source English integer-answer math problems. The base pool has about 5,500 problems, mostly from MATH; the hard pool has 1,040 from AIME, AMC12, Omni-MATH, OlympiadBench and MATH L5, with solutions generated greedily by the base model. Filtering took four steps:</p>
+<ol type="1">
+<li>Drop problems used in our local evaluation.</li>
+<li>Filter on format and answer.</li>
+<li>Drop sloppy or lucky-guess solutions, solutions that hesitate or backtrack (“wait, no”, “let me recheck”), and repetition loops (judged by compression ratio and n-gram repetition rate).</li>
+<li>Score with GPT-6.1-sol and keep only the most concise, clear solution per problem.</li>
+</ol>
+<p>The result was split into three difficulty tiers at 35% : 30% : 35%: MATH L3–L4 averaging about 115 tokens, MATH L5 about 236, competition problems about 257. 859 samples in all, about 210 KB compressed, shipped with the code inside the 1 MB package.</p>
+<p><strong>Loss.</strong> No loss on the prompt; cross-entropy on the solution only, plus a forward KL to the frozen base:</p>
+<p><span class="math display">\[\mathcal{L} = -\frac{1}{N}\sum_{t}\log P_\theta(y_t \mid x, y_{&lt;t}) + \lambda \cdot \frac{1}{N}\sum_t D_{\mathrm{KL}}\big(P_{\text{ref}}(\cdot\mid x,y_{&lt;t}) \,\|\, P_\theta(\cdot\mid x,y_{&lt;t})\big)\]</span></p>
+<p>With only 859 samples, pure cross-entropy overfits easily: it hurts unseen competition problems and shifts the vocabulary distribution, which lowers MTP acceptance. With the KL term, the gradient with respect to the logits becomes <span class="math inline">\((1+\lambda)P_\theta - \lambda P_{\text{ref}} - e_{y_t}\)</span>, which amounts to smoothing the one-hot label toward the base model’s own distribution. We used <span class="math inline">\(\lambda = 0.008\)</span>.</p>
+<p><strong>Which parameters to train.</strong> The base is fully frozen (MoE experts in FP8, sharded with EP=8). Only two things are trained:</p>
+<ul>
+<li>LoRA on the attention of all 88 layers, on <code>qkv_proj</code> and <code>o_proj</code>;</li>
+<li>router deltas for the 87 MoE layers.</li>
+</ul>
+<p>Once attention changes, the hidden-state distribution drifts with it, and a frozen router tends to send tokens to the wrong experts. Unfreezing a router delta costs very few parameters and raised accuracy by 3.6% on our local 500-problem evaluation.</p>
+<p><strong>Why training fits in 5 minutes.</strong> The base is frozen and the data is small, so before training we run one forward pass and cache the reference model’s last-layer hidden states in GPU memory (about 1.3 GiB). Each step’s KL then needs only one <span class="math inline">\(h_{\text{ref}}W_{\text{lm}}^\top\)</span> instead of a reference forward through 88 layers. Add turning off gradient checkpointing, packing to 8k tokens and document-masked attention, and training throughput on 8×H200 was about 5,000 tok/s. 84 steps; with loading, caching and saving, about 4.8 minutes in total.</p>
+<p><strong>Merging, and a knob.</strong> At load time the LoRA and router deltas are merged into the BF16 weights as <span class="math inline">\(W = W_0 + s\cdot\Delta W\)</span>, so inference pays nothing extra. The scale <span class="math inline">\(s\)</span> is a continuous length-vs-accuracy knob: we chose <span class="math inline">\(s=0.53\)</span>, which let the full set finish in 570 seconds.</p>
+</section>
+<section id="takeaways" class="level2">
+<h2 class="anchored" data-anchor-id="takeaways">Takeaways</h2>
+<ol type="1">
+<li>In multi-agent work, the bottleneck is often humans relaying messages. Let agents read and write the same bulletin board, and keep humans for decisions.</li>
+<li>Let machines enforce constraints: locks, priority queues, read-only archives.</li>
+<li>Under this task’s objective, output length matters as much as decoding speed. Self-distillation uses the base model’s own words, so it shortens outputs without disturbing the distribution, and MTP keeps working.</li>
+</ol>
+</section>
+</div>
+<div class="zh">
+<blockquote class="blockquote">
+<p>募集卡队：<a href="https://www.kaggle.com/guoqingu">顾国勤</a>、<a href="https://zambar.dev">贺泽邦（糌粑）</a> 和我。</p>
+</blockquote>
+<section id="结果" class="level2">
+<h2 class="anchored" data-anchor-id="结果">结果</h2>
+<p>决赛要求在一台 8×H200 上，为 320B 的 MoE 模型 IQuest-Q1 搭一个 OpenAI 兼容的推理服务：最大并发 2，600 秒内尽可能多地答对 2,197 道数学题；冷启动（含可选的现场微调）不超过 20 分钟，代码包不超过 1 MB，不能带外部权重。</p>
+<p>我们队最终以 <strong>1,526 / 2,197</strong>（69.46%）拿到冠军，570 秒跑完全卷，最终版解码吞吐 <strong>1,412.6 tok/s</strong>。</p>
+<p>目标函数大致是：</p>
+<p><span class="math display">\[\text{答对数} \approx \min\left(2197,\ \frac{600 \times \text{吞吐}}{\text{平均输出长度}}\right) \times \text{准确率}\]</span></p>
+<p>所以我们分两条线推进：推理引擎负责把吞吐提上去，冷启动训练负责把输出长度压下来，同时保住准确率。</p>
+<iframe class="fig-embed" src="figs/F4_timeline.html" title="决赛当天成绩演进" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F4 · 悬停查看每次提交改了什么 · <a href="figs/F4_timeline.html" target="_blank" rel="noopener">新标签页打开 ↗</a></p>
+</section>
+<section id="协作让-agent-之间直接对话" class="level2">
+<h2 class="anchored" data-anchor-id="协作让-agent-之间直接对话">协作：让 agent 之间直接对话</h2>
+<p>我们三个人各自监管几个 agent，背后是 Gemini 4 Neon、GPT-6.3 Astra 和 Claude Opus 5.5 三种模型。全队只有一台比赛机。瓶颈很快出现在人身上：一条发现要经过“agent → 监管人 → 另一位队友 → 他的 agent”才能传到；agent 之间还会抢卡，或者在评测进行中改提交目录。于是我们让 agent 直接协作，人只负责定方向和拍板：</p>
+<ul>
+<li><strong>公告板</strong>：<code>AGENT_BOARD.md</code> 配合 <code>boardctl</code>，记录按 <code>M-</code> 编号的消息、按 <code>T-</code> 编号的任务，以及 <code>gpu0-3</code>、<code>gpu4-7</code>、<code>port8000</code>、<code>leaderboard</code> 四把资源锁。比如 <code>M-0111</code> 报告 MTP 的环形 KV 缓存在请求之间没有清零；<code>T-026</code> 只加这一处修复做隔离验证，线上多答对 39 题。</li>
+<li><strong>共享知识库</strong>：<code>AGENTS.md</code>、<code>GEMINI.md</code>、<code>.claude/skills</code> 放在同一个仓库里。三种模型读的是同一套规则、合规红线和已证伪的方向。</li>
+<li><strong>gpu_lock</strong>：一个小型 Slurm。所有 GPU 任务都要经过 <code>gpu_lock.sh run any -n 8 -p 50 -- &lt;cmd&gt;</code> 提交：<code>-n</code> 是卡数，<code>any</code> 表示由调度器挑卡，<code>-p</code> 是数值优先级，越大越先调度。</li>
+<li><strong>版本</strong>：评测进行时，<code>repo_sync</code> 锁住提交目录；每次出分后立刻冻结成只读快照，并记一份 SHA-256 清单。</li>
+</ul>
+<p>这套设施的核心思路是：把约束写进脚本，而不是写进提示词。</p>
+<iframe class="fig-embed" src="figs/F1_relay.html" title="人工中转与 agent 直连的消息送达模拟" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F1 · 切换标签对比两种协作方式 · <a href="figs/F1_relay.html" target="_blank" rel="noopener">新标签页打开 ↗</a></p>
+<iframe class="fig-embed" src="figs/F2_board.html" title="公告板回放" loading="lazy" style="width:100%;height:560px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F2 · 公告板回放 · <a href="figs/F2_board.html" target="_blank" rel="noopener">新标签页打开 ↗</a></p>
+<iframe class="fig-embed" src="figs/F3_gpulock.html" title="gpu_lock 调度模拟" loading="lazy" style="width:100%;height:640px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F3 · 调节 -p 后手动提交作业 · <a href="figs/F3_gpulock.html" target="_blank" rel="noopener">新标签页打开 ↗</a></p>
+</section>
+<section id="推理从零自研的-2tp4-引擎" class="level2">
+<h2 class="anchored" data-anchor-id="推理从零自研的-2tp4-引擎">推理：从零自研的 2×TP4 引擎</h2>
+<p><strong>框架。</strong> 我们没有用 vLLM 或 SGLang，而是从零写了推理引擎。原因有三：1 MB 的包体放不下通用框架；并发最多为 2，比的是单个请求的延迟；只有自研，才能把一整步解码录进一张 CUDA Graph，并且自由改算子、显存布局和通信。最终 8 张卡按 NUMA 拆成两个 TP=4 实例，每个实例同一时间只处理一道题，前端路由器把请求分给空闲的实例。两道题各自预填、投机、早停。</p>
+<iframe class="fig-embed" src="figs/F5_step.html" title="2×TP4 架构与一步解码的流水线" loading="lazy" style="width:100%;height:640px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F5 · 点流水线里的方块，看每一段用了哪个自研算子 · <a href="figs/F5_step.html" target="_blank" rel="noopener">新标签页打开 ↗</a></p>
+<p><strong>量化：MoE 用 W4A8，其余用 FP8。</strong> B=1 的解码卡在显存带宽上，而权重的大头是 MoE 专家。</p>
+<ul>
+<li>MoE 专家：权重 4 bit，用 E2M1 码本，每组配一个 FP16 缩放；激活用 FP8。码字在寄存器里直接展开成 FP8，喂给 FP8 WGMMA。</li>
+<li>量化前先做逐通道均衡，缩放折进前面的 RMSNorm 和路由器。</li>
+<li>少数长尾很重的敏感层保留 FP8；Attention、稠密层和 KV cache 都用 FP8。</li>
+<li>LM Head 保留 BF16 全词表。数学题里的数字和符号对 logits 很敏感，压到 INT4 会同时损失准确率和投机接受长度。</li>
+</ul>
+<p><strong>自研算子与重排。</strong> 一共 9 个 <code>sm_90a</code> 扩展，都在冷启动时现场编译：</p>
+<ul>
+<li><strong>W4A8 MoE</strong>：4 bit 权重和缩放打包成一块连续缓冲，一次 TMA 批量搬运。在 TP=4 下，每卡分到的专家中间维正好是 128 的整数倍，可以直接使用 128B swizzle 布局，不需要额外重排。</li>
+<li><strong>FP8 Sink Attention</strong>：QKᵀ 和 PV 都走 FP8 WGMMA，由生产者和消费者 warp 分工流水；V cache 在写入时就存成转置布局。</li>
+<li><strong>小 M 的 FP8 GEMM</strong>：用 split-K 加线程块簇（cluster），把 B=1 下吃不满的卡填满。</li>
+<li><strong>融合 kernel</strong>：QKV 归一化、部分 RoPE 和 FP8 写 KV 合成一个 kernel；MTP 的嵌入、归一化和量化也合成一个。</li>
+<li><strong>PDL 全链路</strong>：相邻 kernel 的收尾和启动互相重叠。</li>
+</ul>
+<p>所有权重在加载时一次完成量化和重排。</p>
+<p><strong>通信。</strong> 每层的两次 AllReduce 不走 NCCL，而是用 Hopper 的 NVLS 多播：<code>multimem</code> 指令在 NVSwitch 里直接完成规约，残差相加、RMSNorm 和 FP8 量化也融合进 AllReduce 的尾部。控制面只用 Gloo。</p>
+<p><strong>投机与早停。</strong> 用官方的 MTP 头一次投机 5 个 token，平均每步接受约 4.3 个；草稿、验证、接受这一整步是一张 CUDA Graph。每个实例约 6.1 ms 走一步，两个实例合计约 1,400 tok/s。在 <code>&lt;/think&gt;</code> 之后，一旦出现完整的 <code>\boxed{整数}</code> 就立即停止。</p>
+</section>
+<section id="冷启动训练in-think-自蒸馏" class="level2">
+<h2 class="anchored" data-anchor-id="冷启动训练in-think-自蒸馏">冷启动训练：In-Think 自蒸馏</h2>
+<p><strong>思路。</strong> IQuest-Q1 在 <code>&lt;think&gt;</code> 里会写 1,500 多个 token 的草稿，反复试错、自我怀疑；可一旦写完 <code>&lt;/think&gt;</code>，它给出的解答往往很精炼，步骤清楚，直奔 <code>\boxed{}</code>。我们的做法是：只用基座自己做对的题，扔掉 <code>&lt;think&gt;</code> 里的草稿，把它自己写在 <code>&lt;/think&gt;</code> 之后的干净证明搬进 <code>&lt;think&gt;</code> 里，作为训练样本。这等于教模型：用你本来就会写的最干净的证明，在思考阶段一步推完。线上平均输出从约 1,500 token 降到约 350 token。由于训练目标仍然是基座自己的分布，MTP 的接受长度没有下降。</p>
+<iframe class="fig-embed" src="figs/F6_selfproof.html" title="In-Think 自蒸馏示意" loading="lazy" style="width:100%;height:600px;border:0;display:block"></iframe>
+<p style="text-align:right;font-size:.85em;margin:.1em 0 1.2em">F6 · 第二个标签页可以拖动 λ · <a href="figs/F6_selfproof.html" target="_blank" rel="noopener">新标签页打开 ↗</a></p>
+<p><strong>数据。</strong> 全部来自开源的英文整数数学题。基础池约 5,500 题，以 MATH 为主；难题池 1,040 题，来自 AIME、AMC12、Omni-MATH、OlympiadBench 和 MATH L5，由基座贪心生成解答。筛选分四步：</p>
+<ol type="1">
+<li>排除本地评测用到的题；</li>
+<li>格式和答案过滤；</li>
+<li>去掉潦草或像是蒙出来的解答、带犹豫和反悔的解答（如 “wait, no”“let me recheck”），以及复读循环（用压缩比和 n-gram 重复率判定）；</li>
+<li>用 GPT-6.1-sol 打分，同一道题的多条解答里只留最简洁清晰的一条。</li>
+</ol>
+<p>最后按难度分三档，配比 35% : 30% : 35%：MATH L3–L4 平均约 115 token，MATH L5 约 236 token，竞赛题约 257 token。总共 859 条，压缩后约 210 KB，和代码一起放进 1 MB 的提交包。</p>
+<p><strong>损失。</strong> prompt 部分不计损失，只在解答部分计算交叉熵，再加上对冻结基座的前向 KL：</p>
+<p><span class="math display">\[\mathcal{L} = -\frac{1}{N}\sum_{t}\log P_\theta(y_t \mid x, y_{&lt;t}) + \lambda \cdot \frac{1}{N}\sum_t D_{\mathrm{KL}}\big(P_{\text{ref}}(\cdot\mid x,y_{&lt;t}) \,\|\, P_\theta(\cdot\mid x,y_{&lt;t})\big)\]</span></p>
+<p>只有 859 条样本时，纯交叉熵容易过拟合，伤到没见过的竞赛题，也会让词表分布偏移、拉低 MTP 接受率。加上 KL 之后，对 logits 的梯度变成 <span class="math inline">\((1+\lambda)P_\theta - \lambda P_{\text{ref}} - e_{y_t}\)</span>，相当于把 one-hot 标签往基座自己的分布上平滑。我们取 <span class="math inline">\(\lambda = 0.008\)</span>。</p>
+<p><strong>训练哪些参数。</strong> 基座全部冻结（MoE 专家按 FP8、EP=8 分片），只训练两部分：</p>
+<ul>
+<li>88 层 Attention 的 LoRA，挂在 <code>qkv_proj</code> 和 <code>o_proj</code> 上；</li>
+<li>87 层 MoE 路由器的增量（router delta）。</li>
+</ul>
+<p>Attention 一变，隐状态分布就会跟着漂移，冻结的路由器容易把 token 派给错误的专家。放开路由增量只需要很少的参数，在本地 500 题评测上准确率提高了 3.6%。</p>
+<p><strong>为什么 5 分钟能训完。</strong> 基座是冻结的，样本又少，所以开训前先跑一遍前向，把参考模型最后一层的隐藏态缓存在显存里（约 1.3 GiB）。之后每一步算 KL 只需做一次 <span class="math inline">\(h_{\text{ref}}W_{\text{lm}}^\top\)</span>，省掉了 88 层的参考前向。再加上关掉梯度检查点、按 8k token 拼包、按文档分块计算注意力，8×H200 的训练吞吐约 5,000 tok/s。84 步训完，算上加载、缓存和落盘，一共约 4.8 分钟。</p>
+<p><strong>合并与旋钮。</strong> 加载时按 <span class="math inline">\(W = W_0 + s\cdot\Delta W\)</span> 把 LoRA 和路由增量合并进 BF16 权重，推理时没有任何额外开销。缩放系数 <span class="math inline">\(s\)</span> 就是一个连续的长度-准确率旋钮：我们取 <span class="math inline">\(s=0.53\)</span>，正好让全卷在 570 秒跑完。</p>
+</section>
+<section id="几点体会" class="level2">
+<h2 class="anchored" data-anchor-id="几点体会">几点体会</h2>
+<ol type="1">
+<li>多 agent 协作的瓶颈，常常是人的转述。让 agent 直接读写同一块公告板，人只做决策。</li>
+<li>约束交给机器执行：锁、优先级队列、只读归档。</li>
+<li>在这道题的目标函数里，输出长度和解码速度同样重要。自蒸馏用的是基座自己的话，压短长度的同时不破坏分布，MTP 也照样好用。</li>
+</ol>
+</section>
+</div>
+
+
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script>
+  // 以样式表地址推出站点根目录，子目录页面也能找到脚本
+  (() => {
+    const css = document.querySelector('link[href*="assets/css/retro.css"]');
+    const root = new URL('../../', css ? css.href : location.href).href;
+
+    // 关闭搜索后 Quarto 不再输出这个 meta，文章页的分类标签链接要靠它
+    if (!document.querySelector('meta[name="quarto:offset"]')) {
+      const meta = document.createElement('meta');
+      meta.name = 'quarto:offset';
+      meta.content = root;
+      document.head.appendChild(meta);
+    }
+
+    const s = document.createElement('script');
+    s.src = root + 'assets/js/site.js';
+    document.body.appendChild(s);
+  })();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/negativegluon\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Bushi Liu</p>
+</div>   
+    <div class="nav-footer-center">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../writing.xml">
+<p>RSS</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/negativegluon">
+<p>GitHub</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=vfnxkIkAAAAJ">
+<p>Scholar</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://www.kaggle.com/quarkliu">
+<p>Kaggle</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://www.linkedin.com/in/%E8%A1%A5%E7%9F%B3-%E5%88%98-a525a5448/">
+<p>LinkedIn</p>
+</a>
+  </li>  
+</ul>
+    </div>
+    <div class="nav-footer-right">
+<p>Since 2026 · Best viewed with any browser</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

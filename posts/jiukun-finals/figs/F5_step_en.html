@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F5 2×TP4 and one decode step</title>
+<style>
+:root{--paper:#fffbe8;--cream:#fff3b8;--ink:#1d3f63;--muted:#557489;--link:#1a4fd6;--pink:#ef4c72;--gold:#e3a700;--lcd:#34ff5a;--gA:#2a78d6;--gB:#ef4c72;--gC:#d99a00;--gD:#1baf7a}
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{font-family:system-ui,"Segoe UI",Roboto,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);padding:6px 8px 10px}
+.card{background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(29,63,99,.22);border-radius:10px;overflow:hidden;max-width:1100px;margin:0 auto}
+.hd{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:2px solid var(--ink);background-color:var(--cream);background-image:linear-gradient(rgba(29,63,99,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(29,63,99,.07) 1px,transparent 1px);background-size:14px 14px}
+.lcd{font-family:Consolas,"Courier New",monospace;font-weight:700;background:var(--ink);color:var(--lcd);padding:2px 8px;border-radius:4px;letter-spacing:1px;font-size:15px;text-shadow:0 0 4px rgba(52,255,90,.55)}
+.hd h1{font-size:16px;line-height:1.3;margin:0;flex:1;font-weight:700}
+.cnt{font-family:Consolas,monospace;font-weight:700;background:var(--ink);color:var(--lcd);padding:1px 8px;border-radius:4px;font-size:13px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px 0}
+button.tog{font:inherit;font-size:13px;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:4px 11px;cursor:pointer;box-shadow:2px 2px 0 rgba(29,63,99,.22)}
+button.tog:active{box-shadow:none;transform:translate(1px,1px)}
+button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.ctl label{font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.ctl input[type=range]{width:90px;accent-color:var(--ink)}
+.stage{padding:6px 12px 0}
+.stage svg{width:100%;height:auto;display:block}
+.stg{cursor:pointer}
+.stg rect.b{transition:fill .12s}
+.stg:hover rect.b,.stg.sel rect.b{stroke-width:3.5}
+.stg:focus-visible rect.b{stroke:var(--link);stroke-dasharray:5 3}
+.info{margin:4px 12px 10px;border:2px solid var(--ink);border-radius:8px;background:#fff;box-shadow:3px 3px 0 rgba(29,63,99,.2);padding:8px 12px;font-size:13.5px;line-height:1.65;min-height:62px}
+.info b{color:var(--pink)}
+.ft{padding:6px 12px 10px;font-size:12.5px;color:var(--muted);border-top:2px dashed rgba(29,63,99,.25);line-height:1.6}
+.boxed{animation:bx .9s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes bx{0%{opacity:0;transform:scale(.5)}30%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.boxed{animation:none;opacity:0}}
+</style></head><body>
+<div class="card">
+  <div class="hd"><span class="lcd">F5</span><h1>2×(TP=4, B=1): two problems run side by side. What happens in one decode step?</h1><span class="cnt" id="done">0 solved</span></div>
+  <div class="ctl">
+    <button class="tog" id="play">⏸ Pause</button>
+    <label>Speed <input type="range" id="spd" min="0.25" max="3" step="0.25" value="1"></label>
+    <span style="font-size:12.5px;color:var(--muted)">Click a block in the pipeline below to see its custom kernel</span>
+  </div>
+  <div class="stage"><svg id="sv" viewBox="0 0 760 436" role="img" aria-label="The grader sends problems through a router to two 4-GPU instances; below is the pipeline of one decode step: MTP draft, 88-layer verification, acceptance, early-stop check"></svg></div>
+  <div class="info" id="info" aria-live="polite"></div>
+  <div class="ft">Illustrative animation: step time, problem lengths and tokens accepted per step are demo values. Measured: about 6.1 ms per step per instance.</div>
+</div>
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg',sv=document.getElementById('sv');
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e}
+function tx(s,a,p){const e=el('text',a,p);e.textContent=s;return e}
+const IC=['#2a78d6','#ef4c72'];
+// ---------- top: client, router, instances ----------
+const defs=el('defs',{});const pat=el('pattern',{id:'grid',width:12,height:12,patternUnits:'userSpaceOnUse'},defs);el('path',{d:'M12 0H0V12',fill:'none',stroke:'rgba(29,63,99,.09)'},pat);
+el('rect',{x:10,y:58,width:110,height:76,rx:9,fill:'#fff',stroke:'#1d3f63','stroke-width':2.5});
+tx('Grader',{x:65,y:88,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#1d3f63'});
+tx('concurrency ≤ 2',{x:65,y:108,'text-anchor':'middle','font-size':12,fill:'#557489'});
+tx('2,197 problems',{x:65,y:124,'text-anchor':'middle','font-size':11.5,fill:'#557489','font-family':'Consolas,monospace'});
+el('rect',{x:160,y:58,width:112,height:76,rx:9,fill:'#fff3b8',stroke:'#1d3f63','stroke-width':2.5});
+el('rect',{x:160,y:58,width:112,height:76,rx:9,fill:'url(#grid)'});
+tx('Router',{x:216,y:88,'text-anchor':'middle','font-size':14,'font-weight':700,fill:'#1d3f63'});
+tx('→ idle instance',{x:216,y:108,'text-anchor':'middle','font-size':12,fill:'#557489'});
+tx(':8000',{x:216,y:124,'text-anchor':'middle','font-size':11.5,fill:'#557489','font-family':'Consolas,monospace'});
+el('line',{x1:120,y1:96,x2:160,y2:96,stroke:'#1d3f63','stroke-width':2});
+const inst=[0,1].map(k=>{
+  const y=14+k*92,g=el('g',{});
+  el('path',{d:`M272 96 C300 96 300 ${y+38} 320 ${y+38}`,fill:'none',stroke:IC[k],'stroke-width':2},g);
+  el('rect',{x:320,y,width:430,height:76,rx:9,fill:'#fff',stroke:IC[k],'stroke-width':2.5},g);
+  tx(`Instance ${k?'②':'①'} · GPU ${k?'4–7':'0–3'} · TP=4 · B=1`,{x:332,y:y+19,'font-size':12.5,'font-weight':700,fill:'#1d3f63'},g);
+  const chips=[0,1,2,3].map(i=>el('rect',{x:332+i*26,y:y+30,width:20,height:20,rx:3,fill:IC[k],opacity:.25,stroke:'#1d3f63','stroke-width':1.5},g));
+  el('path',{d:`M342 ${y+56}h78`,stroke:'#1d3f63','stroke-width':1.5,'stroke-dasharray':'2 3'},g);
+  tx('NVLS',{x:381,y:y+69,'text-anchor':'middle','font-size':10,fill:'#557489','font-family':'Consolas,monospace'},g);
+  el('rect',{x:448,y:y+38,width:290,height:14,rx:4,fill:'#fffbe8',stroke:'#1d3f63','stroke-width':1.5},g);
+  const bar=el('rect',{x:449,y:y+39,width:0,height:12,rx:3,fill:IC[k]},g);
+  const lab=tx('',{x:448,y:y+31,'font-size':12,fill:'#1d3f63','font-family':'Consolas,monospace'},g);
+  const sub=tx('',{x:448,y:y+68,'font-size':11.5,fill:'#557489'},g);
+  return{k,y,bar,lab,sub,chips,q:null,acc:0,phase:0};
+});
+// ---------- bottom: step pipeline ----------
+tx('One decode step (instance ①)',{x:12,y:222,'font-size':13.5,'font-weight':700,fill:'#1d3f63'});
+const ST=[
+ {id:'mtp',x:12,w:110,t:'MTP draft',s:'×5',c:'#1baf7a',d:'<b>MTP draft ×5</b>: the official MTP head recursively guesses the next 5 tokens. The MTP MoE is also 4-bit, with a GEMV built on thread-block clusters; embedding, normalization and quantization are fused into one kernel.'},
+ {id:'attn',x:152,w:104,t:'FP8 Attention',s:'Sink + SWA',c:'#2a78d6',d:'<b>FP8 Sink Attention</b>: both QKᵀ and PV run on FP8 WGMMA, pipelined between producer and consumer warps; the V cache is stored transposed at write time. The QKV projection uses our own small-M FP8 GEMM (split-K + clusters), and QKV normalization, RoPE and the KV write are fused into one kernel.'},
+ {id:'ar1',x:262,w:84,t:'AllReduce',s:'+Norm+Quant',c:'#d99a00',d:'<b>NVLS multicast AllReduce</b>: no NCCL. <code>multimem</code> instructions let the NVSwitch do the 4-GPU reduction itself, with the residual add, RMSNorm and FP8 quantization fused into the tail, so the output is already the FP8 activation the next stage needs.'},
+ {id:'moe',x:352,w:104,t:'W4A8 MoE',s:'top-8 of 256',c:'#ef4c72',d:'<b>W4A8 MoE</b>: once the router picks the top-8 experts, the 4-bit weights (E2M1 codebook) and FP16 scales move as one contiguous buffer in a single TMA bulk copy, and are expanded to FP8 in registers and fed to WGMMA, never passing through BF16. The per-channel equalization done before quantization is folded into the norm and the router; a few sensitive layers with heavy tails use FP8 experts.'},
+ {id:'ar2',x:462,w:84,t:'AllReduce',s:'+Norm+Quant',c:'#d99a00',d:'<b>NVLS multicast AllReduce</b> (after the MoE): again fused with the residual, the next layer&#39;s RMSNorm and FP8 quantization. Two per layer means over 170 across 88 layers, so each one has to be very fast.'},
+ {id:'acc',x:576,w:84,t:'Accept',s:'≈4.3 tok',c:'#1d3f63',d:'<b>Verify and accept</b>: the target model verifies 6 positions at once and accepts about 4.3 tokens on average. Draft, verify and accept are captured as one CUDA Graph, with PDL overlapping the launch of adjacent kernels. The LM head keeps the full BF16 vocabulary so the logits of digits and symbols stay accurate.'},
+ {id:'stop',x:666,w:84,t:'Early stop',s:'\\boxed{}',c:'#557489',d:'<b>Rule-compliant early stop</b>: as soon as a complete <code>\\boxed{integer}</code> appears after <code>&lt;/think&gt;</code>, the problem ends and the instance goes back to the router. Prompts are passed through unchanged.'},
+];
+const PY=250,PH=86;
+el('rect',{x:146,y:PY-14,width:406,height:PH+40,rx:10,fill:'rgba(255,243,184,.5)',stroke:'#1d3f63','stroke-width':2,'stroke-dasharray':'6 4'});
+const layTx=tx('Layer  1 / 88',{x:349,y:PY+PH+38,'text-anchor':'middle','font-size':12.5,'font-family':'Consolas,monospace',fill:'#1d3f63','font-weight':700});
+tx('× 88 layers (verify 6 positions)',{x:540,y:PY-1,'text-anchor':'end','font-size':11.5,fill:'#557489'});
+const sEls=ST.map((s,i)=>{
+  const g=el('g',{class:'stg',tabindex:0,role:'button','aria-label':s.t});
+  const b=el('rect',{class:'b',x:s.x,y:PY+6,width:s.w,height:PH-12,rx:8,fill:'#fff',stroke:s.c,'stroke-width':2.5},g);
+  el('rect',{x:s.x,y:PY+6,width:s.w,height:9,rx:3,fill:s.c},g);
+  tx(s.t,{x:s.x+s.w/2,y:PY+42,'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:'#1d3f63'},g);
+  tx(s.s,{x:s.x+s.w/2,y:PY+60,'text-anchor':'middle','font-size':11,fill:'#557489','font-family':'Consolas,monospace'},g);
+  g.addEventListener('click',()=>pick(i));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}});
+  return{g,b,s};
+});
+// arrows
+[[122,152],[256,262],[346,352],[456,462],[552,576],[660,666]].forEach(([a,b])=>el('path',{d:`M${a} ${PY+PH/2}H${b-2}`,stroke:'#1d3f63','stroke-width':2,'marker-end':'url(#ar)'}));
+const mk=el('marker',{id:'ar',viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:7,markerHeight:7,orient:'auto'},defs);el('path',{d:'M0 0L8 4L0 8z',fill:'#1d3f63'},mk);
+// loop-back arrow for 88 layers
+el('path',{d:`M546 ${PY+PH+4} C546 ${PY+PH+30} 152 ${PY+PH+30} 152 ${PY+PH+4}`,fill:'none',stroke:'#1d3f63','stroke-width':1.5,'stroke-dasharray':'4 3','marker-end':'url(#ar)',opacity:.6});
+// sweep highlight
+const glow=el('rect',{x:0,y:PY+2,width:10,height:PH-4,rx:10,fill:'none',stroke:'#34ff5a','stroke-width':4,opacity:.9,style:'filter:drop-shadow(0 0 4px #34ff5a)'});
+// token stream for instance 1
+tx('Tokens recently accepted by instance ①',{x:12,y:392,'font-size':12.5,fill:'#557489'});
+const tokG=el('g',{});
+const boxG=el('g',{});
+// ---------- simulation ----------
+let playing=true,speed=1,visible=true,qid=0,doneN=0,sel=-1;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STEP_MS=380; // visual duration of one decode step at speed 1
+function newQ(){const r=Math.random();const L=Math.round(r<.55?60+Math.random()*160:r<.9?300+Math.random()*350:650+Math.random()*700);return{id:++qid,L,gen:0}}
+inst.forEach(I=>I.q=newQ());
+const toks=[];
+function pushToks(n){for(let i=0;i<n;i++){toks.push(Math.random())}while(toks.length>44)toks.shift();drawToks()}
+function drawToks(){tokG.innerHTML='';toks.forEach((v,i)=>{el('rect',{x:12+i*16.8,y:402,width:13,height:20,rx:3,fill:v<.2?'#1baf7a':'#2a78d6',opacity:.35+.65*(i/toks.length)},tokG)})}
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(64,now-last);last=now;
+  if(playing&&visible){
+    inst.forEach(I=>{
+      I.phase+=dt*speed/STEP_MS*(I.k?0.97:1);
+      while(I.phase>=1){I.phase-=1;
+        const a=Math.max(1,Math.min(6,Math.round(4.3+(Math.random()-.5)*3)));I.q.gen=Math.min(I.q.L,I.q.gen+a);
+        if(I.k===0)pushToks(a);
+        I.chips.forEach(c=>{c.setAttribute('opacity',1);setTimeout(()=>c.setAttribute('opacity',.25),120)});
+        if(I.q.gen>=I.q.L){doneN++;document.getElementById('done').textContent=`${doneN} solved`;
+          if(!reduce){const b=tx('\\boxed{ }',{x:745,y:I.y+50,'text-anchor':'end','font-size':13,'font-weight':700,fill:'#ef4c72',class:'boxed','font-family':'Consolas,monospace'},boxG);setTimeout(()=>b.remove(),950)}
+          I.q=newQ()}
+      }
+    });
+  }
+  // draw instances
+  inst.forEach(I=>{const f=I.q.gen/I.q.L;I.bar.setAttribute('width',Math.max(0,288*f));
+    I.lab.textContent=`#${I.q.id}  generated ${I.q.gen} / ${I.q.L} tok`;
+    I.sub.textContent=I.q.L<300?'Short: done in a few steps':I.q.L<650?'Medium':'Hard: thinks a while longer'});
+  // sweep for instance 0 : 0-0.18 mtp, 0.18-0.85 layers (88 loops over 4 sub-stages), 0.85-0.93 accept, 0.93-1 stop
+  const p=inst[0].phase;let si,lay=0;
+  if(p<.18)si=0;else if(p<.85){const q=(p-.18)/.67*88;lay=Math.min(87,Math.floor(q));si=1+Math.floor((q-lay)*4)}else if(p<.93)si=5;else si=6;
+  const s=ST[si];glow.setAttribute('x',s.x-4);glow.setAttribute('width',s.w+8);
+  layTx.textContent=`Layer ${String(si>=1&&si<=4?lay+1:si>4?88:1).padStart(2,' ')} / 88`;
+  sEls.forEach((e,i)=>e.b.setAttribute('fill',i===si?'#fffbe8':'#fff'));
+  requestAnimationFrame(frame);
+}
+function pick(i){sel=i;sEls.forEach((e,j)=>e.g.classList.toggle('sel',j===i));document.getElementById('info').innerHTML=ST[i].d}
+pick(3);
+document.getElementById('play').onclick=function(){playing=!playing;this.textContent=playing?'⏸ Pause':'▶ Play'};
+document.getElementById('spd').oninput=e=>speed=+e.target.value;
+if('IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(e=>visible=e.isIntersecting)).observe(sv);
+requestAnimationFrame(frame);
+function postH(){parent.postMessage({type:'fig-h',h:document.documentElement.scrollHeight},'*')}
+addEventListener('load',postH);if('ResizeObserver'in window)new ResizeObserver(postH).observe(document.body);
+})();
+</script>
+</body></html>
