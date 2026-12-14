@@ -247,12 +247,12 @@ main.content {
 
 .quarto-title-block .title { text-wrap: balance; }
 
-/* 彩蛋：英文版文章页标题里的「募集卡」显示成哥特体 Mujica。列表、RSS 里仍是原文。
-   字体 UnifrakturMaguntia（SIL Open Font License 1.1），只含 M u j i c a 六个字形的子集。 */
+/* 彩蛋：英文版文章页标题里的「募集卡」显示成哥特体 Mujicard。列表、RSS 里仍是原文。
+   字体 UnifrakturMaguntia（SIL Open Font License 1.1），只含 M u j i c a r d 八个字形的子集。 */
 @font-face { font-family: "Mujica Egg"; src: url("../fonts/mujica-egg.woff2") format("woff2"); font-display: swap; }
 .quarto-title-block .title .en .mujica-egg { font-size: 0; }
 .quarto-title-block .title .en .mujica-egg::after {
-  content: "Mujica";
+  content: "Mujicard";
   font: 400 calc(clamp(1.5rem, 3vw, 2.1rem) * 1.25) / 1 "Mujica Egg", serif;
   color: #8a1538;
   text-shadow: 2px 2px 0 var(--cream);
