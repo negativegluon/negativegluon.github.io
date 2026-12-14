@@ -51,12 +51,12 @@ td.n{font-family:Consolas,monospace;text-align:right}
   <div class="stage" id="stage"><svg id="sv" viewBox="0 0 760 330" role="img" aria-label="决赛当天五次线上结果：跑完题数和答对题数随时间变化，最终 1,526 / 2,197"></svg><div class="tip" id="tip"></div></div>
   <div id="tview" hidden></div>
   <div class="evs" id="evs"></div>
-  <div class="ft">第一次早期基线只记录了 600 秒内跑完 360 题。<code>T-026</code> 是只加 <code>M-0111</code> 修复的隔离验证。</div>
+  <div class="ft"><code>T-026</code> 是只加 <code>M-0111</code> 修复的隔离验证。</div>
 </div>
 <script>
 (function(){
 const D=[
- {id:'早期基线',t:'02:05',done:360,ok:null,note:'一个 8 卡实例，还没有做冷启动微调。回答太长，600 秒只跑完 360 题。'},
+ {id:'早期基线',t:'02:05',done:360,ok:355,note:'一个 8 卡实例，还没有做冷启动微调。回答太长，600 秒只跑完 360 题，答对 355 题。'},
  {id:'第一次破千',t:'05:44',done:2147,ok:1388,note:'拆成两个 4 卡实例，加上冷启动 LoRA。回答大幅变短，第一次过千。'},
  {id:'调缩放系数',t:'07:10',done:2011,ok:1379,note:'调小 LoRA 缩放系数：准确率上升，但回答变长，有 186 题没来得及跑。'},
  {id:'T-026',t:'08:13',done:2124,ok:1427,note:'沿用第一次破千的配方，只加 M-0111 的 KV 缓存修复，多答对 39 题。'},
@@ -96,7 +96,7 @@ D.forEach((d,i)=>{
 const last=D[D.length-1];
 const dl1=el('text',{x:X(last.t)+12,y:Y(last.done)+4,'font-size':12.5,fill:'#1d3f63',opacity:0,style:'transition:opacity .6s 1.6s'});dl1.textContent='跑完 2,197';
 const dl2=el('text',{x:X(last.t)+12,y:Y(last.ok)+4,'font-size':12.5,'font-weight':700,fill:'#1d3f63',opacity:0,style:'transition:opacity .6s 1.6s'});dl2.textContent='答对 1,526';
-const d0=el('text',{x:X(D[0].t)+10,y:Y(D[0].done)-10,'font-size':11.5,fill:'#557489',opacity:0,style:'transition:opacity .6s 1s'});d0.textContent='答对数未记录';
+const d0=el('text',{x:X(D[0].t)+10,y:Y(D[0].done)-10,'font-size':11.5,fill:'#557489',opacity:0,style:'transition:opacity .6s 1s'});d0.textContent='';
 // hit targets
 const hit=el('rect',{x:L,y:TP,width:W-L-R,height:H-TP-B,fill:'transparent',style:'cursor:crosshair'});
 function show(i){
