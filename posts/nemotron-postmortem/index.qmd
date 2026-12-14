@@ -3,6 +3,7 @@ title: "[Lost in the Feedback Loop: A Post-Mortem of the NVIDIA Nemotron Reasoni
 pagetitle: "Nemotron Reasoning Challenge post-mortem"
 description: "Silver at rank 198 (private 0.856), and why nothing in seven weeks beat a straight reproduction of the public recipe. / 银牌，第 198 名（private 0.856）：为什么七周的尝试都没超过一次公开配方的原样复现。"
 date: 2026-11-20
+author: "Bushi Liu"
 categories: [Kaggle, LLM, Post-mortem]
 image: figs/F1_iteration_panorama.png
 lightbox: true

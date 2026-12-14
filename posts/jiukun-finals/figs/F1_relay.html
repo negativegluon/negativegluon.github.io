@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F1 人工中转 vs agent 直连</title>
+<style>
+:root{--paper:#fffbe8;--cream:#fff3b8;--ink:#1d3f63;--muted:#557489;--link:#1a4fd6;--pink:#ef4c72;--gold:#e3a700;--lcd:#34ff5a;--gA:#2a78d6;--gB:#ef4c72;--gC:#d99a00;--gD:#1baf7a}
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);padding:6px 8px 10px}
+.card{background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(29,63,99,.22);border-radius:10px;overflow:hidden;max-width:1100px;margin:0 auto}
+.hd{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:2px solid var(--ink);background-color:var(--cream);background-image:linear-gradient(rgba(29,63,99,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(29,63,99,.07) 1px,transparent 1px);background-size:14px 14px}
+.lcd{font-family:Consolas,"Courier New",monospace;font-weight:700;background:var(--ink);color:var(--lcd);padding:2px 8px;border-radius:4px;letter-spacing:1px;font-size:15px;text-shadow:0 0 4px rgba(52,255,90,.55)}
+.hd h1{font-size:16px;line-height:1.3;margin:0;flex:1;font-weight:700}
+.hd .star{color:var(--gold);font-size:14px;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25;transform:scale(.8) rotate(20deg)}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:10px 12px 4px}
+.tabs,.togs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button.tab,button.tog{font:inherit;font-size:13px;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:4px 11px;cursor:pointer;box-shadow:2px 2px 0 rgba(29,63,99,.22)}
+button.tab[aria-selected=true]{color:var(--pink);font-weight:700;background:var(--paper);box-shadow:none;transform:translate(1px,1px)}
+button.tog:active{box-shadow:none;transform:translate(1px,1px)}
+button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.spd{font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+.spd input{width:80px;accent-color:var(--ink)}
+.main{display:flex;gap:12px;padding:8px 12px 10px;align-items:flex-start}
+.stage{flex:1 1 auto;min-width:0}
+.stage svg{width:100%;height:auto;display:block}
+.panel{flex:0 0 260px;border:2px solid var(--ink);border-radius:8px;background:#fff;box-shadow:3px 3px 0 rgba(29,63,99,.22);padding:10px 12px;font-size:13px;line-height:1.6}
+.panel h2{font-size:14.5px;margin:0 0 6px}
+.bar{margin:6px 0 10px}
+.bar .lab{display:flex;justify-content:space-between;font-size:12.5px}
+.bar .lab b{font-family:Consolas,monospace}
+.bar .trk{height:12px;border:2px solid var(--ink);border-radius:4px;background:var(--paper);overflow:hidden;margin-top:2px}
+.bar .fill{height:100%;width:0;transition:width .4s}
+.note{color:var(--muted);font-size:12.5px;margin-top:6px}
+.qrow{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.qchip{border:2px solid var(--c);border-radius:5px;padding:0 6px;font-size:12px;background:var(--paper);font-family:Consolas,monospace}
+.ft{padding:6px 12px 10px;font-size:12.5px;color:var(--muted);border-top:2px dashed rgba(29,63,99,.25);line-height:1.6}
+.ring{fill:none;stroke-width:3;animation:rp .7s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes rp{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(1.9)}}
+.flow{stroke-dasharray:6 6;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-12}}
+@media (max-width:720px){.main{flex-direction:column}.panel{flex:auto;width:100%}}
+@media (prefers-reduced-motion:reduce){.flow,.hd .star{animation:none}}
+</style></head><body>
+<div class="card">
+  <div class="hd"><span class="lcd">F1</span><h1>同一条发现，多久能传到别的 agent 手里？</h1><span class="star">✦</span></div>
+  <div class="ctl">
+    <div class="tabs" role="tablist" aria-label="协作方式">
+      <button class="tab" role="tab" data-mode="relay" aria-selected="false">人工中转</button>
+      <button class="tab" role="tab" data-mode="direct" aria-selected="true">agent 直连（公告板）</button>
+    </div>
+    <div class="togs">
+      <button class="tog" id="play">⏸ 暂停</button>
+      <button class="tog" id="burst">⚡ 连发 5 条发现</button>
+      <label class="spd">速度 <input type="range" id="spd" min="0.5" max="3" step="0.5" value="1"></label>
+    </div>
+  </div>
+  <div class="main">
+    <div class="stage"><svg id="sv" viewBox="0 0 760 420" role="img" aria-label="三位队友各监管三个 agent；人工中转模式下消息经人转述，直连模式下经公告板广播"></svg></div>
+    <div class="panel" aria-live="polite">
+      <h2>平均送达时间（模拟）</h2>
+      <div class="bar"><div class="lab"><span>人工中转</span><b id="vR">—</b></div><div class="trk"><div class="fill" id="fR" style="background:var(--pink)"></div></div></div>
+      <div class="bar"><div class="lab"><span>agent 直连</span><b id="vD">—</b></div><div class="trk"><div class="fill" id="fD" style="background:var(--gA)"></div></div></div>
+      <div style="font-size:12.5px">每位队友手上积压的转述：</div>
+      <div class="qrow" id="qrow"></div>
+      <div class="note" id="desc"></div>
+    </div>
+  </div>
+  <div class="ft">示意模拟。agent 背后是 Gemini 4 Neon、GPT-6.3 Astra 和 Claude Opus 5.5，图中不区分。</div>
+</div>
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const sv=document.getElementById('sv');
+const G=[{id:'A',c:'#2a78d6',x:130},{id:'B',c:'#ef4c72',x:380},{id:'C',c:'#d99a00',x:630}];
+const HY=62,AY=178,BD={x:380,y:340,w:360,h:76};
+const agents=[];G.forEach((g,gi)=>[-78,0,78].forEach((dx,k)=>agents.push({g:gi,k,x:g.x+dx,y:AY,id:g.id+(k+1)})));
+const humans=G.map((g,gi)=>({g:gi,x:g.x,y:HY,q:[],busy:null}));
+const board={q:[],posts:0};
+let mode='direct',T=0,nextEv=30,packets=[],speed=1,playing=true,acc=0,visible=true;
+const stats={relay:{n:0,s:0},direct:{n:0,s:0}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e}
+let gEdges,gNodes,gPk,gFx,humanEls=[],agentEls=[],boardTxt;
+function hhCtrl(a,b){return Math.abs(a.x-b.x)>400?{x:380,y:-34}:{x:(a.x+b.x)/2,y:HY-40}}
+function boardPt(a){return{x:Math.max(BD.x-150,Math.min(BD.x+150,a.x)),y:BD.y-BD.h/2}}
+function build(){
+  sv.innerHTML='';
+  const defs=el('defs',{});
+  const pat=el('pattern',{id:'grid',width:12,height:12,patternUnits:'userSpaceOnUse'},defs);
+  el('path',{d:'M12 0H0V12',fill:'none',stroke:'rgba(29,63,99,.09)','stroke-width':1},pat);
+  gEdges=el('g',{});gNodes=el('g',{});gFx=el('g',{});gPk=el('g',{});
+  // edges
+  if(mode==='relay'){
+    agents.forEach(a=>{const h=humans[a.g];el('line',{x1:a.x,y1:a.y-17,x2:h.x,y2:h.y+28,stroke:G[a.g].c,'stroke-width':2.2},gEdges)});
+    [[0,1],[1,2],[0,2]].forEach(([i,j])=>{const a=humans[i],b=humans[j],c=hhCtrl(a,b);el('path',{d:`M${a.x} ${a.y}Q${c.x} ${c.y} ${b.x} ${b.y}`,fill:'none',stroke:'#1d3f63','stroke-width':2,class:'flow',opacity:.6},gEdges)});
+  }else{
+    agents.forEach(a=>{const h=humans[a.g],p=boardPt(a);
+      el('line',{x1:a.x,y1:a.y-17,x2:h.x,y2:h.y+28,stroke:G[a.g].c,'stroke-width':1.4,'stroke-dasharray':'3 4',opacity:.55},gEdges);
+      el('line',{x1:a.x,y1:a.y+17,x2:p.x,y2:p.y,stroke:G[a.g].c,'stroke-width':2.2,class:'flow'},gEdges)});
+  }
+  // board
+  const bo=mode==='direct'?1:.28;
+  const bg=el('g',{opacity:bo},gNodes);
+  el('rect',{x:BD.x-BD.w/2,y:BD.y-BD.h/2,width:BD.w,height:BD.h,rx:10,fill:'#fff3b8',stroke:'#1d3f63','stroke-width':2.5},bg);
+  el('rect',{x:BD.x-BD.w/2,y:BD.y-BD.h/2,width:BD.w,height:BD.h,rx:10,fill:'url(#grid)'},bg);
+  const t1=el('text',{x:BD.x-BD.w/2+16,y:BD.y-6,'font-size':16,'font-weight':700,fill:'#1d3f63'},bg);t1.textContent='公告板 · 知识库 · 版本';
+  const t2=el('text',{x:BD.x-BD.w/2+16,y:BD.y+18,'font-size':12.5,fill:'#557489'},bg);t2.textContent=mode==='direct'?'发上来的消息，所有 agent 下次读板就能看到':'（这种模式下不用）';
+  el('rect',{x:BD.x+BD.w/2-98,y:BD.y-20,width:82,height:28,rx:4,fill:'#1d3f63'},bg);
+  boardTxt=el('text',{x:BD.x+BD.w/2-57,y:BD.y-1,'text-anchor':'middle','font-family':'Consolas,monospace','font-size':14,'font-weight':700,fill:'#34ff5a'},bg);
+  boardTxt.textContent='M-'+String(board.posts).padStart(4,'0');
+  // humans
+  humanEls=humans.map((h,i)=>{
+    const g=el('g',{},gNodes);
+    el('circle',{cx:h.x,cy:h.y,r:27,fill:'#fff',stroke:'#1d3f63','stroke-width':2.5},g);
+    el('circle',{cx:h.x,cy:h.y-7,r:7.5,fill:G[i].c},g);
+    el('path',{d:`M${h.x-13} ${h.y+15}q13-17 26 0`,fill:G[i].c},g);
+    const arc=el('circle',{cx:h.x,cy:h.y,r:32,fill:'none',stroke:G[i].c,'stroke-width':4,'stroke-dasharray':'0 999',transform:`rotate(-90 ${h.x} ${h.y})`,'stroke-linecap':'round'},g);
+    const lb=el('text',{x:h.x-44,y:h.y+5,'text-anchor':'end','font-size':13,'font-weight':700,fill:'#1d3f63'},g);lb.textContent='队友 '+G[i].id;
+    const qb=el('g',{opacity:0},g);
+    el('rect',{x:h.x+36,y:h.y-12,width:54,height:22,rx:5,fill:'#ef4c72',stroke:'#1d3f63','stroke-width':1.5},qb);
+    const qt=el('text',{x:h.x+63,y:h.y+4,'text-anchor':'middle','font-size':12,'font-weight':700,fill:'#fff'},qb);
+    return{arc,qb,qt};
+  });
+  // agents
+  agentEls=agents.map(a=>{
+    const g=el('g',{},gNodes);
+    el('rect',{x:a.x-28,y:a.y-17,width:56,height:34,rx:7,fill:'#fff',stroke:G[a.g].c,'stroke-width':3},g);
+    el('rect',{x:a.x-28,y:a.y-17,width:56,height:8,rx:3,fill:G[a.g].c},g);
+    const t=el('text',{x:a.x,y:a.y+10,'text-anchor':'middle','font-family':'Consolas,monospace','font-size':13,'font-weight':700,fill:'#1d3f63'},g);t.textContent=a.id;
+    return g;
+  });
+  const lg=el('text',{x:12,y:250,'font-size':12,fill:'#557489'},gNodes);lg.textContent=mode==='relay'?'实线：agent 只向自己的监管人汇报':'虚线：人监管；实线：agent 读写公告板';
+}
+function len(l){const dx=l.b.x-l.a.x,dy=l.b.y-l.a.y;return Math.hypot(dx,dy)*(l.c?1.15:1)}
+function send(a,b,c,color,on){const l={a,b,c,color,on,t:0};l.L=len(l);l.e=el('circle',{r:6,fill:color,stroke:'#fffbe8','stroke-width':2},gPk);packets.push(l)}
+function pos(l){const t=l.t;if(!l.c)return{x:l.a.x+(l.b.x-l.a.x)*t,y:l.a.y+(l.b.y-l.a.y)*t};const u=1-t;return{x:u*u*l.a.x+2*u*t*l.c.x+t*t*l.b.x,y:u*u*l.a.y+2*u*t*l.c.y+t*t*l.b.y}}
+function pulse(x,y,c){if(reduce)return;const r=el('circle',{cx:x,cy:y,r:22,stroke:c,class:'ring'},gFx);setTimeout(()=>r.remove(),760)}
+function deliver(ev,a){stats[mode].n++;stats[mode].s+=T-ev.born;pulse(a.x,a.y,G[ev.g].c)}
+const aTop=a=>({x:a.x,y:a.y-17}),aBot=a=>({x:a.x,y:a.y+17}),hB=h=>({x:h.x,y:h.y+28});
+function spawn(){
+  const src=agents[Math.floor(Math.random()*agents.length)];const ev={born:T,g:src.g,src};
+  pulse(src.x,src.y,G[src.g].c);
+  if(mode==='relay'){
+    const h=humans[src.g];
+    send(aTop(src),hB(h),null,G[src.g].c,()=>h.q.push({ev,kind:'src'}));
+  }else{
+    send(aBot(src),boardPt(src),null,G[src.g].c,()=>board.q.push({ev,left:6}));
+  }
+}
+function finishHuman(h,job){
+  const ev=job.ev,c=G[ev.g].c;
+  if(job.kind==='src'){
+    agents.filter(a=>a.g===h.g&&a!==ev.src).forEach(a=>send(hB(h),aTop(a),null,c,()=>deliver(ev,a)));
+    humans.filter(o=>o!==h).forEach(o=>send({x:h.x,y:h.y},{x:o.x,y:o.y},hhCtrl(h,o),c,()=>o.q.push({ev,kind:'fwd'})));
+  }else{
+    agents.filter(a=>a.g===h.g).forEach(a=>send(hB(h),aTop(a),null,c,()=>deliver(ev,a)));
+  }
+}
+function step(){
+  T++;
+  if(--nextEv<=0){spawn();nextEv=85+Math.random()*60}
+  for(const p of packets){p.t+=4.2/p.L;if(p.t>=1){p.t=1;p.done=true;p.e.remove();p.on()}}
+  packets=packets.filter(p=>!p.done);
+  humans.forEach(h=>{
+    if(h.busy){h.busy.left--;if(h.busy.left<=0){const j=h.busy;h.busy=null;finishHuman(h,j)}}
+    if(!h.busy&&h.q.length){const j=h.q.shift();j.left=j.total=55+Math.random()*45;h.busy=j}
+  });
+  board.q.forEach(j=>j.left--);
+  board.q.filter(j=>j.left<=0).forEach(j=>{board.posts++;const ev=j.ev;agents.filter(a=>a!==ev.src).forEach(a=>{const p=boardPt(a);send(p,aBot(a),null,G[ev.g].c,()=>deliver(ev,a))})});
+  board.q=board.q.filter(j=>j.left>0);
+}
+function render(){
+  packets.forEach(p=>{const q=pos(p);p.e.setAttribute('cx',q.x);p.e.setAttribute('cy',q.y)});
+  humans.forEach((h,i)=>{const e=humanEls[i],C=2*Math.PI*32;
+    const f=h.busy?1-h.busy.left/h.busy.total:0;e.arc.setAttribute('stroke-dasharray',`${f*C} ${C}`);
+    const n=h.q.length+(h.busy?1:0);e.qb.setAttribute('opacity',n>0&&mode==='relay'?1:0);e.qt.textContent='积压 '+n});
+  if(boardTxt)boardTxt.textContent='M-'+String(board.posts).padStart(4,'0');
+  const r=stats.relay,d=stats.direct,ar=r.n?r.s/r.n/60:0,ad=d.n?d.s/d.n/60:0,mx=Math.max(ar,ad,.01);
+  document.getElementById('vR').textContent=r.n?ar.toFixed(1)+' 单位':'—';
+  document.getElementById('vD').textContent=d.n?ad.toFixed(1)+' 单位':'—';
+  document.getElementById('fR').style.width=(ar/mx*100)+'%';document.getElementById('fD').style.width=(ad/mx*100)+'%';
+  document.getElementById('qrow').innerHTML=humans.map((h,i)=>`<span class="qchip" style="--c:${G[i].c}">${G[i].id}: ${mode==='relay'?h.q.length+(h.busy?1:0):0}</span>`).join('');
+}
+function loop(){
+  if(playing&&visible){acc+=speed;while(acc>=1){step();acc--}}
+  render();requestAnimationFrame(loop);
+}
+function setMode(m){
+  mode=m;packets.forEach(p=>p.e.remove());packets=[];humans.forEach(h=>{h.q=[];h.busy=null});board.q=[];nextEv=20;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.mode===m));
+  document.getElementById('desc').textContent=m==='relay'
+    ?'发现先交给自己的监管人，人转告另外两位队友，他们再分别喂给自己的 agent。人同时只能处理一件事，消息一多就排起队。'
+    :'agent 把发现写上公告板，其他 agent 读板即得。人仍然监管各自的 agent，但不用再当传话筒。';
+  build();
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+const pb=document.getElementById('play');pb.onclick=()=>{playing=!playing;pb.textContent=playing?'⏸ 暂停':'▶ 继续'};
+document.getElementById('burst').onclick=()=>{for(let i=0;i<5;i++)setTimeout(spawn,i*180)};
+document.getElementById('spd').oninput=e=>speed=+e.target.value;
+if('IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(e=>visible=e.isIntersecting)).observe(sv);
+// warm-up: pre-fill the relay average so the comparison bar shows from the first frame
+(function(){mode='relay';build();for(let i=0;i<5000;i++)step();packets.forEach(p=>p.e.remove());packets=[];})();
+setMode('direct');
+loop();
+function postH(){parent.postMessage({type:'fig-h',h:document.documentElement.scrollHeight},'*')}
+addEventListener('load',postH);if('ResizeObserver'in window)new ResizeObserver(postH).observe(document.body);
+})();
+</script>
+</body></html>

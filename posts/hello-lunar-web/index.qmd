@@ -2,6 +2,7 @@
 title: "Hello, Lunar Room"
 description: "The first post. / 开张第一篇。"
 date: 2026-08-27
+author: "Bushi Liu"
 categories: [Essay]
 image: cover.svg
 ---

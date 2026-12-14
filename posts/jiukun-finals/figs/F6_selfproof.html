@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F6 In-Think 自蒸馏</title>
+<style>
+:root{--paper:#fffbe8;--cream:#fff3b8;--ink:#1d3f63;--muted:#557489;--link:#1a4fd6;--pink:#ef4c72;--gold:#e3a700;--lcd:#34ff5a;--gA:#2a78d6;--gD:#1baf7a}
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);padding:6px 8px 10px}
+.card{background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(29,63,99,.22);border-radius:10px;overflow:hidden;max-width:1100px;margin:0 auto}
+.hd{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:2px solid var(--ink);background-color:var(--cream);background-image:linear-gradient(rgba(29,63,99,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(29,63,99,.07) 1px,transparent 1px);background-size:14px 14px}
+.lcd{font-family:Consolas,"Courier New",monospace;font-weight:700;background:var(--ink);color:var(--lcd);padding:2px 8px;border-radius:4px;letter-spacing:1px;font-size:15px;text-shadow:0 0 4px rgba(52,255,90,.55)}
+.hd h1{font-size:16px;line-height:1.3;margin:0;flex:1;font-weight:700}
+.hd .star{color:var(--gold);font-size:14px;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25;transform:scale(.8) rotate(20deg)}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 12px 4px}
+.tabs{display:flex;gap:6px}
+button.tab,button.tog{font:inherit;font-size:13px;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:4px 11px;cursor:pointer;box-shadow:2px 2px 0 rgba(29,63,99,.22)}
+button.tab[aria-selected=true]{color:var(--pink);font-weight:700;background:var(--paper);box-shadow:none;transform:translate(1px,1px)}
+button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.pane{padding:8px 12px 12px}
+.pane[hidden]{display:none}
+/* --- tab 1 --- */
+.two{display:grid;grid-template-columns:1fr 64px 1fr;gap:6px;align-items:stretch}
+.col h2{font-size:13.5px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:center}
+.col h2 .n{font-family:Consolas,monospace;background:var(--ink);color:var(--lcd);border-radius:4px;padding:0 7px;font-size:13px;min-width:86px;text-align:right}
+.doc{position:relative;border:2px solid var(--ink);border-radius:8px;background:#fff;padding:8px 10px;font-family:Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55;height:380px;overflow:hidden;box-shadow:3px 3px 0 rgba(29,63,99,.18)}
+.tag{color:#7346a6;font-weight:700}
+.draft{transition:opacity .6s,max-height .8s,transform .6s;max-height:400px;overflow:hidden}
+.draft div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#7a8a99}
+.draft .bad{color:#c0392b;background:rgba(239,76,114,.1);border-radius:3px}
+.draft.gone{opacity:0;max-height:0;transform:translateX(-30px)}
+.proof{border:2px solid var(--gD);background:rgba(27,175,122,.08);border-radius:6px;padding:4px 6px;margin:4px 0;transition:box-shadow .4s,transform .6s}
+.proof.hl{box-shadow:0 0 0 4px rgba(27,175,122,.35)}
+.proof div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ans{color:var(--pink);font-weight:700}
+.mid{display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--ink)}
+.mid span{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:translateX(6px);color:var(--pink)}}
+.dst .proof{opacity:0;transform:translateY(-12px)}
+.dst.on .proof{opacity:1;transform:none;transition:opacity .6s .2s,transform .6s .2s}
+.dst .tail{opacity:0;transition:opacity .4s .7s}
+.dst.on .tail{opacity:1}
+.stepline{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.stepline span{border:2px solid var(--ink);border-radius:20px;padding:1px 10px;font-size:12.5px;background:#fff;transition:background .3s,color .3s}
+.stepline span.on{background:var(--ink);color:var(--lcd)}
+/* --- tab 2 --- */
+.kl{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.kl svg{flex:1 1 460px;min-width:0;height:auto}
+.klside{flex:0 0 240px;font-size:13px;line-height:1.65}
+.klside .f{font-family:Consolas,monospace;background:#13293f;color:#cfe9ff;border-radius:6px;padding:6px 8px;font-size:12.5px;margin:6px 0}
+.klside label{display:block;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.klside input{width:100%;accent-color:var(--pink)}
+.klside .lv{font-family:Consolas,monospace;font-weight:700;color:var(--ink)}
+.lg{display:flex;gap:12px;font-size:12.5px;margin-top:6px;flex-wrap:wrap}
+.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;border:2px solid var(--ink);margin-right:4px;vertical-align:-1px}
+.ft{padding:6px 12px 10px;font-size:12.5px;color:var(--muted);border-top:2px dashed rgba(29,63,99,.25);line-height:1.6}
+@media (max-width:700px){.two{grid-template-columns:1fr}.mid{transform:rotate(90deg);height:30px}.doc{height:auto;min-height:200px}}
+@media (prefers-reduced-motion:reduce){.mid span,.hd .star{animation:none}}
+</style></head><body>
+<div class="card">
+  <div class="hd"><span class="lcd">F6</span><h1>In-Think 自蒸馏：用基座自己的话，教它想得短</h1><span class="star">✦</span></div>
+  <div class="ctl">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="p1" aria-selected="true">① 把证明搬进 think</button>
+      <button class="tab" role="tab" data-t="p2" aria-selected="false">② CE + λ·KL 的目标分布</button>
+    </div>
+    <button class="tog" id="replay">↺ 重放</button>
+  </div>
+
+  <div class="pane" id="p1">
+    <div class="two">
+      <div class="col"><h2><span>基座原始输出</span><span class="n" id="n1">~1,500 tok</span></h2>
+        <div class="doc" id="src">
+          <div class="tag">&lt;think&gt;</div>
+          <div class="draft" id="draft">
+            <div>We need n &lt; 100 with n ≡ 3 (mod 4) and n ≡ 1 (mod 3).</div>
+            <div>Try n = 3: 3 mod 3 = 0, no. n = 7: 7 mod 4 = 3, 7 mod 3 = 1. OK.</div>
+            <div class="bad">Wait, no. Let me recheck the first condition.</div>
+            <div>Maybe list all n ≡ 3 (mod 4): 3, 7, 11, 15, 19, 23, ...</div>
+            <div>Check each mod 3: 0, 1, 2, 0, 1, 2, ... so every third one.</div>
+            <div class="bad">Hmm, something went wrong. Let me recalculate.</div>
+            <div>Combined modulus should be 12, so n = 7 + 12k...</div>
+            <div>k = 0..7 gives 7, 19, 31, ..., 91. Let me verify 91.</div>
+            <div class="bad">Wait, I think I misread the problem.</div>
+            <div>Re-reading: "positive integers less than 100"...</div>
+            <div>… (再写 1,000 多个 token 的反复试错)</div>
+          </div>
+          <div class="tag">&lt;/think&gt;</div>
+          <div class="proof" id="proof">
+            <div>n ≡ 3 (mod 4), n ≡ 1 (mod 3) ⇒ n ≡ 7 (mod 12).</div>
+            <div>n &lt; 100 ⇒ n = 7, 19, …, 91.</div>
+            <div>Count = (91 − 7)/12 + 1 = 8.</div>
+            <div class="ans">\boxed{8}</div>
+          </div>
+        </div>
+      </div>
+      <div class="mid" aria-hidden="true"><span>➜</span></div>
+      <div class="col"><h2><span>训练样本</span><span class="n" id="n2">—</span></h2>
+        <div class="doc dst" id="dst">
+          <div class="tag">&lt;think&gt;</div>
+          <div class="proof">
+            <div>n ≡ 3 (mod 4), n ≡ 1 (mod 3) ⇒ n ≡ 7 (mod 12).</div>
+            <div>n &lt; 100 ⇒ n = 7, 19, …, 91.</div>
+            <div>Count = (91 − 7)/12 + 1 = 8.</div>
+          </div>
+          <div class="tail"><div class="tag">&lt;/think&gt;</div><div class="ans">\boxed{8}</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="stepline" id="steps"><span>1 · 只留基座做对的题</span><span>2 · 找到 &lt;/think&gt; 之后的干净证明</span><span>3 · 扔掉草稿</span><span>4 · 把证明搬进 &lt;think&gt;</span></div>
+  </div>
+
+  <div class="pane" id="p2" hidden>
+    <div class="kl">
+      <svg id="kv" viewBox="0 0 520 280" role="img" aria-label="一个位置上 8 个候选 token 的基座分布、one-hot 标签和训练目标分布"></svg>
+      <div class="klside">
+        <div>交叉熵 + λ·前向 KL 的梯度：</div>
+        <div class="f">∂L/∂z = (1+λ)P<sub>θ</sub> − λP<sub>ref</sub> − e<sub>y</sub></div>
+        <div>梯度为零时，模型被拉向的目标是</div>
+        <div class="f">P* = (e<sub>y</sub> + λP<sub>ref</sub>) / (1+λ)</div>
+        <label>λ = <span class="lv" id="lv">0.008</span><input type="range" id="lam" min="0" max="1000" value="301"></label>
+        <div class="lg"><span><i style="background:#2a78d6"></i>基座 P<sub>ref</sub></span><span><i style="background:#ef4c72"></i>目标 P*</span></div>
+        <div style="color:var(--muted);font-size:12.5px;margin-top:6px">纵轴是对数刻度。λ=0.008 时，标签之外的概率质量约为 0.8%，但它的形状照搬基座分布。</div>
+      </div>
+    </div>
+  </div>
+  <div class="ft">示意：标签页 ① 的题目和草稿为演示样例；标签页 ② 的 8 个候选 token 和基座概率为玩具分布。</div>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+// ---------- tab switching ----------
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));['p1','p2'].forEach(p=>$(p).hidden=p!==b.dataset.t);if(b.dataset.t==='p1')run();postH()});
+// ---------- tab 1 animation ----------
+let timers=[];
+function count(el,from,to,ms){const t0=performance.now();(function f(now){const k=Math.max(0,Math.min(1,(now-t0)/ms)),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent='~'+v.toLocaleString()+' tok';if(k<1)requestAnimationFrame(f)})(t0)}
+function steps(i){document.querySelectorAll('#steps span').forEach((s,j)=>s.classList.toggle('on',j===i))}
+function run(){
+  timers.forEach(clearTimeout);timers=[];
+  $('draft').classList.remove('gone');$('proof').classList.remove('hl');$('dst').classList.remove('on');$('n1').textContent='~1,500 tok';$('n2').textContent='—';steps(0);
+  const at=(ms,f)=>timers.push(setTimeout(f,ms));
+  at(1100,()=>{steps(1);$('proof').classList.add('hl')});
+  at(2400,()=>{steps(2);$('draft').classList.add('gone');count($('n1'),1500,170,900)});
+  at(3600,()=>{steps(3);$('dst').classList.add('on');$('n2').textContent='~0 tok';count($('n2'),0,170,700)});
+  at(8000,run);
+}
+// ---------- tab 2 chart ----------
+const NS='http://www.w3.org/2000/svg',kv=$('kv');
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||kv).appendChild(e);return e}
+const V=[['8',.55],['12',.12],['wait',.10],['7',.06],['\\frac',.05],['9',.04],['So',.03],['其他',.05]];
+const Y0=30,Y1=230,X0=46,BW=24;
+const ly=v=>Y1-(Math.log10(Math.max(v,1e-4))+4)/4*(Y1-Y0); // log axis 1e-4..1
+[1,1e-1,1e-2,1e-3,1e-4].forEach(v=>{el('line',{x1:X0,x2:510,y1:ly(v),y2:ly(v),stroke:'rgba(29,63,99,.12)'});const t=el('text',{x:X0-6,y:ly(v)+4,'text-anchor':'end','font-size':11,fill:'#557489','font-family':'Consolas,monospace'});t.textContent=v===1?'1':v.toExponential(0).replace('e','e')});
+el('line',{x1:X0,x2:510,y1:Y1,y2:Y1,stroke:'#1d3f63','stroke-width':1.5});
+const bars=V.map(([tok,p],i)=>{const x=X0+18+i*57;
+  const a=el('rect',{x,y:ly(p),width:BW,height:Y1-ly(p),rx:3,fill:'#2a78d6'});
+  const b=el('rect',{x:x+BW+2,y:Y1,width:BW,height:0,rx:3,fill:'#ef4c72',style:'transition:y .35s,height .35s'});
+  const t=el('text',{x:x+BW,y:Y1+18,'text-anchor':'middle','font-size':12.5,'font-family':'Consolas,monospace',fill:'#1d3f63','font-weight':i===0?700:400});t.textContent=tok;
+  if(i===0){const s=el('text',{x:x+BW,y:Y1+34,'text-anchor':'middle','font-size':11,fill:'#ef4c72'});s.textContent='标签 y'}
+  return{a,b,p}});
+const tt=el('text',{x:X0,y:16,'font-size':12,fill:'#557489'});tt.textContent='上下文：“… so the count is”  下一个 token 的分布';
+function lamFrom(v){return Math.pow(10,-3+3*v/1000)} // log slider 1e-3..1; 301 ≈ 0.008
+function draw(){const lam=lamFrom(+$('lam').value);$('lv').textContent=lam<0.1?lam.toFixed(3):lam.toFixed(2);
+  bars.forEach((B,i)=>{const t=((i===0?1:0)+lam*B.p)/(1+lam);B.b.setAttribute('y',ly(t));B.b.setAttribute('height',Y1-ly(t))})}
+$('lam').oninput=draw;draw();
+$('replay').onclick=()=>{if(!$('p1').hidden)run();else{$('lam').value=301;draw()}};
+let started=false;
+if('IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!started){started=true;run()}})).observe($('src'));else run();
+function postH(){parent.postMessage({type:'fig-h',h:document.documentElement.scrollHeight},'*')}
+addEventListener('load',postH);if('ResizeObserver'in window)new ResizeObserver(postH).observe(document.body);
+})();
+</script>
+</body></html>

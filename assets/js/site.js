@@ -328,6 +328,9 @@
   }
 
   function initRouter() {
+    // 侧栏 logo 和 favicon 换页时不替换：先把相对地址固定成绝对地址，换 URL 后才不会解析到错误路径（404）
+    document.querySelectorAll('#quarto-sidebar img[src]').forEach((img) => img.setAttribute('src', img.src));
+    document.querySelectorAll('link[rel~="icon"]').forEach((l) => l.setAttribute('href', l.href));
     document.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const url = isInternal(e.target.closest('a[href]'));

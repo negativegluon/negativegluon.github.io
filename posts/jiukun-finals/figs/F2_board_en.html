@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F2 Board replay</title>
+<style>
+:root{--paper:#fffbe8;--cream:#fff3b8;--ink:#1d3f63;--muted:#557489;--link:#1a4fd6;--pink:#ef4c72;--gold:#e3a700;--lcd:#34ff5a;--gA:#2a78d6;--gB:#ef4c72;--gC:#d99a00;--gD:#1baf7a}
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{font-family:system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);padding:6px 8px 10px}
+.card{background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(29,63,99,.22);border-radius:10px;overflow:hidden;max-width:1100px;margin:0 auto}
+.hd{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:2px solid var(--ink);background-color:var(--cream);background-image:linear-gradient(rgba(29,63,99,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(29,63,99,.07) 1px,transparent 1px);background-size:14px 14px}
+.lcd{font-family:Consolas,"Courier New",monospace;font-weight:700;background:var(--ink);color:var(--lcd);padding:2px 8px;border-radius:4px;letter-spacing:1px;font-size:15px;text-shadow:0 0 4px rgba(52,255,90,.55)}
+.hd h1{font-size:16px;line-height:1.3;margin:0;flex:1;font-weight:700}
+.hd .star{color:var(--gold);font-size:14px;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25;transform:scale(.8) rotate(20deg)}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px 4px}
+button.tog{font:inherit;font-size:13px;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:4px 11px;cursor:pointer;box-shadow:2px 2px 0 rgba(29,63,99,.22)}
+button.tog:active{box-shadow:none;transform:translate(1px,1px)}
+button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.prog{flex:1;min-width:120px;height:10px;border:2px solid var(--ink);border-radius:5px;background:#fff;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--ink) 0 6px,#355b82 6px 12px);transition:width .3s}
+.main{display:flex;gap:12px;padding:8px 12px 12px;align-items:stretch}
+.term{flex:1 1 auto;min-width:0;background:#13293f;border:2px solid var(--ink);border-radius:8px;box-shadow:inset 0 0 24px rgba(0,0,0,.45);padding:10px 12px;height:380px;overflow:auto;font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.65;color:#cfe9ff;position:relative}
+.term::after{content:"";position:sticky;display:block;bottom:-10px;height:0}
+.term .tb{color:#7fa6c9;font-size:11.5px;border-bottom:1px dashed #36597d;margin-bottom:6px;padding-bottom:4px}
+.ln{white-space:pre-wrap;overflow-wrap:anywhere;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(-6px)}}
+.ln .id{font-weight:700;padding:0 4px;border-radius:3px;color:#13293f}
+.ln .who{font-weight:700}
+.ln.sys{color:#7fa6c9}
+.ln.win{color:var(--lcd);text-shadow:0 0 5px rgba(52,255,90,.5);font-weight:700}
+.cur{display:inline-block;width:8px;height:14px;background:var(--lcd);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.side{flex:0 0 270px;display:flex;flex-direction:column;gap:10px}
+.box{border:2px solid var(--ink);border-radius:8px;background:#fff;box-shadow:3px 3px 0 rgba(29,63,99,.22);padding:8px 10px;font-size:13px}
+.box h2{font-size:13.5px;margin:0 0 6px}
+.lock{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px dashed rgba(29,63,99,.2)}
+.lock:first-of-type{border-top:0}
+.led{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:#cfd8df;flex:none;transition:background .3s,box-shadow .3s}
+.lock.on .led{background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.lock code{font-family:Consolas,monospace;font-weight:700;font-size:12.5px;width:86px}
+.lock .h{color:var(--muted);font-size:12px;flex:1;text-align:right}
+.lock.on .h{color:var(--ink);font-weight:700}
+.guard{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.guard .st{margin-left:auto;font-weight:700;border:2px solid var(--ink);border-radius:5px;padding:0 6px;background:#e9f7ef}
+.guard.ro .st{background:#ffd9e1;color:#a3173b}
+.tasks{font-size:12.5px;line-height:1.55}
+.tasks div{display:flex;gap:6px;align-items:baseline}
+.tasks code{font-family:Consolas,monospace;font-weight:700}
+.tasks .s{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.ft{padding:6px 12px 10px;font-size:12.5px;color:var(--muted);border-top:2px dashed rgba(29,63,99,.25);line-height:1.6}
+@media (max-width:720px){.main{flex-direction:column}.side{flex:auto}.term{height:320px}}
+@media (prefers-reduced-motion:reduce){.ln,.cur,.hd .star{animation:none}}
+</style></head><body>
+<div class="card">
+  <div class="hd"><span class="lcd">F2</span><h1>Board replay: one bug, from discovery to leaderboard</h1><span class="star">✦</span></div>
+  <div class="ctl">
+    <button class="tog" id="play">⏸ Pause</button>
+    <button class="tog" id="next">⏭ Next</button>
+    <button class="tog" id="restart">↺ Replay</button>
+    <div class="prog" aria-hidden="true"><i id="pg"></i></div>
+  </div>
+  <div class="main">
+    <div class="term" id="term" aria-live="polite"><div class="tb">AGENT_BOARD.md · boardctl status</div><div id="lines"></div><span class="cur"></span></div>
+    <div class="side">
+      <div class="box"><h2>Resource locks</h2><div id="locks"></div></div>
+      <div class="box"><h2>Submission-dir guard</h2><div class="guard" id="guard"><code>repo_sync</code><span class="st" id="gst">writable</span></div></div>
+      <div class="box"><h2>Tasks</h2><div class="tasks" id="tasks"><div style="color:var(--muted)">(none yet)</div></div></div>
+    </div>
+  </div>
+  <div class="ft">Illustrative replay; IDs and events are taken from the competition logs. A / B / C are the agent groups each teammate supervised.</div>
+</div>
+<script>
+(function(){
+const C={A:'#2a78d6',B:'#ef4c72',C:'#d99a00'};
+const LOCKS=['gpu0-3','gpu4-7','port8000','leaderboard'];
+const LDESC={'gpu0-3':'4-GPU instance ①','gpu4-7':'4-GPU instance ②','port8000':'serving port','leaderboard':'leaderboard slot'};
+// type: lock / unlock / msg / task / guard / sys / win / freeze
+const S=[
+ {t:'sys',x:'── Machine ready. Each agent group runs boardctl status before starting ──'},
+ {t:'lock',k:['gpu0-3'],w:'A2',x:'4-GPU inference experiment: comparing MoE quantization schemes'},
+ {t:'lock',k:['gpu4-7'],w:'B1',x:'Cold-start training: data-recipe ablation'},
+ {t:'msg',id:'M-0111',w:'A2',x:'The MTP ring KV cache is not cleared between requests. A long enough answer wraps around to slot 0 and the next problem reads stale data. Minimal repro and patch attached.'},
+ {t:'task',id:'T-026',w:'C1',x:'Same engine, same LoRA, only the M-0111 fix added: isolated online check',s:'claimed'},
+ {t:'unlock',k:['gpu0-3'],w:'A2',x:'Experiment done; conclusions written to the knowledge base'},
+ {t:'unlock',k:['gpu4-7'],w:'B1',x:'Ablation done; results written to the knowledge base'},
+ {t:'lock',k:['gpu0-3','gpu4-7','port8000','leaderboard'],w:'C1',x:'T-026 online evaluation'},
+ {t:'guard',ro:true,x:'Evaluation running; submission dir read-only'},
+ {t:'win',x:'[leaderboard] T-026 → 1,427 (previous 1,388, +39)'},
+ {t:'task',id:'T-026',w:'C1',x:'Fix confirmed; merged into main',s:'done'},
+ {t:'unlock',k:['gpu0-3','gpu4-7','port8000','leaderboard'],w:'C1',x:'released'},
+ {t:'guard',ro:false,x:'Evaluation over; submission dir writable again'},
+ {t:'msg',id:'M-0133',w:'B2',x:'If the final-review sandbox enables Landlock, renaming the Triton cache across directories fails with EXDEV. Switched to an atomic replace within the same directory.'},
+ {t:'msg',id:'M-0258',w:'A1',x:'Before switching the submission dir, rotate a backup of the old one and verify SHA-256 file by file.'},
+ {t:'lock',k:['gpu0-3','gpu4-7','port8000','leaderboard'],w:'B1',x:'Final submission: cold-start training + full inference stack'},
+ {t:'guard',ro:true,x:'Evaluation running; submission dir read-only'},
+ {t:'win',x:'[leaderboard] Final → 1,526 / 2,197, full set done in 570 s'},
+ {t:'freeze',x:'[archive] Frozen on scoring: read-only snapshot + SHA-256 manifest + one ledger line'},
+ {t:'unlock',k:['gpu0-3','gpu4-7','port8000','leaderboard'],w:'B1',x:'released'},
+ {t:'guard',ro:false,x:'Submission dir writable again'},
+];
+const holder={};let tasks={};let i=0,playing=true,timer=null;
+const $=id=>document.getElementById(id);
+function drawLocks(){
+  $('locks').innerHTML=LOCKS.map(k=>{const w=holder[k];return`<div class="lock ${w?'on':''}" style="--c:${w?C[w[0]]:'#ccc'}"><span class="led"></span><code>${k}</code><span class="h">${w?'held by '+w:LDESC[k]}</span></div>`}).join('');
+}
+function drawTasks(){
+  const ks=Object.keys(tasks);if(!ks.length)return;
+  $('tasks').innerHTML=ks.map(k=>{const v=tasks[k];return`<div><code style="color:${C[v.w[0]]}">${k}</code><span>${v.w}</span><span class="s">${v.s}</span></div>`}).join('');
+}
+function who(w){return`<span class="who" style="color:${C[w[0]]}">${w}</span>`}
+function line(html,cls){const d=document.createElement('div');d.className='ln '+(cls||'');d.innerHTML=html;$('lines').appendChild(d);const t=$('term');t.scrollTop=t.scrollHeight}
+function apply(e){
+  switch(e.t){
+   case'sys':line(e.x,'sys');break;
+   case'lock':e.k.forEach(k=>holder[k]=e.w);line(`[LOCK]   ${e.k.join(' ')} ← ${who(e.w)}  ${e.x}`);break;
+   case'unlock':e.k.forEach(k=>delete holder[k]);line(`[FREE]   ${e.k.join(' ')} ← ${who(e.w)}  ${e.x}`,'sys');break;
+   case'msg':line(`<span class="id" style="background:${C[e.w[0]]}">${e.id}</span> ${who(e.w)}: ${e.x}`);break;
+   case'task':tasks[e.id]={w:e.w,s:e.s};line(`<span class="id" style="background:#cfe9ff">${e.id}</span> ${who(e.w)} ${e.s}: ${e.x}`);drawTasks();break;
+   case'guard':$('guard').classList.toggle('ro',e.ro);$('gst').textContent=e.ro?'read-only':'writable';line(`[GUARD]  repo_sync: ${e.x}`,'sys');break;
+   case'win':line(e.x,'win');break;
+   case'freeze':line(e.x,'win');break;
+  }
+  drawLocks();
+}
+function tick(){
+  if(i>=S.length){if(playing)timer=setTimeout(()=>{reset();schedule()},4500);return}
+  apply(S[i++]);$('pg').style.width=(i/S.length*100)+'%';
+}
+function schedule(){clearTimeout(timer);if(!playing)return;timer=setTimeout(()=>{tick();schedule()},i===0?400:(S[i-1]&&S[i-1].t==='win'?2600:1500))}
+function reset(){i=0;for(const k in holder)delete holder[k];tasks={};$('lines').innerHTML='';$('tasks').innerHTML='<div style="color:var(--muted)">(none yet)</div>';$('guard').classList.remove('ro');$('gst').textContent='writable';$('pg').style.width='0';drawLocks()}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'⏸ Pause':'▶ Resume';schedule()};
+$('next').onclick=()=>{playing=false;$('play').textContent='▶ Resume';clearTimeout(timer);if(i>=S.length)reset();tick()};
+$('restart').onclick=()=>{reset();playing=true;$('play').textContent='⏸ Pause';schedule()};
+drawLocks();
+let started=false;
+const go=()=>{if(!started){started=true;schedule()}};
+if('IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go()})).observe($('term'));else go();
+function postH(){parent.postMessage({type:'fig-h',h:document.documentElement.scrollHeight},'*')}
+addEventListener('load',postH);if('ResizeObserver'in window)new ResizeObserver(postH).observe(document.body);
+})();
+</script>
+</body></html>

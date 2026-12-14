@@ -3,6 +3,7 @@ title: "[Sample Many, Collapse to One: A Post-Mortem of Three Generations of Mul
 pagetitle: "Sample Many, Collapse to One: multi-LLM agent systems post-mortem"
 description: "Three generations of multi-agent systems on three competitions in September 2026, and why competition between agents failed as a feedback signal. / 2026 年 9 月，三个比赛、三代多代理系统：代理之间的竞争为什么没能成为反馈。"
 date: 2026-11-21
+author: "Bushi Liu"
 categories: [LLM, Multi-agent, Post-mortem]
 image: figs/art_cover_pit.jpg
 lightbox: true

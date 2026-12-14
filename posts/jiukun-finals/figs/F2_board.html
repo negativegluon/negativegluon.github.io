@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F2 公告板回放</title>
+<style>
+:root{--paper:#fffbe8;--cream:#fff3b8;--ink:#1d3f63;--muted:#557489;--link:#1a4fd6;--pink:#ef4c72;--gold:#e3a700;--lcd:#34ff5a;--gA:#2a78d6;--gB:#ef4c72;--gC:#d99a00;--gD:#1baf7a}
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);padding:6px 8px 10px}
+.card{background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px 0 rgba(29,63,99,.22);border-radius:10px;overflow:hidden;max-width:1100px;margin:0 auto}
+.hd{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:2px solid var(--ink);background-color:var(--cream);background-image:linear-gradient(rgba(29,63,99,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(29,63,99,.07) 1px,transparent 1px);background-size:14px 14px}
+.lcd{font-family:Consolas,"Courier New",monospace;font-weight:700;background:var(--ink);color:var(--lcd);padding:2px 8px;border-radius:4px;letter-spacing:1px;font-size:15px;text-shadow:0 0 4px rgba(52,255,90,.55)}
+.hd h1{font-size:16px;line-height:1.3;margin:0;flex:1;font-weight:700}
+.hd .star{color:var(--gold);font-size:14px;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25;transform:scale(.8) rotate(20deg)}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px 4px}
+button.tog{font:inherit;font-size:13px;color:var(--ink);background:var(--cream);border:2px solid var(--ink);border-radius:6px;padding:4px 11px;cursor:pointer;box-shadow:2px 2px 0 rgba(29,63,99,.22)}
+button.tog:active{box-shadow:none;transform:translate(1px,1px)}
+button:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.prog{flex:1;min-width:120px;height:10px;border:2px solid var(--ink);border-radius:5px;background:#fff;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--ink) 0 6px,#355b82 6px 12px);transition:width .3s}
+.main{display:flex;gap:12px;padding:8px 12px 12px;align-items:stretch}
+.term{flex:1 1 auto;min-width:0;background:#13293f;border:2px solid var(--ink);border-radius:8px;box-shadow:inset 0 0 24px rgba(0,0,0,.45);padding:10px 12px;height:380px;overflow:auto;font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.65;color:#cfe9ff;position:relative}
+.term::after{content:"";position:sticky;display:block;bottom:-10px;height:0}
+.term .tb{color:#7fa6c9;font-size:11.5px;border-bottom:1px dashed #36597d;margin-bottom:6px;padding-bottom:4px}
+.ln{white-space:pre-wrap;word-break:break-all;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(-6px)}}
+.ln .id{font-weight:700;padding:0 4px;border-radius:3px;color:#13293f}
+.ln .who{font-weight:700}
+.ln.sys{color:#7fa6c9}
+.ln.win{color:var(--lcd);text-shadow:0 0 5px rgba(52,255,90,.5);font-weight:700}
+.cur{display:inline-block;width:8px;height:14px;background:var(--lcd);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.side{flex:0 0 270px;display:flex;flex-direction:column;gap:10px}
+.box{border:2px solid var(--ink);border-radius:8px;background:#fff;box-shadow:3px 3px 0 rgba(29,63,99,.22);padding:8px 10px;font-size:13px}
+.box h2{font-size:13.5px;margin:0 0 6px}
+.lock{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px dashed rgba(29,63,99,.2)}
+.lock:first-of-type{border-top:0}
+.led{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:#cfd8df;flex:none;transition:background .3s,box-shadow .3s}
+.lock.on .led{background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 30%,transparent)}
+.lock code{font-family:Consolas,monospace;font-weight:700;font-size:12.5px;width:86px}
+.lock .h{color:var(--muted);font-size:12px;flex:1;text-align:right}
+.lock.on .h{color:var(--ink);font-weight:700}
+.guard{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.guard .st{margin-left:auto;font-weight:700;border:2px solid var(--ink);border-radius:5px;padding:0 6px;background:#e9f7ef}
+.guard.ro .st{background:#ffd9e1;color:#a3173b}
+.tasks{font-size:12.5px;line-height:1.55}
+.tasks div{display:flex;gap:6px;align-items:baseline}
+.tasks code{font-family:Consolas,monospace;font-weight:700}
+.tasks .s{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.ft{padding:6px 12px 10px;font-size:12.5px;color:var(--muted);border-top:2px dashed rgba(29,63,99,.25);line-height:1.6}
+@media (max-width:720px){.main{flex-direction:column}.side{flex:auto}.term{height:320px}}
+@media (prefers-reduced-motion:reduce){.ln,.cur,.hd .star{animation:none}}
+</style></head><body>
+<div class="card">
+  <div class="hd"><span class="lcd">F2</span><h1>公告板回放：一个 bug 从发现到上榜</h1><span class="star">✦</span></div>
+  <div class="ctl">
+    <button class="tog" id="play">⏸ 暂停</button>
+    <button class="tog" id="next">⏭ 下一条</button>
+    <button class="tog" id="restart">↺ 重放</button>
+    <div class="prog" aria-hidden="true"><i id="pg"></i></div>
+  </div>
+  <div class="main">
+    <div class="term" id="term" aria-live="polite"><div class="tb">AGENT_BOARD.md · boardctl status</div><div id="lines"></div><span class="cur"></span></div>
+    <div class="side">
+      <div class="box"><h2>资源锁</h2><div id="locks"></div></div>
+      <div class="box"><h2>提交目录守卫</h2><div class="guard" id="guard"><code>repo_sync</code><span class="st" id="gst">可写</span></div></div>
+      <div class="box"><h2>任务</h2><div class="tasks" id="tasks"><div style="color:var(--muted)">（暂无）</div></div></div>
+    </div>
+  </div>
+  <div class="ft">示意回放，编号与事件取自比赛记录。A / B / C 代表三位队友各自监管的 agent 组。</div>
+</div>
+<script>
+(function(){
+const C={A:'#2a78d6',B:'#ef4c72',C:'#d99a00'};
+const LOCKS=['gpu0-3','gpu4-7','port8000','leaderboard'];
+const LDESC={'gpu0-3':'4 卡实例 ①','gpu4-7':'4 卡实例 ②','port8000':'服务端口','leaderboard':'打榜通道'};
+// type: lock / unlock / msg / task / guard / sys / win / freeze
+const S=[
+ {t:'sys',x:'── 比赛机就绪，三组 agent 开工前各自运行 boardctl status ──'},
+ {t:'lock',k:['gpu0-3'],w:'A2',x:'4 卡推理实验：MoE 量化方案对比'},
+ {t:'lock',k:['gpu4-7'],w:'B1',x:'冷启动训练：数据配方消融'},
+ {t:'msg',id:'M-0111',w:'A2',x:'MTP 环形 KV 缓存在请求之间没有清零。上一题写得够长会回绕到槽 0，下一题读到旧数据。附最小复现与补丁。'},
+ {t:'task',id:'T-026',w:'C1',x:'同一引擎、同一 LoRA，只加 M-0111 的修复，上线做隔离验证',s:'已认领'},
+ {t:'unlock',k:['gpu0-3'],w:'A2',x:'实验结束，结论写入知识库'},
+ {t:'unlock',k:['gpu4-7'],w:'B1',x:'消融结束，结果写入知识库'},
+ {t:'lock',k:['gpu0-3','gpu4-7','port8000','leaderboard'],w:'C1',x:'T-026 线上评测'},
+ {t:'guard',ro:true,x:'评测在途，提交目录只读'},
+ {t:'win',x:'[leaderboard] T-026 → 1,427（上一版 1,388，+39）'},
+ {t:'task',id:'T-026',w:'C1',x:'修复确认有效，合入主线',s:'完成'},
+ {t:'unlock',k:['gpu0-3','gpu4-7','port8000','leaderboard'],w:'C1',x:'释放'},
+ {t:'guard',ro:false,x:'评测结束，提交目录恢复可写'},
+ {t:'msg',id:'M-0133',w:'B2',x:'终审沙箱若启用 Landlock，Triton 缓存跨目录 rename 会报 EXDEV。改为在同一目录内原子替换。'},
+ {t:'msg',id:'M-0258',w:'A1',x:'切换提交目录前，先轮换备份原目录，并逐文件校验 SHA-256。'},
+ {t:'lock',k:['gpu0-3','gpu4-7','port8000','leaderboard'],w:'B1',x:'终版提交：冷启动训练 + 推理全链路'},
+ {t:'guard',ro:true,x:'评测在途，提交目录只读'},
+ {t:'win',x:'[leaderboard] 终版 → 1,526 / 2,197，570 秒跑完全卷'},
+ {t:'freeze',x:'[archive] 出分即冻结：只读快照 + SHA-256 清单 + 台账记一行'},
+ {t:'unlock',k:['gpu0-3','gpu4-7','port8000','leaderboard'],w:'B1',x:'释放'},
+ {t:'guard',ro:false,x:'提交目录恢复可写'},
+];
+const holder={};let tasks={};let i=0,playing=true,timer=null;
+const $=id=>document.getElementById(id);
+function drawLocks(){
+  $('locks').innerHTML=LOCKS.map(k=>{const w=holder[k];return`<div class="lock ${w?'on':''}" style="--c:${w?C[w[0]]:'#ccc'}"><span class="led"></span><code>${k}</code><span class="h">${w?w+' 持有':LDESC[k]}</span></div>`}).join('');
+}
+function drawTasks(){
+  const ks=Object.keys(tasks);if(!ks.length)return;
+  $('tasks').innerHTML=ks.map(k=>{const v=tasks[k];return`<div><code style="color:${C[v.w[0]]}">${k}</code><span>${v.w}</span><span class="s">${v.s}</span></div>`}).join('');
+}
+function who(w){return`<span class="who" style="color:${C[w[0]]}">${w}</span>`}
+function line(html,cls){const d=document.createElement('div');d.className='ln '+(cls||'');d.innerHTML=html;$('lines').appendChild(d);const t=$('term');t.scrollTop=t.scrollHeight}
+function apply(e){
+  switch(e.t){
+   case'sys':line(e.x,'sys');break;
+   case'lock':e.k.forEach(k=>holder[k]=e.w);line(`[LOCK]   ${e.k.join(' ')} ← ${who(e.w)}  ${e.x}`);break;
+   case'unlock':e.k.forEach(k=>delete holder[k]);line(`[FREE]   ${e.k.join(' ')} ← ${who(e.w)}  ${e.x}`,'sys');break;
+   case'msg':line(`<span class="id" style="background:${C[e.w[0]]}">${e.id}</span> ${who(e.w)}: ${e.x}`);break;
+   case'task':tasks[e.id]={w:e.w,s:e.s};line(`<span class="id" style="background:#cfe9ff">${e.id}</span> ${who(e.w)} ${e.s}: ${e.x}`);drawTasks();break;
+   case'guard':$('guard').classList.toggle('ro',e.ro);$('gst').textContent=e.ro?'只读':'可写';line(`[GUARD]  repo_sync: ${e.x}`,'sys');break;
+   case'win':line(e.x,'win');break;
+   case'freeze':line(e.x,'win');break;
+  }
+  drawLocks();
+}
+function tick(){
+  if(i>=S.length){if(playing)timer=setTimeout(()=>{reset();schedule()},4500);return}
+  apply(S[i++]);$('pg').style.width=(i/S.length*100)+'%';
+}
+function schedule(){clearTimeout(timer);if(!playing)return;timer=setTimeout(()=>{tick();schedule()},i===0?400:(S[i-1]&&S[i-1].t==='win'?2600:1500))}
+function reset(){i=0;for(const k in holder)delete holder[k];tasks={};$('lines').innerHTML='';$('tasks').innerHTML='<div style="color:var(--muted)">（暂无）</div>';$('guard').classList.remove('ro');$('gst').textContent='可写';$('pg').style.width='0';drawLocks()}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'⏸ 暂停':'▶ 继续';schedule()};
+$('next').onclick=()=>{playing=false;$('play').textContent='▶ 继续';clearTimeout(timer);if(i>=S.length)reset();tick()};
+$('restart').onclick=()=>{reset();playing=true;$('play').textContent='⏸ 暂停';schedule()};
+drawLocks();
+let started=false;
+const go=()=>{if(!started){started=true;schedule()}};
+if('IntersectionObserver'in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)go()})).observe($('term'));else go();
+function postH(){parent.postMessage({type:'fig-h',h:document.documentElement.scrollHeight},'*')}
+addEventListener('load',postH);if('ResizeObserver'in window)new ResizeObserver(postH).observe(document.body);
+})();
+</script>
+</body></html>

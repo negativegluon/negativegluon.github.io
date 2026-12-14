@@ -7,6 +7,19 @@ toc: false
 ::: {.project-grid}
 
 ::: {.project-card}
+[UBIQUANT × IQUEST · CHAMPION]{.project-no}
+
+## [Ubiquant × IQuest LLM Performance Challenge]{.en}[九坤 × IQuest 大模型性能优化挑战赛]{.zh}
+
+<div class="medal-art" aria-hidden="true">🏆</div>
+
+[Champion of the Ubiquant × IQuest LLM Performance Optimization Challenge. A three-person team, each of us supervising a group of agents, served the 320B MoE IQuest-Q1 on one 8×H200 node: a from-scratch 2×TP4 W4A8 engine with MTP speculation, plus 5 minutes of in-think self-distillation at cold start. 1,526 / 2,197 correct in 600 s.]{.en}
+[冠军。三人各自监管一组 agent 协作，在一台 8×H200 上为 320B MoE 模型 IQuest-Q1 搭推理服务：从零自研的 2×TP4 W4A8 引擎加 MTP 投机解码，冷启动时做 5 分钟 In-Think 自蒸馏。600 秒内答对 1,526 / 2,197。]{.zh}
+
+[[Write-up →]{.en}[复盘文章 →]{.zh}](posts/jiukun-finals/){.retro-button}
+:::
+
+::: {.project-card}
 [ARC PRIZE 2026]{.project-no}
 
 ## ARC-AGI-2: Fit the Whale
