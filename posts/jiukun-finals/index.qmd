@@ -14,7 +14,9 @@ from: markdown+lists_without_preceding_blankline
 ---
 
 ::: {.en}
-> Team 募集卡: [Guoqin Gu](https://www.kaggle.com/guoqingu), [Zebang He](https://zambar.dev) and me.
+> Team 募集卡 (MujiCard): [Guoqin Gu](https://www.kaggle.com/guoqingu), [Zebang He](https://zambar.dev) and me.
+>
+> Source code: [HeZeBang/mujicard-iquest-inference-challenge](https://github.com/HeZeBang/mujicard-iquest-inference-challenge).
 
 ## Result
 
@@ -132,7 +134,9 @@ Once attention changes, the hidden-state distribution drifts with it, and a froz
 :::
 
 ::: {.zh}
-> 募集卡队：[顾国勤](https://www.kaggle.com/guoqingu)、[贺泽邦（糌粑）](https://zambar.dev) 和我。
+> 募集卡队（MujiCard）：[顾国勤](https://www.kaggle.com/guoqingu)、[贺泽邦（糌粑）](https://zambar.dev) 和我。
+>
+> 代码已开源：[HeZeBang/mujicard-iquest-inference-challenge](https://github.com/HeZeBang/mujicard-iquest-inference-challenge)。
 
 ## 结果
 

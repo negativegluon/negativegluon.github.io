@@ -17,6 +17,7 @@ toc: false
 [冠军。三人各自监管一组 agent 协作，在一台 8×H200 上为 320B MoE 模型 IQuest-Q1 搭推理服务：从零自研的 2×TP4 W4A8 引擎加 MTP 投机解码，冷启动时做 5 分钟 In-Think 自蒸馏。600 秒内答对 1,526 / 2,197。]{.zh}
 
 [[Write-up →]{.en}[复盘文章 →]{.zh}](posts/jiukun-finals/){.retro-button}
+[[Code ↗]{.en}[代码 ↗]{.zh}](https://github.com/HeZeBang/mujicard-iquest-inference-challenge){.retro-button}
 :::
 
 ::: {.project-card}
