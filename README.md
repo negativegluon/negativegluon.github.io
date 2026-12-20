@@ -37,6 +37,8 @@ git add -A && git commit -m "..." && git push        # 保存源码
 quarto publish gh-pages --no-prompt                  # 本地构建并发布网站
 ```
 
-GitHub Pages 直接托管 `gh-pages` 分支（由 `quarto publish` 生成，不要手动改）。
-`.github/workflows/publish.yml` 是 Actions 自动发布方案，目前因账户的 billing 锁定无法运行；
-恢复后可在仓库 Settings → Pages 把来源改回 GitHub Actions，就不用手动 publish 了。
+## 许可证
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
+本站点源码、原创博客文章与项目页面均采用 [MITNC-1.0](LICENSE)（`LicenseRef-MITNC-1.0`）协议，不包含 Anthropic, PBC 及其关联方。

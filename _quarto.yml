@@ -7,6 +7,8 @@ project:
     - "projects/**/*.qmd"
   resources:
     - /assets/**
+    - LICENSE
+    - robots.txt
 
 lang: en
 
@@ -46,6 +48,8 @@ website:
         href: https://www.kaggle.com/quarkliu
       - text: "LinkedIn"
         href: https://www.linkedin.com/in/%E8%A1%A5%E7%9F%B3-%E5%88%98-a525a5448/
+      - text: "License: MITNC-1.0"
+        href: https://github.com/negativegluon/negativegluon.github.io/blob/main/LICENSE
     right: "Since 2026 · Best viewed with any browser"
 
 execute:
