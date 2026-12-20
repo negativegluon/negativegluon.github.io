@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.7.32">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Home – Quark’s Lunar Room</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -32,14 +38,15 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-5c898f9dcdb6275d8cf722f1edd57c0d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c1ce67a4f458775d095865858c6a48a1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -65,9 +72,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-project','listing-lang','listing-website','listing-execute','listing-format','listing-language','listing-freeze','listing-sidebar','listing-title','listing-pagetitle','listing-description','listing-date','listing-author','listing-categories','listing-image','listing-lightbox','listing-resources','listing-draft','listing-from','listing-path','listing-outputHref','listing-date-modified','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-subtitle','listing-zh',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      valueNames: ['listing-project','listing-lang','listing-website','listing-execute','listing-format','listing-engines','listing-language','listing-freeze','listing-sidebar','listing-title','listing-pagetitle','listing-description','listing-date','listing-author','listing-categories','listing-image','listing-lightbox','listing-resources','listing-draft','listing-from','listing-path','listing-outputHref','listing-date-modified','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-subtitle','listing-zh',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-lang","listing-website","listing-execute","listing-format","listing-language","listing-freeze","listing-sidebar","listing-title","listing-pagetitle","listing-description","listing-date","listing-author","listing-categories","listing-image","listing-lightbox","listing-resources","listing-draft","listing-from","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-subtitle","listing-zh"],
+      searchColumns: ["listing-project","listing-lang","listing-website","listing-execute","listing-format","listing-engines","listing-language","listing-freeze","listing-sidebar","listing-title","listing-pagetitle","listing-description","listing-date","listing-author","listing-categories","listing-image","listing-lightbox","listing-resources","listing-draft","listing-from","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-subtitle","listing-zh"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -77,12 +84,6 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
@@ -105,19 +106,13 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 <script>
   try { if (localStorage.getItem('quark-lang') === 'zh') document.documentElement.classList.add('lang-zh'); } catch (e) {}
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -130,7 +125,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -149,23 +144,23 @@ window.Quarto = {
 <link rel="stylesheet" href="assets/css/retro.css">
 <link rel="alternate" type="application/rss+xml" title="Quark's Lunar Room" href="index.xml" data-external="1"><meta property="og:title" content="Home – Quark’s Lunar Room">
 <meta property="og:image" content="https://negativegluon.github.io/assets/images/yachiyo-room.png">
-<meta property="og:site_name" content="Quark's Lunar Room">
+<meta property="og:site_name" content="Quark’s Lunar Room">
 <meta property="og:image:alt" content="A white bunny-like creature sitting by coral under the sea, with a speech bubble naming the room.">
 <meta property="og:image:height" content="890">
 <meta property="og:image:width" content="1810">
 </head>
 
-<body class="nav-sidebar docked quarto-light">
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">◆Home</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">◆Home</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -173,10 +168,11 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
     <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
       <a href="./index.html" class="sidebar-logo-link">
-      <img src="./assets/images/moon-mark.svg" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      <img src="./assets/images/moon-mark.svg" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./assets/images/moon-mark.svg" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
       </a>
     <div class="sidebar-title mb-0 py-0">
       <a href="./">☽QUARK☾の部屋</a> 
@@ -215,7 +211,7 @@ window.Quarto = {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
+<main class="content column-page-right" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -254,28 +250,28 @@ window.Quarto = {
 </div>
 <div id="listing-log" class="quarto-listing quarto-listing-container-custom">
 <ul class="log">
-<li data-index="0" data-categories="TExNJTJDTXVsdGktYWdlbnQlMkNJbmZlcmVuY2UlMkNQb3N0LW1vcnRlbQ==" data-listing-date-sort="1797228000000" data-listing-file-modified-sort="1797403068471" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2201">
+<li data-index="0" data-categories="TExNJTJDTXVsdGktYWdlbnQlMkNJbmZlcmVuY2UlMkNQb3N0LW1vcnRlbQ==" data-listing-date-sort="1797206400000" data-listing-file-modified-sort="1797741272041" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2201">
 <time>2026.12.14</time> <span class="en">New post:</span><span class="zh">新文章：</span> <a href="./posts/jiukun-finals/index.html"><span class="en">Team <span class="mujica-egg">募集卡</span> · Ubiquant × IQuest LLM Performance Optimization Challenge · <span style="white-space:nowrap">Champion Solution</span></span><span class="feed-sep">/</span><span class="zh">募集卡队 · 九坤 × IQuest <span style="white-space:nowrap">大模型性能优化挑战赛</span> · <span style="white-space:nowrap">冠军方案</span></span></a>
 </li>
-<li data-index="1" data-listing-date-sort="1797228000000">
+<li data-index="1" data-listing-date-sort="1797206400000">
 <time>2026.12.14</time> <span class="en">Our team won the Ubiquant × IQuest LLM Performance Optimization Challenge; About and Projects updated.</span><span class="zh">我们队拿下九坤 × IQuest 大模型性能优化挑战赛冠军，关于我和项目页已更新。</span>
 </li>
-<li data-index="2" data-categories="TExNJTJDTXVsdGktYWdlbnQlMkNQb3N0LW1vcnRlbQ==" data-listing-date-sort="1795240800000" data-listing-file-modified-sort="1797249333724" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="47" data-listing-word-count-sort="9350">
+<li data-index="2" data-categories="TExNJTJDTXVsdGktYWdlbnQlMkNQb3N0LW1vcnRlbQ==" data-listing-date-sort="1795219200000" data-listing-file-modified-sort="1797741272036" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="47" data-listing-word-count-sort="9350">
 <time>2026.11.21</time> <span class="en">New post:</span><span class="zh">新文章：</span> <a href="./posts/evoforge-postmortem/index.html"><span class="en">Sample Many, Collapse to One: A Post-Mortem of Three Generations of Multi-LLM Agent Systems</span><span class="feed-sep">/</span><span class="zh">多采样，然后坍缩：三代多 LLM 代理系统复盘</span></a>
 </li>
-<li data-index="3" data-categories="S2FnZ2xlJTJDTExNJTJDUG9zdC1tb3J0ZW0=" data-listing-date-sort="1795154400000" data-listing-file-modified-sort="1797249333730" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="67" data-listing-word-count-sort="13236">
+<li data-index="3" data-categories="S2FnZ2xlJTJDTExNJTJDUG9zdC1tb3J0ZW0=" data-listing-date-sort="1795132800000" data-listing-file-modified-sort="1797741272065" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="67" data-listing-word-count-sort="13236">
 <time>2026.11.20</time> <span class="en">New post:</span><span class="zh">新文章：</span> <a href="./posts/nemotron-postmortem/index.html"><span class="en">Lost in the Feedback Loop: A Post-Mortem of the NVIDIA Nemotron Reasoning Challenge</span><span class="feed-sep">/</span><span class="zh">输在反馈回路：NVIDIA Nemotron 推理挑战赛复盘</span></a>
 </li>
-<li data-index="4" data-listing-date-sort="1793944800000">
+<li data-index="4" data-listing-date-sort="1793923200000">
 <time>2026.11.06</time> <span class="en">About page and projects filled in; English is now the default language.</span><span class="zh">关于我和项目页填好了，网站默认语言改为英文。</span>
 </li>
-<li data-index="5" data-listing-date-sort="1793944800000">
+<li data-index="5" data-listing-date-sort="1793923200000">
 <time>2026.11.06</time> <span class="en">Redecorated the whole site with new wallpaper.</span><span class="zh">网站重新装修完成，换上了新的墙纸。</span>
 </li>
-<li data-index="6" data-categories="RXNzYXk=" data-listing-date-sort="1787806800000" data-listing-file-modified-sort="1797249333736" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="29">
+<li data-index="6" data-categories="RXNzYXk=" data-listing-date-sort="1787788800000" data-listing-file-modified-sort="1797741272036" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="29">
 <time>2026.08.27</time> <span class="en">New post:</span><span class="zh">新文章：</span> <a href="./posts/hello-lunar-web/index.html">Hello, Lunar Room</a>
 </li>
-<li data-index="7" data-listing-date-sort="1787806800000">
+<li data-index="7" data-listing-date-sort="1787788800000">
 <time>2026.08.27</time> <span class="en">The Lunar Room opens.</span><span class="zh">月面通信室开张。</span>
 </li>
 </ul>
@@ -361,10 +357,10 @@ Notes, projects and a bit of everyday life are moving in. Drop by again sometime
 </h2>
 <div id="listing-recent" class="quarto-listing quarto-listing-container-default">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="TExNJTJDTXVsdGktYWdlbnQlMkNJbmZlcmVuY2UlMkNQb3N0LW1vcnRlbQ==" data-listing-date-sort="1797228000000" data-listing-file-modified-sort="1797403068471" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2201">
+<div class="quarto-post image-right" data-index="0" data-categories="TExNJTJDTXVsdGktYWdlbnQlMkNJbmZlcmVuY2UlMkNQb3N0LW1vcnRlbQ==" data-listing-date-sort="1797206400000" data-listing-file-modified-sort="1797741272041" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2201">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/jiukun-finals/index.html" class="no-external"><span class="en">Team <span class="mujica-egg">募集卡</span> · Ubiquant × IQuest LLM Performance Optimization Challenge · <span style="white-space:nowrap">Champion Solution</span></span><span class="feed-sep">/</span><span class="zh">募集卡队 · 九坤 × IQuest <span style="white-space:nowrap">大模型性能优化挑战赛</span> · <span style="white-space:nowrap">冠军方案</span></span></a>
+<a href="./posts/jiukun-finals/index.html" class="no-external-icon"><span class="en">Team <span class="mujica-egg">募集卡</span> · Ubiquant × IQuest LLM Performance Optimization Challenge · <span style="white-space:nowrap">Champion Solution</span></span><span class="feed-sep">/</span><span class="zh">募集卡队 · 九坤 × IQuest <span style="white-space:nowrap">大模型性能优化挑战赛</span> · <span style="white-space:nowrap">冠军方案</span></span></a>
 </h3>
 <div class="listing-categories">
 
@@ -377,21 +373,23 @@ Notes, projects and a bit of everyday life are moving in. Drop by again sometime
 <div class="listing-category" onclick="window.quartoListingCategory('UG9zdC1tb3J0ZW0='); return false;">Post-mortem</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/jiukun-finals/index.html" class="no-external">
-</a></div>
+<div class="listing-description">
+<a href="./posts/jiukun-finals/index.html" class="no-external-icon">
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/jiukun-finals/index.html" class="no-external">
+<a href="./posts/jiukun-finals/index.html" class="no-external-icon">
 <div class="listing-date">
 Dec 14, 2026
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="TExNJTJDTXVsdGktYWdlbnQlMkNQb3N0LW1vcnRlbQ==" data-listing-date-sort="1795240800000" data-listing-file-modified-sort="1797249333724" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="47" data-listing-word-count-sort="9350">
+<div class="quarto-post image-right" data-index="1" data-categories="TExNJTJDTXVsdGktYWdlbnQlMkNQb3N0LW1vcnRlbQ==" data-listing-date-sort="1795219200000" data-listing-file-modified-sort="1797741272036" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="47" data-listing-word-count-sort="9350">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/evoforge-postmortem/index.html" class="no-external"><span class="en">Sample Many, Collapse to One: A Post-Mortem of Three Generations of Multi-LLM Agent Systems</span><span class="feed-sep">/</span><span class="zh">多采样，然后坍缩：三代多 LLM 代理系统复盘</span></a>
+<a href="./posts/evoforge-postmortem/index.html" class="no-external-icon"><span class="en">Sample Many, Collapse to One: A Post-Mortem of Three Generations of Multi-LLM Agent Systems</span><span class="feed-sep">/</span><span class="zh">多采样，然后坍缩：三代多 LLM 代理系统复盘</span></a>
 </h3>
 <div class="listing-categories">
 
@@ -402,22 +400,24 @@ Dec 14, 2026
 <div class="listing-category" onclick="window.quartoListingCategory('UG9zdC1tb3J0ZW0='); return false;">Post-mortem</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/evoforge-postmortem/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/evoforge-postmortem/index.html" class="no-external-icon">
 <p>Three generations of multi-agent systems on three competitions in September 2026, and why competition between agents failed as a feedback signal. / 2026 年 9 月，三个比赛、三代多代理系统：代理之间的竞争为什么没能成为反馈。</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/evoforge-postmortem/index.html" class="no-external">
+<a href="./posts/evoforge-postmortem/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 21, 2026
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="S2FnZ2xlJTJDTExNJTJDUG9zdC1tb3J0ZW0=" data-listing-date-sort="1795154400000" data-listing-file-modified-sort="1797249333730" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="67" data-listing-word-count-sort="13236">
+<div class="quarto-post image-right" data-index="2" data-categories="S2FnZ2xlJTJDTExNJTJDUG9zdC1tb3J0ZW0=" data-listing-date-sort="1795132800000" data-listing-file-modified-sort="1797741272065" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="67" data-listing-word-count-sort="13236">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/nemotron-postmortem/index.html" class="no-external"><span class="en">Lost in the Feedback Loop: A Post-Mortem of the NVIDIA Nemotron Reasoning Challenge</span><span class="feed-sep">/</span><span class="zh">输在反馈回路：NVIDIA Nemotron 推理挑战赛复盘</span></a>
+<a href="./posts/nemotron-postmortem/index.html" class="no-external-icon"><span class="en">Lost in the Feedback Loop: A Post-Mortem of the NVIDIA Nemotron Reasoning Challenge</span><span class="feed-sep">/</span><span class="zh">输在反馈回路：NVIDIA Nemotron 推理挑战赛复盘</span></a>
 </h3>
 <div class="listing-categories">
 
@@ -428,34 +428,38 @@ Nov 21, 2026
 <div class="listing-category" onclick="window.quartoListingCategory('UG9zdC1tb3J0ZW0='); return false;">Post-mortem</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/nemotron-postmortem/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/nemotron-postmortem/index.html" class="no-external-icon">
 <p>Silver at rank 198 (private 0.856), and why nothing in seven weeks beat a straight reproduction of the public recipe. / 银牌，第 198 名（private 0.856）：为什么七周的尝试都没超过一次公开配方的原样复现。</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/nemotron-postmortem/index.html" class="no-external">
+<a href="./posts/nemotron-postmortem/index.html" class="no-external-icon">
 <div class="listing-date">
 Nov 20, 2026
 </div>
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="RXNzYXk=" data-listing-date-sort="1787806800000" data-listing-file-modified-sort="1797249333736" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="29">
+<div class="quarto-post image-right" data-index="3" data-categories="RXNzYXk=" data-listing-date-sort="1787788800000" data-listing-file-modified-sort="1797741272036" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="29">
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/hello-lunar-web/index.html" class="no-external">Hello, Lunar Room</a>
+<a href="./posts/hello-lunar-web/index.html" class="no-external-icon">Hello, Lunar Room</a>
 </h3>
 <div class="listing-categories">
 
 <div class="listing-category" onclick="window.quartoListingCategory('RXNzYXk='); return false;">Essay</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/hello-lunar-web/index.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/hello-lunar-web/index.html" class="no-external-icon">
 <p>The first post. / 开张第一篇。</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/hello-lunar-web/index.html" class="no-external">
+<a href="./posts/hello-lunar-web/index.html" class="no-external-icon">
 <div class="listing-date">
 Aug 27, 2026
 </div>
@@ -541,13 +545,14 @@ Aug 27, 2026
       e.clearSelection();
     }
     const getTextToCopy = function(trigger) {
-        const codeEl = trigger.previousElementSibling.cloneNode(true);
-        for (const childEl of codeEl.children) {
-          if (isCodeAnnotation(childEl)) {
-            childEl.remove();
-          }
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
         }
-        return codeEl.innerText;
+      }
+      return codeEl.innerText;
     }
     const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
       text: getTextToCopy
@@ -567,7 +572,8 @@ Aug 27, 2026
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -576,8 +582,69 @@ Aug 27, 2026
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -591,6 +658,7 @@ Aug 27, 2026
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -753,44 +821,54 @@ Aug 27, 2026
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -889,7 +967,10 @@ Aug 27, 2026
     }
   });
   </script>
-<nav class="page-navigation column-page-right">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation column-page-right" aria-label="Page">
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
@@ -929,6 +1010,11 @@ Aug 27, 2026
     <li class="nav-item">
     <a class="nav-link" href="https://www.linkedin.com/in/%E8%A1%A5%E7%9F%B3-%E5%88%98-a525a5448/">
 <p>LinkedIn</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/negativegluon/negativegluon.github.io/blob/main/LICENSE">
+<p>License: MITNC-1.0</p>
 </a>
   </li>  
 </ul>

@@ -9,8 +9,8 @@
 <link>https://negativegluon.github.io/writing.html</link>
 <atom:link href="https://negativegluon.github.io/writing.xml" rel="self" type="application/rss+xml"/>
 <description>Personal homepage and blog of Bushi Liu.</description>
-<generator>quarto-1.7.32</generator>
-<lastBuildDate>Mon, 14 Dec 2026 06:00:00 GMT</lastBuildDate>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
 <item>
   <title>Team 募集卡 · Ubiquant × IQuest LLM Performance Optimization Challenge · Champion Solution/募集卡队 · 九坤 × IQuest 大模型性能优化挑战赛 · 冠军方案</title>
   <link>https://negativegluon.github.io/posts/jiukun-finals/</link>
@@ -208,7 +208,7 @@
   <category>Inference</category>
   <category>Post-mortem</category>
   <guid>https://negativegluon.github.io/posts/jiukun-finals/</guid>
-  <pubDate>Mon, 14 Dec 2026 06:00:00 GMT</pubDate>
+  <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
   <media:content url="https://negativegluon.github.io/posts/jiukun-finals/figs/cover.png" medium="image" type="image/png" height="81" width="144"/>
 </item>
 <item>
@@ -1182,8 +1182,8 @@
   <category>Multi-agent</category>
   <category>Post-mortem</category>
   <guid>https://negativegluon.github.io/posts/evoforge-postmortem/</guid>
-  <pubDate>Sat, 21 Nov 2026 06:00:00 GMT</pubDate>
-  <media:content url="https://negativegluon.github.io/posts/evoforge-postmortem/figs/art_cover_pit.jpg" medium="image" type="image/jpeg"/>
+  <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://negativegluon.github.io/posts/evoforge-postmortem/figs/art_cover_pit.jpg" medium="image" type="image/jpeg" height="78" width="144"/>
 </item>
 <item>
   <title>Lost in the Feedback Loop: A Post-Mortem of the NVIDIA Nemotron Reasoning Challenge/输在反馈回路：NVIDIA Nemotron 推理挑战赛复盘</title>
@@ -1432,7 +1432,7 @@
 <section id="what-the-solver-searches" class="level3">
 <h3 class="anchored" data-anchor-id="what-the-solver-searches">3.1 What the solver searches</h3>
 <p>Below is the core loop of my bit solver (<code>native_bit_solver.c</code>, abridged). For each output bit, it enumerates “which input bits, through which gate, produce this bit” in order of increasing complexity, scores each candidate against all examples, and stops as soon as some level has a full match:</p>
-<div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><span class="dt" style="color: #AD0000;
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb1-1"><span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">static</span> Candidate solve_one_bit<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -1744,7 +1744,7 @@ background-color: null;
 font-style: inherit;">;</span></span>
 <span id="cb1-15"><span class="op" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">}</span></span></code></pre></div>
+font-style: inherit;">}</span></span></code></pre></div></div>
 <p>Before the per-bit search there is also a whole-byte expression search: about 50 base terms (shifts, rotations, negations, etc.) combined in pairs and triples, with candidate counts in the millions. On the 922-question hard set, bit averages 16.8 seconds of C search per question, and cryptarithm_deduce averages 24.1 seconds.</p>
 <p>In solver-trace SFT, the solver does two jobs at once:</p>
 <ol type="1">
@@ -2717,7 +2717,7 @@ Query answer: 11000110</code></pre>
 <section id="solver-在搜什么" class="level3">
 <h3 class="anchored" data-anchor-id="solver-在搜什么">3.1 solver 在搜什么</h3>
 <p>下面是我的 bit solver 核心循环（<code>native_bit_solver.c</code>，有删节）。它对每个输出位按复杂度递增地枚举”由哪几个输入位经过什么门得到”，用全部样例打分，某一层出现全匹配就停：</p>
-<div class="sourceCode" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb10-1"><span class="dt" style="color: #AD0000;
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb10-1"><span class="dt" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">static</span> Candidate solve_one_bit<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -3029,7 +3029,7 @@ background-color: null;
 font-style: inherit;">;</span></span>
 <span id="cb10-15"><span class="op" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;">}</span></span></code></pre></div>
+font-style: inherit;">}</span></span></code></pre></div></div>
 <p>逐位搜索之前，还有一层整字节表达式搜索：约 50 个基项（移位、旋转、取反等）两两、三三组合，候选数到百万量级。在 922 题的难题集上，bit 平均每题 16.8 秒 C 搜索，cryptarithm_deduce 平均 24.1 秒。</p>
 <p>在 solver-trace SFT 里，solver 同时做两件事：</p>
 <ol type="1">
@@ -3767,7 +3767,7 @@ Query answer: 11000110</code></pre>
   <category>LLM</category>
   <category>Post-mortem</category>
   <guid>https://negativegluon.github.io/posts/nemotron-postmortem/</guid>
-  <pubDate>Fri, 20 Nov 2026 06:00:00 GMT</pubDate>
+  <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
   <media:content url="https://negativegluon.github.io/posts/nemotron-postmortem/figs/F1_iteration_panorama.png" medium="image" type="image/png" height="155" width="144"/>
 </item>
 <item>
@@ -3793,7 +3793,7 @@ Query answer: 11000110</code></pre>
 <a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a> ]]></description>
   <category>Essay</category>
   <guid>https://negativegluon.github.io/posts/hello-lunar-web/</guid>
-  <pubDate>Thu, 27 Aug 2026 05:00:00 GMT</pubDate>
+  <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
   <media:content url="https://negativegluon.github.io/posts/hello-lunar-web/cover.svg" medium="image" type="image/svg+xml"/>
 </item>
 </channel>
